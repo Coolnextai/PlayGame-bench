@@ -1,85 +1,31 @@
-# RSIPlay-Bench
-
-[English](README.md) · **简体中文**
+# PlayGame-bench
 
 **AI 能不能在真实游戏里越玩越强？**
 
-RSIPlay-Bench 是一个开放的 AI 打游戏 benchmark。它不只看 AI 第一次上手玩得怎么样，更看重：**同一个 AI 在没见过的任务上，靠跨局积累的经验能提升多少**。游戏覆盖从网格小游戏、杀戮尖塔 2，到 GTA V 这样的开放世界 3A 游戏。
+PlayGame-bench 评测同一个 AI 从过往对局中积累的经验，能在多大程度上提高它完成新任务的概率。主榜采用成对评测。模型从同一个起点玩两次，一次只用基础策略，一次额外获得从训练对局中提取的经验。
 
-<!-- 徽章：发布后替换 -->
-![bench version](https://img.shields.io/badge/bench-v0.1.0-blue)
-![license](https://img.shields.io/badge/code-Apache--2.0-green)
-![data](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)
+**当前进度：评测方案草案。** 本仓库目前提供任务规划、比较方法和成绩记录格式。评测程序、游戏适配器、回放数据和排行榜均待发布。已有的游戏运行与回放示例可在上游项目查看。[RSIPlayGames 中文说明](https://github.com/Coolnextai/RSIPlayGames/blob/main/README.zh-CN.md)
 
-<!-- 演示 GIF：GTA V 同一条留出路线，左 baseline / 右 with_hint -->
-<p align="center">
-  <img src="docs/media/gta5-paired-demo.gif" alt="GTA V 驾车任务：无经验（左）与启用冻结经验（右）的对照回放" width="90%">
-</p>
+[主榜计分](#主榜计分) · [四个榜单](#四个榜单) · [游戏与任务](#游戏与任务) · [提交成绩](#提交成绩) · [参与贡献](#参与贡献)
 
-[排行榜](#排行榜) · [快速开始](#快速开始) · [四个榜单](#四个榜单) · [游戏与任务](#游戏与任务) · [提交成绩](#提交成绩) · [参与贡献](#参与贡献) · [设计文档](docs/design.md) · [局限与声明](LIMITATIONS.md)
+## 主榜计分
 
----
+1. 在训练任务上提取经验，并在评测前冻结经验内容和版本。留出任务只用于检验这些经验能否迁移。
+2. 对每个留出任务，从相同初始状态分别运行 `baseline`（无经验提示）与 `with_hint`（启用冻结经验）。两局使用相同的模型、框架、候选动作、种子与预算。每局独立开始，两局之间不传递对话或轨迹。
+3. 用游戏终局判定成败。**经验收益 Δ = 启用经验的完成率 − 基线完成率**，以百分点报告。例如，100 对对局中，经验组完成 65 局，基线组完成 50 局，收益为 **+15 个百分点**。这是计算示例，尚无实测成绩。
 
-## 排行榜
+主榜计划覆盖 T0 和 T1，分别报告各游戏、各任务的结果。每项成绩同时列出两组完成率、完整配对数、配对差值的 95% 置信区间和成本。估计置信区间时需保留配对关系，并考虑同一任务多次重复的相关性。跨游戏汇总的权重待确定。
 
-> 完整榜单（全部层级、全部设置）见 [LEADERBOARD.md](LEADERBOARD.md)，由 CI 根据 `results/` 目录自动生成。
-> ✅ verified：官方复跑，或使用私有留出集评测　⚪ self-reported：仅在公开 dev 集上自测
+## 获取方案
 
-**主榜 · Track E 经验收益**（T0 + T1 · 辅助等级 A0 · paused · bench v0.1.0）
-
-| # | Agent | 模型 | 经验来源 | baseline 完成率 | with_hint 完成率 | Δ（95% CI） | 对局对数 | 成本 | 状态 |
-|---|---|---|---|---|---|---|---|---|---|
-| – | _首批结果即将公布_ | | | | | | | | |
-
-**Track M 模型榜**（同一框架，只换模型）
-
-| # | 模型 | T0 完成率 | T1 杀戮尖塔 2 胜率 | 平均原生动作数 | 平均请求数 | 成本 | 状态 |
-|---|---|---|---|---|---|---|---|
-| – | _首批结果即将公布_ | | | | | | |
-
----
-
-## 快速开始
-
-### 1. 离线复现一个已公开的分数（不需要 API 密钥，约 5 分钟）
-
-需要 Python 3.12，支持 macOS 和 Linux。
+有仓库访问权限的用户可克隆当前文档：
 
 ```sh
-git clone https://github.com/Coolnextai/RSIPlay-Bench.git
-cd RSIPlay-Bench
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-
-# 逐步回放归档对局，核对每一步的状态、奖励和终局
-.venv/bin/python -m bench replay --tier T0
-
-# 从原始日志重新计算一份已公开成绩的分数
-.venv/bin/python -m bench rescore results/example/
+git clone https://github.com/Coolnextai/PlayGame-bench.git
+cd PlayGame-bench
 ```
 
-### 2. 用你的模型跑 T0 层
-
-```sh
-export GAMEAGENT_API_KEY='你的密钥'
-export GAMEAGENT_MODEL_URL='https://...'   # 任何支持流式 Chat Completions 和工具调用的服务
-export GAMEAGENT_MODEL='模型 ID'
-
-.venv/bin/python -m bench run --track E --tier T0 --split dev --repeats 5
-```
-
-结果写入 `local/runs/<时间戳>/`，格式和 `results/` 中的提交格式一致，可以直接拿去提交。
-
-### 3. 进阶：T1 / T3 商业游戏
-
-商业游戏需要**自备正版游戏**，并安装对应的控制层。T3 层还需要 Windows 机器。每款游戏的安装步骤见 [docs/tasks/](docs/tasks/)。
-
-| 层级 | 游戏 | 平台 | 额外依赖 |
-|---|---|---|---|
-| T1 | 杀戮尖塔 2 | Windows / macOS / Linux | autoSpire |
-| T3 | GTA V | Windows | ScriptHookV + ScriptHookVDotNet |
-
----
+首版计划支持 T0 离线回放、从原始日志重新计分和模型在线游玩。运行命令、依赖和示例数据将随对应实现发布。
 
 ## 四个榜单
 
@@ -97,27 +43,29 @@ export GAMEAGENT_MODEL='模型 ID'
 - **动作粒度**：`native` 原生按键 · `macro` 官方持续动作库
 - **经验来源**：`auto` 全自动（主榜）· `human-reviewed` 经过人工审核
 
-详细定义见 [设计文档](docs/design.md)。
+主榜采用 `A0`、`paused` 和 `auto`，并按动作粒度分别报告。
 
 ---
 
 ## 游戏与任务
 
-每个任务都满足四条：起点可以重复构造、成败由游戏本身判定、有不公开的留出集、有明确的比较指标。
+下表是接入计划。候选任务需满足四条：起点可以重复构造、成败由游戏本身判定、有不公开的留出集、有明确的比较指标。
 
-| 层级 | 游戏 | 任务 | 留出单位 | 状态 |
+| 层级 | 游戏 | 任务 | 留出单位 | 计划 |
 |---|---|---|---|---|
-| T0 | MiniGrid LavaGap / DoorKey、Taxi | 到达终点 / 载客送达 | 地图布局 | ✅ v0.1 |
-| T1 | 杀戮尖塔 2 | 赢下单场战斗 | 牌组和敌人组合 | ✅ v0.1 |
-| T2 | 胡闹厨房 2 | 双人协作按时交单 | 厨房布局 | 🚧 v0.3 |
-| T2 | 潜水员戴夫 | 氧气耗尽前返回水面 | 下潜点 | 🚧 v0.3 |
-| T3 | GTA V | 驾车抵达检查点 | 路线 | 🎬 演示榜 |
-| T3 | 荒野大镖客 2 | 骑马抵达目的地 | 起点 | 🚧 v0.4 |
-| T3 | 赛博朋克 2077 | 徒步到达任务标记 | 标记位置 | 🚧 v0.4 |
+| T0 | MiniGrid LavaGap / DoorKey、Taxi | 到达终点 / 载客送达 | 网格布局 / Taxi 起始状态与目的地 | 首版目标 |
+| T1 | 杀戮尖塔 2 | 赢下单场战斗 | 牌组和敌人组合 | 首版目标 |
+| T2 | 胡闹厨房 2 | 双人协作按时交单 | 厨房布局 | v0.3 目标 |
+| T2 | 潜水员戴夫 | 氧气耗尽前返回水面 | 下潜点 | v0.3 目标 |
+| T3 | GTA V | 驾车抵达检查点 | 路线 | 演示任务 |
+| T3 | 荒野大镖客 2 | 骑马抵达目的地 | 起点 | v0.4 目标 |
+| T3 | 赛博朋克 2077 | 徒步到达任务标记 | 标记位置 | v0.4 目标 |
 
 ---
 
 ## 提交成绩
+
+以下是拟定的提交格式，可用于准备记录。正式收榜将在任务集与评分程序发布后开始。
 
 1. 在 dev 集上跑出结果，放到 `results/<日期>_<模型>_<agent名>/` 目录下：
 
@@ -129,11 +77,8 @@ export GAMEAGENT_MODEL='模型 ID'
    └── README.md            # 方法简介；使用人工审核经验时，附审核记录
    ```
 
-2. 提交 PR。CI 会自动：校验格式 → **从原始日志重新计算分数**（不采信提交者自报的数字）→ 回放 T0 对局 → 生成榜单预览。
-3. 合并后，成绩以 ⚪ self-reported 身份上榜。
-4. 想获得 ✅ verified：[提交官方评测申请](../../issues/new?template=official-eval.md)。我们会用私有留出集运行你的 agent，并回填结果。
-
-完整流程和字段说明见 [docs/submit.md](docs/submit.md)。
+2. 计划通过 PR 收集成绩，由 CI 校验格式、从原始轨迹重新计分、回放 T0 对局，并生成榜单预览。
+3. 公开 dev 集自测成绩标为 `self-reported`。官方复跑或在私有留出集完成评测后，成绩可标为 `verified`，并注明任务集和验证方式。两种任务集的结果分别展示。
 
 ### 规则摘要
 
@@ -148,15 +93,10 @@ export GAMEAGENT_MODEL='模型 ID'
 
 ## 参与贡献
 
-| 想做什么 | 入口 |
-|---|---|
-| 提交一个成绩 | [提交成绩](#提交成绩) |
-| 接入一款新游戏 | [游戏提案](../../issues/new?template=new-game.md) · [适配器指南](docs/adapters.md) |
-| 为已有游戏添加任务 | [任务提案](../../issues/new?template=new-task.md) |
-| 复现结果不一致 | [复现反馈](../../issues/new?template=reproduction.md) |
-| 第一次贡献 | 查看 [`good first issue`](../../labels/good%20first%20issue) |
+有仓库访问权限的贡献者可以通过 [GitHub Issues](https://github.com/Coolnextai/PlayGame-bench/issues) 提议新游戏、补充任务或反馈复现差异。游戏提案请说明起点如何重置、游戏如何判定成败，以及如何划分训练任务和留出任务。
 
 新游戏适配器的 PR 需要附上：
+
 - [ ] `facts_manifest.yaml`：逐个字段说明信息来源，以及玩家在什么界面能看到它
 - [ ] `bench_reset` / `bench_judge` / `bench_variant` 三个函数的实现
 - [ ] 一条动作前后的游戏回执样例
@@ -168,33 +108,32 @@ export GAMEAGENT_MODEL='模型 ID'
 
 ## 版本
 
-bench 使用语义化版本。任务、适配器、划分方式或评分规则任何一项变化，都会发布新版本。**不同版本的成绩不放在一起排名。** 每个版本发布时，上一版的私有留出集转为公开。变更记录见 [CHANGELOG.md](CHANGELOG.md)。
+计划使用语义化版本。任务、适配器、划分方式或评分规则任何一项变化，都会发布新版本。**不同版本的成绩不放在一起排名。** 每个版本发布时，上一版的私有留出集转为公开。
 
 ## 局限与声明
 
-- RSIPlay-Bench 由 RSIPlayGames 团队维护，RSIPlayGames 也是参评者之一。为规避利益冲突，评测代码、全部轨迹和评分脚本都公开，排名前 10 的成绩由第三方复跑。
+- PlayGame-bench 由 RSIPlayGames 团队维护，RSIPlayGames 也是参评者之一。为降低利益冲突，计划在正式发布时公开评分代码与可共享轨迹，并安排第三方复跑排名前 10 的成绩。
 - 3A 游戏不是确定性的，只承诺统计意义上可复现。
 - 本仓库**不分发任何商业游戏**。评测只使用单机离线模式，请勿在任何在线模式中使用相关 mod。
 
-完整说明见 [LIMITATIONS.md](LIMITATIONS.md)。
+商业游戏需自备正版。按当前接入规划，杀戮尖塔 2 使用 autoSpire，GTA V 在 Windows 上使用 ScriptHookV 和 ScriptHookVDotNet。具体兼容版本待适配后公布。
 
 ## 引用
 
 ```bibtex
-@software{rsiplay_bench_2026,
-  title  = {RSIPlay-Bench: Measuring Whether AI Agents Improve at Real Video Games},
+@software{playgame_bench_2026,
+  title  = {PlayGame-bench: Measuring Whether AI Agents Improve at Real Video Games},
   author = {{Coolnextai}},
   year   = {2026},
-  url    = {https://github.com/Coolnextai/RSIPlay-Bench},
-  version = {0.1.0}
+  url    = {https://github.com/Coolnextai/PlayGame-bench}
 }
 ```
 
-GitHub 页面右侧的 “Cite this repository” 也可以导出其他引用格式。
+引用具体评测时，请同时记录所用提交的 SHA。
 
 ## 许可
 
-代码：[Apache-2.0](LICENSE) · 任务、轨迹与成绩数据：CC BY 4.0 · 第三方控制层的许可见 [docs/licenses/](docs/licenses/)
+拟采用 Apache-2.0 发布评测代码，采用 CC BY 4.0 发布自有任务、轨迹与成绩数据。正式许可文件待发布。第三方游戏和控制层适用各自的许可条款。
 
 ## 致谢
 
