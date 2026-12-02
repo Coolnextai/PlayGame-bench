@@ -1,8 +1,8 @@
-# PlayGame-bench
+# RSIGames-PlayBench
 
-**用同一套 RSIPlayGame 框架玩同一组游戏任务，不同模型各能拿多少分？**
+**用同一套 RSIGames-Play 框架玩同一组游戏任务，不同模型各能拿多少分？**
 
-PlayGame-bench 定义模型测试标准。RSIPlayGame 负责观察游戏、调用模型、执行动作并记录游戏回执。这里规定比较时固定哪些条件、如何把回执换算成分数，以及一条成绩需要哪些证据。[RSIPlayGame 项目说明](https://github.com/Coolnextai/RSIPlayGame/blob/main/README.zh-CN.md)
+RSIGames-PlayBench 定义模型测试标准。RSIGames-Play 负责观察游戏、调用模型、执行动作并记录游戏回执。这里规定比较时固定哪些条件、如何把回执换算成分数，以及一条成绩需要哪些证据。[RSIGames-Play 项目说明](https://github.com/Coolnextai/RSIGames-Play/blob/main/README.zh-CN.md)
 
 首批正式评测拟覆盖下列八项能力。表中是待接入的任务设计，正式成绩将在适配器能复位起点、导出判分证据后发布。MiniGrid 和 Taxi 归入历史开发样例。下文保留 LavaGap 的复现配置，供核对旧记录。
 
@@ -46,22 +46,22 @@ PlayGame-bench 定义模型测试标准。RSIPlayGame 负责观察游戏、调�
 
 | 要固定的条件 | LavaGap 公开开发集 |
 | --- | --- |
-| 框架与环境 | RSIPlayGame 提交 `8006f9339a6ebf33f6f6198ba65a58f9392b4dd6`，使用该提交的运行时、依赖配置和 `doorworld` 适配器。 |
+| 框架与环境 | RSIGames-Play 提交 `8006f9339a6ebf33f6f6198ba65a58f9392b4dd6`，使用该提交的运行时、依赖配置和 `doorworld` 适配器。 |
 | 游戏与起点 | `MiniGrid-LavaGapS7-v0`。公开种子 `1000 1001 1003 1004`，各重复 3 次。游戏种子用于复现地图，模型输出仍可能变化。 |
 | 每局预算 | 最多 35 个原生动作，墙钟时间上限 180 秒。每局从新的游戏状态和模型会话开始。 |
 | 观察与动作 | 所有模型使用相同的全图观察、路线辅助（`routes=True`）、基础提示词与候选动作生成逻辑。游戏按原生动作推进。 |
 | 经验条件 | 主榜使用 `baseline` 的 12 局。脚本还会交错运行 12 局 `with_hint`，用于独立的经验收益分析。 |
 | 模型接入 | 使用同一流式 Chat Completions 和工具调用接口。登记完整模型 ID、服务商、测试日期和可用的版本快照。固定框架可控的生成设置，披露服务端默认值、推理模式和不可控差异。 |
 
-使用框架实际提供的文本观察与工具。测试过程中不追加针对某一模型或地图的提示、不人工选动作、不检索攻略。若模型需要翻译提示词、更换动作接口或修改运行时才能接入，另列为不同配置。首轮是公开开发集，正式留出集需另行冻结并隔离训练与调参过程。[框架启动配置](https://github.com/Coolnextai/RSIPlayGame/blob/8006f9339a6ebf33f6f6198ba65a58f9392b4dd6/run.py) · [适配器源码](https://github.com/Coolnextai/RSIPlayGame/blob/8006f9339a6ebf33f6f6198ba65a58f9392b4dd6/adapters/doorworld.py)
+使用框架实际提供的文本观察与工具。测试过程中不追加针对某一模型或地图的提示、不人工选动作、不检索攻略。若模型需要翻译提示词、更换动作接口或修改运行时才能接入，另列为不同配置。首轮是公开开发集，正式留出集需另行冻结并隔离训练与调参过程。[框架启动配置](https://github.com/Coolnextai/RSIGames-Play/blob/8006f9339a6ebf33f6f6198ba65a58f9392b4dd6/run.py) · [适配器源码](https://github.com/Coolnextai/RSIGames-Play/blob/8006f9339a6ebf33f6f6198ba65a58f9392b4dd6/adapters/doorworld.py)
 
 ## 如何复现开发集对局
 
-以下命令在 **RSIPlayGame 仓库**运行。上游支持 macOS / Linux，使用 Python 3.12。在线游玩另需 Node.js 24+、npm，以及支持流式响应和工具调用的模型服务。
+以下命令在 **RSIGames-Play 仓库**运行。上游支持 macOS / Linux，使用 Python 3.12。在线游玩另需 Node.js 24+、npm，以及支持流式响应和工具调用的模型服务。
 
 ```sh
-git clone https://github.com/Coolnextai/RSIPlayGame.git
-cd RSIPlayGame
+git clone https://github.com/Coolnextai/RSIGames-Play.git
+cd RSIGames-Play
 git checkout --detach 8006f9339a6ebf33f6f6198ba65a58f9392b4dd6
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
@@ -78,7 +78,7 @@ python3.12 -m venv .venv
   --seeds 1000 1001 1003 1004 --repeats 3 --steps 35 --seconds 180
 ```
 
-完整运行会在 `local/paired-lava-*/report.json` 留下 24 条逐局记录。按 `arm` 分组，检查每组的 `(seed, repeat)` 恰好覆盖 12 个计划局，再从 `summary.baseline.win_rate × 100` 读取主分，从 `summary.baseline.mean_native_steps` 读取平均原生动作数。离线回放验证的是已归档动作，新模型的成绩必须来自该模型的在线对局。[成对游玩脚本](https://github.com/Coolnextai/RSIPlayGame/blob/8006f9339a6ebf33f6f6198ba65a58f9392b4dd6/benchmarks/paired_play.py) · [离线回放脚本](https://github.com/Coolnextai/RSIPlayGame/blob/8006f9339a6ebf33f6f6198ba65a58f9392b4dd6/benchmarks/replay.py)
+完整运行会在 `local/paired-lava-*/report.json` 留下 24 条逐局记录。按 `arm` 分组，检查每组的 `(seed, repeat)` 恰好覆盖 12 个计划局，再从 `summary.baseline.win_rate × 100` 读取主分，从 `summary.baseline.mean_native_steps` 读取平均原生动作数。离线回放验证的是已归档动作，新模型的成绩必须来自该模型的在线对局。[成对游玩脚本](https://github.com/Coolnextai/RSIGames-Play/blob/8006f9339a6ebf33f6f6198ba65a58f9392b4dd6/benchmarks/paired_play.py) · [离线回放脚本](https://github.com/Coolnextai/RSIGames-Play/blob/8006f9339a6ebf33f6f6198ba65a58f9392b4dd6/benchmarks/replay.py)
 
 ## 终局、超时与重跑
 
@@ -112,12 +112,4 @@ python3.12 -m venv .venv
 | Track F · 框架对照 | 同一模型直接调用与经框架运行有何差别？ | 固定模型、信息和预算，对比两种运行方式；单独报告。 |
 | Track R · 递归学习 | 经验提取方法经过多轮修订是否改善？ | 后续研究项，各代使用新的留出任务。 |
 
-DoorKey、Taxi 等已有上游归档可用于验证回放。加入多模型榜前，每个游戏需冻结任务清单、可重置起点、成功判据、预算与轨迹格式。杀戮尖塔 2、胡闹厨房 2、潜水员戴夫、GTA V、荒野大镖客 2 和赛博朋克 2077 属于商业游戏接入规划，实际评测需自备正版并核对适配器支持。跨游戏总分待任务集及权重冻结后发布，以免某款游戏仅因对局数更多而主导排名。[上游适配器协议](https://github.com/Coolnextai/RSIPlayGame/blob/8006f9339a6ebf33f6f6198ba65a58f9392b4dd6/docs/adapters.md)
-
-## 贡献与引用
-
-通过 [GitHub Issues](https://github.com/Coolnextai/PlayGame-bench/issues) 提交新任务、复现差异或评分规则建议。新任务请附初始状态、模型可见信息、动作集合、胜负判据及至少一条游戏回执。引用成绩时请写明模型版本、框架和本标准的提交 SHA、任务集，以及逐局记录位置。
-
-拟采用 Apache-2.0 发布评测代码、CC BY 4.0 发布自有任务和成绩数据，正式许可文件待发布。第三方游戏与控制层适用各自条款。
-
-相关工作：[BALROG](https://arxiv.org/abs/2411.13543) · [Orak](https://arxiv.org/abs/2506.03610) · [GVGAI-LLM](https://arxiv.org/abs/2508.08501) · [GameVerse](https://arxiv.org/abs/2603.06656)
+DoorKey、Taxi 等已有上游归档可用于验证回放。加入多模型榜前，每个游戏需冻结任务清单、可重置起点、成功判据、预算与轨迹格式。杀戮尖塔 2、胡闹厨房 2、潜水员戴夫、GTA V、荒野大镖客 2 和赛博朋克 2077 属于商业游戏接入规划，实际评测需自备正版并核对适配器支持。跨游戏总分待任务集及权重冻结后发布，以免某款游戏仅因对局数更多而主导排名。[上游适配器协议](https://github.com/Coolnextai/RSIGames-Play/blob/8006f9339a6ebf33f6f6198ba65a58f9392b4dd6/docs/adapters.md)
