@@ -1,5 +1,7 @@
 # RSIGames-PlayBench
 
+**English** · [简体中文](README.md)
+
 RSIGames-PlayBench defines reproducible game tasks for comparing models under the same [RSIGames-Play framework](https://github.com/Coolnextai/RSIGames-Play). The framework observes the game and executes model actions. This repository fixes the tasks, budgets and scoring rules. The [Chinese specification](README.md) includes all 24 task instructions, the input submission format and the roadmap.
 
 **v0.1 pilot.** The first suite targets NES Super Mario Bros. Scene calibration and emulator replay are in development. No official scores have been published.

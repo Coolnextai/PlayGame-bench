@@ -1,6 +1,6 @@
 # RSIGames-PlayBench
 
-[English overview](README.en.md)
+[English](README.en.md) · **简体中文**
 
 **把 AI 打游戏的能力拆成可复核的小题：同一框架、同一组题目，换模型看分数。**
 
