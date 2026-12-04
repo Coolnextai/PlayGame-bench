@@ -13,8 +13,6 @@
 
 [短任务逐帧记录与代表录像](benchmarks/smb1/README.md#完整录像) · [整关 120 局成绩 CSV](benchmarks/smb1-world-1-1/runs.csv) · [整关对照录像](benchmarks/smb1-world-1-1/results.zh-CN.md#代表录像与逐局成绩)
 
-另有 [MiniGrid LavaGap 动作保护对照](benchmarks/lavagap/README.md)。在同一地图、相同步数预算下，关闭保护成功 8/10 局，开启保护成功 9/10 局。全程记录到的实际拦截次数为 0。
-
 ## 离线复核
 
 在本仓库根目录用 Python 3 运行以下命令。两项复核均使用仓库内的记录，无需模型密钥或游戏 ROM。
@@ -26,4 +24,4 @@ python3 benchmarks/smb1-world-1-1/score.py
 
 短任务评分器按逐帧事件重算通过题数与过程分。整关脚本按位置复算 111 局未通关得分，并按终局帧数与允许的状态奖励核对 9 局通关成绩。完整录像由原项目的 GitHub Releases 托管。
 
-[模型与框架对照方法](docs/evaluation.md) · [LavaGap 历史配对协议](docs/legacy/lavagap.md) · [SMB1 v1 历史规范](benchmarks/smb1/archive/smb1-v1.md) · [上游框架与数据版本](https://github.com/Coolnextai/RSIGames-Play/tree/3481dcf1bb54b0976da094a037a2a79cea8b2db5) · [上游代码许可](benchmarks/LICENSE)
+[模型与框架对照方法](docs/evaluation.md) · [SMB1 v1 历史规范](benchmarks/smb1/archive/smb1-v1.md) · [上游框架与数据版本](https://github.com/Coolnextai/RSIGames-Play/tree/3481dcf1bb54b0976da094a037a2a79cea8b2db5) · [上游代码许可](benchmarks/LICENSE)

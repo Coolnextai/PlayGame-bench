@@ -377,7 +377,6 @@ SMB1 原版关卡在训练数据中极为常见，因此：
 | [事件判分器](https://github.com/Coolnextai/RSIGames-PlayBench/blob/19de48afb69699e7afbd83a33f2f843a4344472e/smb1/score.py) · [规则测试](https://github.com/Coolnextai/RSIGames-PlayBench/blob/19de48afb69699e7afbd83a33f2f843a4344472e/smb1/test_score.py) | 单局结局、能力分、综合分与置信区间 |
 | [适配器协议](../replay-protocol.md) | v0.2 输入回放、RAM 事件与标定要求 |
 | [提交目录](https://github.com/Coolnextai/RSIGames-PlayBench/blob/19de48afb69699e7afbd83a33f2f843a4344472e/submissions/README.md) | 正式成绩的接收条件 |
-| [LavaGap 归档](../../../docs/legacy/lavagap.md) | MiniGrid 历史开发集的复现配置 |
 
 公开标定表、模拟器回放工具及榜单生成页随对应里程碑发布。
 

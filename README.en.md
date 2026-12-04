@@ -13,8 +13,6 @@ Two Super Mario Bros. benchmarks compare 15 models and measure how the same mode
 
 [Short-task recordings](benchmarks/smb1/README.md#完整录像) · [120 full-level runs (CSV)](benchmarks/smb1-world-1-1/runs.csv) · [Full-level results and recordings](benchmarks/smb1-world-1-1/results.en.md)
 
-The [MiniGrid LavaGap comparison](benchmarks/lavagap/README.md) covers an action guard on one fixed layout. With the same step budget, the agent won 8/10 runs with the guard disabled and 9/10 with it enabled. No guard blocks were recorded.
-
 ## Verify the scores
 
 Run both commands from the repository root with Python 3. They read the archived data and require no model credentials or game ROM.
@@ -26,4 +24,4 @@ python3 benchmarks/smb1-world-1-1/score.py
 
 The short-task scorer derives passes and progress from frame events. The full-level audit reconstructs 111 unfinished scores from position and checks nine clear scores against finish ticks and permitted status bonuses. Full recordings are hosted in the upstream GitHub Releases.
 
-[Evaluation protocol](docs/evaluation.md) · [LavaGap paired protocol](docs/legacy/lavagap.md) · [Archived SMB1 v1 specification](benchmarks/smb1/archive/smb1-v1.md) · [Upstream framework and data revision](https://github.com/Coolnextai/RSIGames-Play/tree/3481dcf1bb54b0976da094a037a2a79cea8b2db5) · [Upstream code license](benchmarks/LICENSE)
+[Evaluation protocol](docs/evaluation.md) · [Archived SMB1 v1 specification](benchmarks/smb1/archive/smb1-v1.md) · [Upstream framework and data revision](https://github.com/Coolnextai/RSIGames-Play/tree/3481dcf1bb54b0976da094a037a2a79cea8b2db5) · [Upstream code license](benchmarks/LICENSE)
