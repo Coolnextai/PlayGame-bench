@@ -1,8 +1,8 @@
 # Mario run index and scoring
 
-[Run index](runs.csv) · [Recordings](https://github.com/Coolnextai/RSIGames-Play/releases/tag/media-v2) · [中文结果](results.zh-CN.md#冻结规则后的复测) · [English results](results.en.md#retesting-frozen-rules)
+[Run index](runs.csv) · [Recordings](recordings/) · [中文结果](results.zh-CN.md#冻结规则后的复测) · [English results](results.en.md#retesting-frozen-rules)
 
-From the repository root, run `python3 benchmarks/smb1-world-1-1/score.py`. It checks 120 records and prints mean scores and clear counts by condition, model, checkpoint and world. The release contains eight selected originals. Compare a downloaded file with its `original_mp4_sha256` using `shasum -a 256 FILE.mp4`.
+From the repository root, run `python3 benchmarks/smb1-world-1-1/score.py`. It checks 120 records and prints mean scores and clear counts by condition, model, checkpoint and world. The recordings directory contains all eight publicly released original MP4s. Compare a downloaded file with its `original_mp4_sha256` using `shasum -a 256 FILE.mp4`.
 
 | Fields | Source and interpretation |
 | --- | --- |
@@ -11,7 +11,7 @@ From the repository root, run `python3 benchmarks/smb1-world-1-1/score.py`. It c
 | `world`, `start_x`, `seed`, `train_seed`, `warmup_frames` | Each run starts at X=40. The evaluation protocol gives the same-world warm-ups of 11, 29 and 47 frames and the cross-world warm-ups of 13 and 37. For both models, training rounds 1–5 used 0, 6, 12, 18 and 24 frames. Training identifiers such as `warmup-6` describe timing. For Astra rounds 6–10, the supplied report records the starting world and position but omits the warm-up timing. Both training-seed and warm-up fields are therefore blank for those five runs. |
 | `score`, `furthest_x`, `cleared`, `final_tick` | Scores and positions come from the run summaries and recording labels. Clear outcomes agree with the experiment report. Finish ticks for clears are from the recording HUD and report. DeepSeek cleared training rounds five and six with Astra’s rules in 1,295 ticks. Its later training clears and three v5 retest clears took 1,228. |
 | `harness_version`, `mean_decision_latency_ms`, `first_input_frame` | The original harness revision and per-decision logs were unavailable. These fields are empty. Video frames at 30 fps cannot identify the exact first effective input in the 45 Hz physics timeline. |
-| `published_video_url`, `original_mp4_sha256` | Eight selected runs link to release assets. All 120 have digests for comparison with the source collection. The scoring index uses each original run once and omits duplicate showcase copies. |
+| `published_video_url`, `original_mp4_sha256` | Eight selected runs link to MP4 files hosted in PlayBench. All 120 have digests for comparison with the source collection. The scoring index uses each original run once and omits duplicate showcase copies. |
 
 ## What can be recalculated
 

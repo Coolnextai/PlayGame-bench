@@ -69,11 +69,11 @@ The final five seconds show DeepSeek reaching the flag on seed s1 with Astra’s
 
 | Comparison | Replays on the same starting seed, s1 (individual scores) |
 | --- | --- |
-| Astra plays in the first two clips. DeepSeek plays with Astra’s rules in the third. | [Unaided 6.17](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-bare-1-1-s1.mp4) · [Basic harness 15.34](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-basic-1-1-s1.mp4) · [10 training rounds 98.50](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-1-s1.mp4) |
-| Retest after 5 training rounds | [Neon 67.24](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/neon-learning-5-blind-1-1-s1.mp4) · [Astra 40.04](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-blind-1-1-s1.mp4) |
-| Highest basic-harness mean | [Hydrogen 19.27](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/hydrogen-basic-1-1-s1.mp4) |
+| Astra plays in the first two clips. DeepSeek plays with Astra’s rules in the third. | [Unaided 6.17](recordings/astra-bare-1-1-s1.mp4) · [Basic harness 15.34](recordings/astra-basic-1-1-s1.mp4) · [10 training rounds 98.50](recordings/astra-learning-10-blind-1-1-s1.mp4) |
+| Retest after 5 training rounds | [Neon 67.24](recordings/neon-learning-5-blind-1-1-s1.mp4) · [Astra 40.04](recordings/astra-learning-5-blind-1-1-s1.mp4) |
+| Highest basic-harness mean | [Hydrogen 19.27](recordings/hydrogen-basic-1-1-s1.mp4) |
 
-DeepSeek first reached the flag in training round five with Astra’s v4 rules (98.50 points). With v4 frozen, it stopped at X=1825 on all three retest starts. Astra revised the rules to v5 in round seven. DeepSeek cleared rounds eight through ten using that same version, then cleared all three retest starts with v5 frozen. [Training round five](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-training-1-1.mp4) · [Five-round retest on s1](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-blind-1-1-s1.mp4) · [Cross-world test of the ten-round checkpoint](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-2-s1.mp4)
+DeepSeek first reached the flag in training round five with Astra’s v4 rules (98.50 points). With v4 frozen, it stopped at X=1825 on all three retest starts. Astra revised the rules to v5 in round seven. DeepSeek cleared rounds eight through ten using that same version, then cleared all three retest starts with v5 frozen. [Training round five](recordings/astra-learning-5-training-1-1.mp4) · [Five-round retest on s1](recordings/astra-learning-5-blind-1-1-s1.mp4) · [Cross-world test of the ten-round checkpoint](recordings/astra-learning-10-blind-1-2-s1.mp4)
 
 <details>
 <summary>Training scores and frozen-checkpoint retests</summary>

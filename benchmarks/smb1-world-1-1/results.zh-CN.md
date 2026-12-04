@@ -69,11 +69,11 @@ DeepSeek 使用 Astra 十轮规则（v5）在种子 s1 夺旗。下图是录像�
 
 | 对照 | 同一起跑种子 s1 的录像（单局得分） |
 | --- | --- |
-| 前两档由 Astra 操作，第三档由 DeepSeek 执行 Astra 规则 | [裸跑 6.17](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-bare-1-1-s1.mp4) · [基础 Harness 15.34](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-basic-1-1-s1.mp4) · [学习 10 轮 98.50](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-1-s1.mp4) |
-| 学习 5 轮后复测 | [Neon 67.24](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/neon-learning-5-blind-1-1-s1.mp4) · [Astra 40.04](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-blind-1-1-s1.mp4) |
-| 基础 Harness 均分第一 | [Hydrogen 19.27](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/hydrogen-basic-1-1-s1.mp4) |
+| 前两档由 Astra 操作，第三档由 DeepSeek 执行 Astra 规则 | [裸跑 6.17](recordings/astra-bare-1-1-s1.mp4) · [基础 Harness 15.34](recordings/astra-basic-1-1-s1.mp4) · [学习 10 轮 98.50](recordings/astra-learning-10-blind-1-1-s1.mp4) |
+| 学习 5 轮后复测 | [Neon 67.24](recordings/neon-learning-5-blind-1-1-s1.mp4) · [Astra 40.04](recordings/astra-learning-5-blind-1-1-s1.mp4) |
+| 基础 Harness 均分第一 | [Hydrogen 19.27](recordings/hydrogen-basic-1-1-s1.mp4) |
 
-DeepSeek 在训练第 5 轮使用 Astra 的 v4 规则首次夺旗（98.50 分）。冻结 v4 后，三个复测起点均停在 X=1825。Astra 在第 7 轮修订出 v5，此后第 8 至 10 轮沿用该版本，DeepSeek 三局均夺旗。第 10 轮结束后冻结 v5，DeepSeek 又在三个复测起点全部通关。[第 5 轮学习录像](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-training-1-1.mp4) · [第 5 轮冻结后的 s1 录像](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-blind-1-1-s1.mp4) · [10 轮版跨关测试](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-2-s1.mp4)
+DeepSeek 在训练第 5 轮使用 Astra 的 v4 规则首次夺旗（98.50 分）。冻结 v4 后，三个复测起点均停在 X=1825。Astra 在第 7 轮修订出 v5，此后第 8 至 10 轮沿用该版本，DeepSeek 三局均夺旗。第 10 轮结束后冻结 v5，DeepSeek 又在三个复测起点全部通关。[第 5 轮学习录像](recordings/astra-learning-5-training-1-1.mp4) · [第 5 轮冻结后的 s1 录像](recordings/astra-learning-5-blind-1-1-s1.mp4) · [10 轮版跨关测试](recordings/astra-learning-10-blind-1-2-s1.mp4)
 
 <details>
 <summary>逐轮训练得分与冻结复测</summary>
