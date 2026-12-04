@@ -2,7 +2,7 @@
 
 # RSIGames-PlayBench
 
-**A real-time benchmark for Super Mario Bros. World 1-1**
+**How AI reads the game and times its moves in Super Mario Bros.**
 
 **English** · [简体中文](README.md)
 

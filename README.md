@@ -2,7 +2,7 @@
 
 # RSIGames-PlayBench
 
-**马力欧 1-1 实时整关评测**
+**从一局马里奥，看 AI 如何判断、何时出手**
 
 **简体中文** · [English](README.en.md)
 
