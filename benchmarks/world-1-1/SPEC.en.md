@@ -1,63 +1,129 @@
-# World 1-1 benchmark specification v1.0
+# World 1-1 benchmark specification v1.0.1
 
 **English** · [简体中文](SPEC.md)
 
-The primary comparison changes the in-game model while keeping the basic single-episode Harness fixed. Bare play and frozen-rule retests are diagnostic tracks. World 1-1 v1.0 adopts the game and control parameters of the December 3, 2026 experiment. The original experimental protocol was numbered v2.0. [Results](README.en.md) · [Run index fields](FIELDS.md)
+World 1-1 implements the [cross-game real-time protocol v2.0 (中文)](../../docs/realtime-protocol-v2.md) for Mario. Version 1.0.1 defines the observation interface, request deadline and progress bands for new runs. The December 3, 2026 results have a separate [conformance record](conformance-2026-12-03.md).
 
-## Environment and starts
+## Runtime environment
 
-Use NES Super Mario Bros., `gym-super-mario-bros`, `nes-py` and `SIMPLE_MOVEMENT`. Physics runs continuously at 45 Hz. One life ends on a clear, death, fall or action-frame timeout. Idle warm-up frames vary the initial enemy timing.
+Pin the runner, basic Harness, dependency versions, ROM digest and reset procedure for each comparison. Publish the available implementations and configuration with the manifest. Fix prompts, sampling and inference budgets across the comparison. Vary only the model role specified for the track. Report runs with a different or unpinned environment separately.
 
-| World | Start X | Flag X | Speed reference (ticks) | Action budget (ticks) | Warm-up frames, in seed order |
-| --- | ---: | ---: | ---: | ---: | --- |
-| 1-1, primary | 40 | 3161 | 1600 | 3600 | 11, 29, 47 |
-| 1-2, zero-shot transfer | 40 | 2920 | 1800 | 3800 | 13, 37 |
+## Worlds and starting timings
 
-The game runner, exact Harness revision, dependency versions, ROM and save-state hashes, full prompts and original model settings await publication. The archived records support offline scoring. Reproducing live calls at the original starts requires those missing artifacts.
+Use NES Super Mario Bros., `gym-super-mario-bros`, `nes-py` and `SIMPLE_MOVEMENT`. Physics runs continuously at 45.0 Hz. Each run has one life and ends at the flag, on death or falling into a pit, or when the action-frame budget runs out. Idle warm-up frames set the initial enemy timing.
 
-## Observations and controls
+| World | Use | Start → flag X (span) | Speed reference | Action-frame limit | Sealed evaluation timings |
+| --- | --- | --- | ---: | ---: | --- |
+| 1-1 | Primary, three fixed timings | 40 → 3161 (3121) | 1600 | 3600 | eval_1-1_s1 / s2 / s3 use 11 / 29 / 47 warm-up frames |
+| 1-2 | Zero-shot transfer, separate two-run mean | 40 → 2920 (2880) | 1800 | 3800 | eval_1-2_s1 / s2 use 13 / 37 warm-up frames |
 
-The host supplies local state from NES memory. Observations include the physics tick, stage quarter, progress percentage, grounded flag, velocities, power level, damage count, stalled ticks, relative enemy position, pit distance and width, obstacle distance and height, and low-ceiling flag. Absolute X is reserved for scoring. The original records do not document additional model image inputs, image resolution or preprocessing. The 512 × 608 dimensions apply to the recording. See the [field dictionary and detection ranges (中文)](SPEC.md#observations).
+<a id="observations"></a>
 
-| Action | Bare | Basic Harness |
+## Observations available to the model and rules
+
+Supply only the structured local NES state below to the in-game model and frame rules. Exclude images, absolute coordinates, memory dumps and the recording HUD. The host retains absolute X for scoring and audit. Tier 1 may also use the last eight steps and its subgoal. Tier 2 may use its authorized control window. Set the manifest observation format to `structured-only`.
+
+| Fields | Meaning, units and defaults |
+| --- | --- |
+| `tick` | Current physics frame. |
+| `stage_phase`, `progress_pct` | Stage quarter and progress percentage (0–100). |
+| `on_ground`, `vx`, `vy` | Grounded flag (1/0), horizontal and vertical velocities. |
+| `power_level`, `hurt_count` | Form (0 small, 1 big, 2 fire) and cumulative damage count. |
+| `stagnant_ticks` | Frames since the last increase in furthest X. |
+| `nearest_enemy_dx`, `nearest_enemy_dy` | Relative horizontal and vertical distance to the nearest active enemy within −20 to 160 horizontal pixels. Ignore flattened enemies. Use horizontal distance 999 when none qualifies. |
+| `pit_dx`, `pit_width` | Distance to and width of the nearest gap within 132 pixels ahead. Defaults are 999 and 0. |
+| `obs_dx`, `obs_height` | Distance to and height of the nearest solid obstacle within 104 pixels ahead. Height ranges from 1 to 4 tiles. Defaults are 999 and 0. |
+| `ceil_low` | Low brick ceiling overhead (1/0). |
+
+<a id="controls"></a>
+
+## Actions and control by tier
+
+**Tier 0 (bare)** selects one fixed-duration action. While a request is pending, finish the action and release all buttons (NOOP). There is no hazard handoff or dodge. **Tier 1 (basic Harness)** tracks the last eight steps and a subgoal, resetting both each episode.
+
+| Action | Tier 0 | Tier 1 | Tier 1 execution |
+| --- | --- | --- | --- |
+| Wait | `noop_15` | `noop_15` | Idle for 15 frames. |
+| Step back | `left_16` | `left_18` | Move left for 18 frames to make room for a run-up. |
+| Walk right | `right_24` | `right_24` | Advance for 24 frames, handing off at the first hazard. |
+| Cruise right | `right_run_36` | `right_run_45` | Run for up to 120 frames, handing off at the first hazard. |
+| Short jump | `jump_short_14` | `jump_short_16` | Jump right for 16 frames over obstacles 1–2 tiles high. |
+| High jump | `jump_high_28` | `jump_high_34` | Clear pipes 2–4 tiles high or wide gaps. Near a tall obstacle, retreat 16 frames, run up for 16, then jump for 34. |
+| Jump in place | `jump_up_12` | `jump_up_14` | Jump vertically for 14 frames. |
+
+After four cruise frames, Tier 1 stops and hands control back on first entry into any threshold: `pit_dx ≤ 32`, `0 ≤ nearest_enemy_dx ≤ 48`, `obs_dx ≤ 22`, or a wall stall with `stagnant_ticks ≥ 14`. If the model chooses to run while already within a threshold at dispatch, let that command proceed.
+
+While waiting in Tier 1, default to NOOP and freeze the NES 400-second countdown. Physics continues. Allow an A-only defensive jump only when grounded and `−6 ≤ nearest_enemy_dx ≤ 26`. Horizontal velocity must be zero and furthest X must not increase during this defense. Cap total elapsed physics frames at `3 × tick_limit` (10800 on 1-1).
+
+**Tier 2** uses `learning-layer-v2`. Fix the in-game model within a comparison and register the between-episode rule author separately.
+
+- The online model issues `reserve_45` or `reserve_90` to open a frame-rule window. Outside the window only `dodge` may act. Advance and offensive jumps require authorization.
+- The channels are `dodge` (avoid danger), `offense` (clear obstacles or stomp enemies) and `move` (advance). Higher priority preempts lower priority. Release A on the first frame between consecutive jumps.
+- Disable built-ins in rule expressions (`__builtins__ = {}`). The function allowlist is `abs, min, max, sqrt, clamp, sign, floor, ceil, fmod`.
+- Train for at most ten 1-1 episodes with an additional checkpoint after round five. Allow up to six paired replay trials at the same start per round, twelve frame rules per controller and 240 characters per condition. Identify the five- and ten-round checkpoints by rule author and `ckpt-r5` or `ckpt-r10`. Freeze and hash the controller (SHA-256) before read-only retests.
+
+## Leaderboard and diagnostic tracks
+
+| Track | Fixed conditions | Report |
 | --- | --- | --- |
-| Wait | `noop_15` | `noop_15` |
-| Step back | `left_16` | `left_18` |
-| Walk right | `right_24` | `right_24` |
-| Run right | `right_run_36` | `right_run_45`, cruise for at most 120 frames |
-| Short jump | `jump_short_14` | `jump_short_16` |
-| High jump | `jump_high_28` | `jump_high_34`, with a 16-frame retreat and 16-frame run-up near a tall obstacle |
-| Jump in place | `jump_up_12` | `jump_up_14` |
+| Basic Harness · primary | Tier 1, reset per episode. Fix implementation, prompts, budget and three start timings. Vary the player model. | Group by mean progress. Report seed scores, mean, range, furthest X and clears with denominator. |
+| Bare · diagnostic | Pair Tier 0 to Tier 1 by player model and start. | Report paired differences and their mean. S₁ − S₀ includes control logic, action duration and compound moves. A common floor score serves only as a baseline. |
+| Frozen rules · diagnostic | Fix the player model and group by rule author, training budget and checkpoint. | Report rounds five and ten separately. Report 1-2 transfer over two starts separately. Claims about rule extraction require an equal-practice control with extraction disabled. Transfer gains require a same-start baseline. |
 
-Bare play holds the current input until the action ends, then releases the buttons while waiting. The basic Harness tracks a subgoal and the last eight actions. After four cruise frames it hands control back on first entry into a hazard threshold: pit distance ≤32, enemy distance 0–48, obstacle distance ≤22, or a wall stall of at least 14 ticks. A new run command issued inside the danger zone proceeds. While waiting, only a stationary A jump is allowed when grounded and an enemy is −6 to 26 pixels away. The NES countdown freezes during the wait, physics continues, and the wall-clock cap is three times the action-frame budget.
+Take the unrounded arithmetic mean of per-run progress fractions `p` defined below. Q1 covers [0%, 25%), Q2 [25%, 50%), Q3 [50%, 75%) and Q4 [75%, 100%]. Show bands in descending order and models alphabetically within each band. Leave incomplete panels unbanded. Bands describe distance covered. Statistical differences between models require separate evidence.
 
-For frozen rules, `reserve_45` and `reserve_90` authorize rule windows. Only the dodge channel operates outside a window. Train on 1-1 for up to ten rounds with a five-round checkpoint, at most six paired replay trials per round, at most twelve rules and at most 240 characters per condition. Freeze and hash the controller before retesting. [Rule channels and expression whitelist (中文)](SPEC.md#controls)
+## Episode scoring and calibration
 
-## Ranking, diagnostics and scoring
+Use `p = clamp((max_x − start_x) / (goal_x − start_x), 0, 1)` with the world-specific flag and speed reference. Round decimal scores half up to two places. [Scorer](score.py)
 
-Rank basic Harness configurations by the arithmetic mean on the three 1-1 starts. Show seed scores, furthest X and clears out of three. Tied means share a rank. Compare bare runs on matching starts. Group frozen-rule diagnostics by player, rule author, practice budget and checkpoint. Report transfer separately. To attribute a gain to rule extraction, use a practice-matched control with extraction disabled. To attribute a transfer gain, use a matched baseline on 1-2.
+| Outcome | Calculation |
+| --- | --- |
+| Unfinished | `min(69.90, round(70 × p, 2))` |
+| Clear | `80 + status_bonus + round(15 × min(1, ref_clear_ticks / final_tick), 2)` |
+| Status bonus | Use `hurt_count` and `final_power_level`. An undamaged big or fire finish earns 5. An undamaged small finish earns 3.5. A finish after a damage downgrade earns 1.5. |
 
-Let `p = clamp((max_x − start_x) / (flag_x − start_x), 0, 1)`. Round to two decimal places, half up.
+On 1-1, staying at X=40 scores 0. An unfinished run reaching X=315 scores 6.17. An undamaged small finish in 1228 ticks scores 80 + 3.5 + 15 = 98.50. [Results and component evidence](README.en.md)
 
-- Unfinished score: `min(69.90, round(70 × p, 2))`.
-- Clear score: `80 + status_bonus + round(15 × min(1, reference_ticks / final_tick), 2)`. Without damage, the status bonus is 5 for a powered finish and 3.5 for a small finish. After damage it is 1.5.
-- On 1-1, X=315 without a clear yields 6.17. An undamaged small finish in 1228 ticks yields 98.50.
+## Execution, retries and statistics
 
-## Execution and reporting
+- Use independent sessions per model, track and frozen checkpoint. Run at least one episode on each of s1, s2 and s3 for 1-1, and both s1 and s2 if reporting 1-2. Each submission represents a complete paired panel. Report training separately and explain missing planned starts.
+- Retry only a documented network or service failure at the original start, retaining the original attempt, reason and retry link. Count gameplay deaths, exhausted budgets, invalid model output and invalid actions by their actual outcome. For each in-game request, start a monotonic 10.0-second deadline at dispatch. Keep physics running. Discard late responses, do not retry the expired request, and log its ID, elapsed wait and physics tick. Release expired inputs and continue under the tier's standby rules. Use a fresh observation for the next decision. Declare and fix a separate deadline for between-episode calls.
+- Publish individual scores, arithmetic mean, range and clears with denominator. The three fixed starts form a finite panel. For additional independently sampled random starts, give a 95% Wilson interval for clear rate. Report paired differences on common starts. State the independent-binomial assumption if illustrating intervals for the fixed panel.
+- Published starts support verification. Preregister and seal fresh starts for blind evaluation. Report expanded start sets, segment tasks and new levels under a separate version.
 
-Use clean sessions. A complete configuration has at least one run at each designated timing: three on 1-1, two for a reported 1-2 transfer. Keep training separate. Mark missing planned runs or configurations as incomplete. Repeat a seed only for a documented infrastructure failure, retaining the original record and the retry linkage. Gameplay failures and invalid model actions count. Register request deadlines and elapsed waits. The original request timeout is unknown.
+<a id="audit-files"></a>
 
-Report seed scores, mean, range and clear count with denominator. The published fixed starts form a finite panel. For a separate experiment on independently sampled timings, report a 95% Wilson interval for the clear rate and pair comparisons by timing. Any interval for the fixed panel must state the independent-binomial assumption. Register fresh, sealed timings for new blind tests. Additional worlds or segmented tasks require separate versioned results.
+## Evidence per episode
 
-## Submission and review
+| Run file | Requirements |
+| --- | --- |
+| `video.mp4` | Full-length H.264 yuv420p at 512 × 608, 30 fps. Top HUD shows model group, physics frame, furthest X and live score. Bottom HUD shows LEFT, RIGHT, B RUN, A JUMP, remaining reservation frames (RSV) and current control source (online command ID, handoff, standby or rule ID). |
+| `operations_log.jsonl` | Record the physics frame and scene coordinates for every input change, command acceptance, hazard handoff, stationary dodge and rule trigger. |
+| `result.json` | Record outcome and reason, furthest X, score components and `input_sha256` over the frame-by-frame input sequence. |
 
-Use the [manifest template](submission-template.json). Replace null placeholders with actual values or record the provider's reason for nondisclosure. For a learning configuration, register the rule model with the same fields as the decision model. Attach the complete prompts, dependency and source revisions, and hashes. Never include credentials or game ROMs.
+Use the MP4 digest to identify a recording, the input digest to verify the input stream and the frozen-file digest to identify a controller.
 
-Each submission contains `manifest.json`, `runs.csv`, `prompts/` and an `episodes/<run-id>/` directory per attempt. Learning submissions also include frozen controllers in `checkpoints/`. Each episode includes the 30 fps H.264 yuv420p recording, a frame-numbered action and control-source log, the physical-frame input sequence with its encoding and SHA-256, and a result receipt giving outcome, furthest X, finish tick, damage count, final form and score components. [Filenames and recording HUD requirements (中文)](SPEC.md#audit-files)
+## Submission and maintainer review
 
-1. Check file digests, run mappings, environment and model configurations, matched starts, training budgets, freeze timing, and failures or retries.
-2. Run `python3 benchmarks/world-1-1/score.py path/to/runs.csv` from the repository root. Check planned groups against the manifest as well as seed coverage within each observed group.
-3. Verify input digests, replay in the pinned environment, and compare terminal events, position, finish ticks, damage, final form and button sources with receipts and recordings. Recalculate the status and speed bonuses.
-4. Record the reviewer, revisions, verification scope and missing evidence. The published clear scores are consistent with the index. Full input replay verification is pending the original environment and receipts.
+Copy the [manifest template](submission-template.json). Record immutable runner and Harness revisions, dependencies and game-file digests. For each applicable model role, record provider, ID, serving revision, invocation date, temperature, reasoning mode, sampling parameters and timeout. Explain provider nondisclosure. Include the complete prompts with role, filename, version and SHA-256. Exclude ROMs, keys and authorization headers.
 
-Version 1.0 separates the leaderboard from diagnostic tracks and specifies evidence for future submissions. Version changes affecting comparability must retain previous records and their scorer. [Version history](../../docs/glossary.md)
+```text
+manifest.json                 # one configuration and a complete paired panel
+runs.csv                      # columns defined in FIELDS.md
+prompts/                      # player, learner and controller prompts as applicable
+episodes/<run-id>/
+  video.mp4
+  operations_log.jsonl        # button, source and event changes by physics frame
+  inputs.jsonl                # controller input every physics frame, including releases and waits
+  result.json                 # outcome, finish tick, position, damage, form, components and input digest
+checkpoints/                  # read-only learned controllers and SHA-256
+```
+
+1. Check the manifest, model roles, digests and observation/action interfaces. Map each CSV row to its directory. Check failures, retries, starting phases, training budget, freeze timing and group counts. [Field dictionary](FIELDS.md)
+2. Run `python3 benchmarks/world-1-1/score.py path/to/runs.csv` from the root. It checks score consistency, duplicate records and seed coverage within groups present. Compare the groups present against all planned groups separately.
+3. Validate input digests using the declared encoding. Replay inputs in the pinned environment, compare the terminal event, furthest X, finish tick, damage and final form, and independently calculate status and speed bonuses. Spot-check the recording's input and control-source displays against the frame log.
+4. Record reviewer, revisions, scope and missing evidence. Distinguish score consistency from verified input replay. [Contributing (中文)](../../CONTRIBUTING.md)
+
+## Version history
+
+Version 1.0 collected the full-level parameters and scoring rules. Version 1.0.1 fixes structured observations, the ten-second player deadline and progress bands. Report different execution conditions separately. Preserve the previous record and scorer when observations, actions, environment, prompts, starts, budgets or scoring change. [Original v1.0](https://github.com/Coolnextai/RSIGames-PlayBench/blob/d8163ed8009437240bee46db94fc7337816fdffa/benchmarks/world-1-1/SPEC.en.md) · [Version table](../../docs/glossary.md)

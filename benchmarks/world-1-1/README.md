@@ -8,55 +8,50 @@
 
 </div>
 
-2026-12-03 的整关实验比较了 15 个模型的单局操作，并用同一局内操作模型复测两种学习层生成的规则。 [World 1-1 v1.0 评测规范](SPEC.md)
+2026-12-03 的整关实验比较了 15 个模型的单局操作，并用同一局内操作模型复测两种学习层生成的规则。 [新提交规范 v1.0.1](SPEC.md)
 
 <a id="results"></a>
 
 ## 结果
 
-45 局裸跑均在第一只栗子怪处结束，最远 X=315，得 6.17 分。使用基础 Harness 后，15 个模型的均分为 10.10 至 18.66，均未通关。图中空心点是单局成绩，菱形是三局均分。按均分排序，第 3 至 5 位的 gemini-4-carbon、gpt-6.2-astra 和 gpt-6.2-sol 分别为 15.71、15.70 和 15.67，最大分差仅 0.04。
+45 局裸跑全部停在第一只栗子怪（X=315，6.17 分），这条地板基线无法区分模型。基础 Harness 共 **0/45** 局通关。只有 gemini-4-hydrogen 的平均推进达到关卡的 25%。图中空心点表示单局得分，菱形表示三局均分。
 
-![15 个模型的基础 Harness 均分，虚线表示裸跑均分 6.17](../../docs/media/mario/basic-harness-zh.svg)
+![各模型三局得分与均分](../../docs/media/mario/basic-harness-zh.svg)
 
-<details>
-<summary>15 个模型的均分、推进距离与三局得分</summary>
+从 X=40 到旗杆 X=3161，每 25% 距离划一档，取**三局未舍入推进比例的平均值**确定分档。档内按模型名排列。这三个固定起跑时机只反映本组实测表现。
 
-| 模型 | 基础 Harness 均分 | 平均最远 X | 三局得分（s1 / s2 / s3） |
-| --- | ---: | ---: | --- |
-| gemini-4-hydrogen | 18.66 | 872 | 19.3 / 18.5 / 18.3 |
-| gemini-4-neon | 16.95 | 796 | 19.3 / 15.8 / 15.8 |
-| gemini-4-carbon | 15.71 | 741 | 15.7 / 15.7 / 15.7 |
-| gpt-6.2-astra | 15.70 | 740 | 15.3 / 16.1 / 15.7 |
-| gpt-6.2-sol | 15.67 | 739 | 15.3 / 15.7 / 16.0 |
-| gpt-6.1-terra | 14.50 | 687 | 12.5 / 15.3 / 15.7 |
-| step-5 | 14.36 | 680 | 12.4 / 15.3 / 15.3 |
-| kimi-k3.1-pro | 13.97 | 663 | 15.7 / 12.4 / 13.7 |
-| deepseek-v4.1-flash-1017 | 13.19 | 628 | 8.9 / 15.4 / 15.3 |
-| qwen4-max | 12.33 | 590 | 12.5 / 15.3 / 9.2 |
-| grok-4.7 | 12.31 | 589 | 12.4 / 9.2 / 15.3 |
-| claude-sonnet-5-5 | 11.69 | 561 | 13.7 / 12.5 / 8.9 |
-| claude-opus-5-5 | 10.68 | 516 | 8.9 / 10.7 / 12.4 |
-| glm-5.4-or | 10.25 | 497 | 9.5 / 8.9 / 12.4 |
-| minimax-m3.1-flash | 10.10 | 490 | 8.9 / 8.9 / 12.4 |
-
-</details>
-
-基础 Harness 下每个模型都是 0/3 通关。若按独立二项抽样计算，0/3 的 95% Wilson 区间为 0～56.2%，3/3 为 43.8%～100%。此处起点相位固定，这些数值仅用于说明小样本的不确定性，不能外推到任意起点或新关卡。
+| 推进档 | 局内模型 | 平均推进 | 平均最远 X | 均分 | s1 / s2 / s3 | 分数范围 | 通关 |
+| --- | --- | ---: | ---: | ---: | --- | --- | ---: |
+| Q2 | gemini-4-hydrogen | 26.66% | 872 | 18.66 | 19.27 / 18.46 / 18.26 | 18.26–19.27 | 0/3 |
+| Q1 | claude-opus-5-5 | 15.25% | 516 | 10.68 | 8.86 / 10.72 / 12.45 | 8.86–12.45 | 0/3 |
+| Q1 | claude-sonnet-5-5 | 16.70% | 561 | 11.69 | 13.73 / 12.49 / 8.86 | 8.86–13.73 | 0/3 |
+| Q1 | deepseek-v4.1-flash-1017 | 18.84% | 628 | 13.19 | 8.86 / 15.36 / 15.34 | 8.86–15.36 | 0/3 |
+| Q1 | gemini-4-carbon | 22.45% | 741 | 15.71 | 15.70 / 15.70 / 15.74 | 15.70–15.74 | 0/3 |
+| Q1 | gemini-4-neon | 24.21% | 796 | 16.95 | 19.27 / 15.79 / 15.79 | 15.79–19.27 | 0/3 |
+| Q1 | glm-5.4-or | 14.64% | 497 | 10.25 | 9.46 / 8.86 / 12.43 | 8.86–12.43 | 0/3 |
+| Q1 | gpt-6.1-terra | 20.72% | 687 | 14.50 | 12.47 / 15.34 / 15.70 | 12.47–15.70 | 0/3 |
+| Q1 | gpt-6.2-astra | 22.43% | 740 | 15.70 | 15.34 / 16.06 / 15.70 | 15.34–16.06 | 0/3 |
+| Q1 | gpt-6.2-sol | 22.39% | 739 | 15.67 | 15.32 / 15.70 / 15.99 | 15.32–15.99 | 0/3 |
+| Q1 | grok-4.7 | 17.58% | 589 | 12.31 | 12.45 / 9.15 / 15.32 | 9.15–15.32 | 0/3 |
+| Q1 | kimi-k3.1-pro | 19.96% | 663 | 13.97 | 15.74 / 12.45 / 13.73 | 12.45–15.74 | 0/3 |
+| Q1 | minimax-m3.1-flash | 14.42% | 490 | 10.10 | 8.93 / 8.93 / 12.43 | 8.93–12.43 | 0/3 |
+| Q1 | qwen4-max | 17.61% | 590 | 12.33 | 12.47 / 15.32 / 9.20 | 9.20–15.32 | 0/3 |
+| Q1 | step-5 | 20.52% | 680 | 14.36 | 12.45 / 15.32 / 15.32 | 12.45–15.32 | 0/3 |
 
 <a id="frozen-retests"></a>
 
 ### 冻结规则后的复测
 
-**局内操作模型同为 `deepseek-v4.1-flash-1017`。使用基础 Harness 时，DeepSeek 均分 13.19，0/3 通关。加载 Astra 经十轮学习修订的规则（v5）后，DeepSeek 均分 98.50，3/3 通关。** 这 85.31 分的差额包含额外十局训练。按相同的五轮学习预算比较，DeepSeek 使用 Neon 规则时均分 67.09，使用 Astra 规则时均分 40.04，两组均为 0/3。所有配置都在 s1–s3 三个起跑时机上复测。
+**局内操作模型同为 `deepseek-v4.1-flash-1017`。使用基础 Harness 时，DeepSeek 均分 13.19，0/3 通关。加载 Astra 经十轮学习修订的规则（ckpt-r10）后，DeepSeek 均分 98.50，3/3 通关。** 这 85.31 分的差额包含额外十局训练。按相同的五轮学习预算比较，DeepSeek 使用 Neon 规则时均分 67.09，使用 Astra 规则时均分 40.04，两组均为 0/3。所有配置都在 s1–s3 三个起跑时机上复测。
 
 ![DeepSeek 基础 Harness 基线 13.19。冻结后三局同关复测：五轮 Neon 67.09 分、0/3 通关，五轮 Astra 40.04 分、0/3 通关，十轮 Astra 98.50 分、3/3 通关。](../../docs/media/mario/learning-layer-zh.svg)
 
-| 学习层模型 | 学习轮数 · 版本 | 同关三局得分（s1 / s2 / s3） | 同关通关 | 跨关均分（2 局） |
+| 学习层模型 | 学习轮数 · 冻结截点 | 同关三局得分（s1 / s2 / s3） | 同关通关 | 跨关均分（2 局） |
 | --- | ---: | --- | ---: | ---: |
 | DeepSeek 基础 Harness（无学习规则） | 0 | 8.86 / 15.36 / 15.34 | 0/3 | 待测 |
-| gemini-4-neon | 5 · v4 | 67.24 / 67.02 / 67.02 | 0/3 | 19.91 |
-| gpt-6.2-astra | 5 · v4 | 40.04 / 40.04 / 40.04 | 0/3 | 19.76 |
-| gpt-6.2-astra | 10 · v5 | 98.50 / 98.50 / 98.50 | 3/3 | 19.76 |
+| gemini-4-neon | 5 · `ckpt-r5` | 67.24 / 67.02 / 67.02 | 0/3 | 19.91 |
+| gpt-6.2-astra | 5 · `ckpt-r5` | 40.04 / 40.04 / 40.04 | 0/3 | 19.76 |
+| gpt-6.2-astra | 10 · `ckpt-r10` | 98.50 / 98.50 / 98.50 | 3/3 | 19.76 |
 
 同关复测中，两个 Astra 版本各自的三局得分完全相同，Neon 版本三局仅相差 0.22 分。这三个起跑时机下的结果一致性较高，更广泛起点上的稳定性仍需验证。
 
@@ -68,15 +63,17 @@
 
 本组数据来自独立的 `gameagent / learning-layer-v2` 马力欧实验。SMB1 运行器通过 `gym-super-mario-bros` 和 `nes-py` 以 45 帧/秒连续运行。每局一条命，从 X=40 出发，目标是 X=3161 的旗杆。裸跑和基础 Harness 使用相同的三个起跑时机。
 
-裸跑时，模型读取当前状态并选择一个固定帧数的动作。基础 Harness 会在首次遇险时把控制权交还模型，并在等待决策时允许原地防守。每局结束即清空动作记录。
+裸跑时，模型读取当前状态并选择一个固定帧数的动作。基础 Harness 会在首次遇险时把控制权交还模型，并在等待决策时允许原地防守。每局结束即清空动作记录。与裸跑相比，基础档还改变了按键时长和大跳组合，S₁ − S₀ 衡量整套配置的分差。
 
-三个起跑时机分别预热 11、29、47 帧。未通关按最远有效推进比例乘以 70 计分，最高 69.9 分。通关得 80 分，另加状态分（最多 5 分）和速度分（最多 15 分）。表中单局分数保留一位小数。模型标识沿用原始成绩汇总，逐局调用日期和更细的服务端版本未随索引发布。
+三个起跑时机分别预热 11、29、47 帧。未通关按最远有效推进比例乘以 70 计分，最高 69.9 分。通关得 80 分，另加状态分（最多 5 分）和速度分（最多 15 分）。表中单局分数来自逐局 CSV，保留两位小数。模型标识沿用原始成绩汇总，逐局调用日期和更细的服务端版本未随索引发布。
 
 [通用三档标准](../../docs/realtime-protocol-v2.md) · [关卡、动作与计分细则](SPEC.md) · [学习轮次与录像来源](collection.md)
 
 <a id="limitations"></a>
 
 ## 局限
+
+[12 月 3 日实验的逐项符合情况](conformance-2026-12-03.md) · [后续计划](../../ROADMAP.md)
 
 - 仓库提供逐局索引、计分核验脚本和代表录像的下载链接。独立实验的原运行器、基础 Harness、规则修订源码及逐帧操作日志尚待公开。报告记录了配对回放与冻结复测，现有材料不足以核验框架图中的反例收窄和维护者审核。
 - 逐局记录缺少平均决策延迟和首个有效按键的物理帧号，无法据此判断裸跑失败是否由模型响应速度导致。
@@ -91,7 +88,7 @@
 从仓库根目录运行。脚本按位置复算 111 局未通关成绩，按终局帧数与合法状态奖励核对 9 局通关成绩。独立验证状态奖励仍需受伤记录与终局形态。
 
 ```sh
-python3 benchmarks/world-1-1/score.py
+python3 benchmarks/world-1-1/score.py --bands
 ```
 
 <a id="media"></a>
@@ -112,7 +109,7 @@ python3 benchmarks/world-1-1/score.py
 <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-basic-1-1-s1.mp4"><img src="../../docs/media/world-1-1/basic-gpt-6.2-astra-s1.gif" width="100%" alt="Astra · 基础 Harness · 15.34"></a><br>
 <strong>Astra · 基础 Harness</strong><br>15.34 分 · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-basic-1-1-s1.mp4">MP4</a>
 </td>
-<td width="40%"><strong>同一模型、同一起点</strong><br>两局均为 1-1 的 s1。基础 Harness 让 Astra 从最远 X=315 推进到 X=724。</td>
+<td width="40%"><strong>同一模型、同一起点</strong><br>两局均为 1-1 的 s1。Astra 裸跑到 X=315，基础档到 X=724。</td>
 </tr>
 <tr>
 <td width="30%" align="center" valign="top">
@@ -127,23 +124,23 @@ python3 benchmarks/world-1-1/score.py
 </tr>
 <tr>
 <td width="30%" align="center" valign="top">
-<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/neon-learning-5-blind-1-1-s1.mp4"><img src="../../docs/media/world-1-1/learning-gemini-4-neon-freeze-5-1-1-s1.gif" width="100%" alt="Neon v4 · 冻结复测 · 67.24"></a><br>
-<strong>Neon v4 · 冻结复测</strong><br>67.24 分 · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/neon-learning-5-blind-1-1-s1.mp4">MP4</a>
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/neon-learning-5-blind-1-1-s1.mp4"><img src="../../docs/media/world-1-1/learning-gemini-4-neon-freeze-5-1-1-s1.gif" width="100%" alt="Neon ckpt-r5 · 冻结复测 · 67.24"></a><br>
+<strong>Neon ckpt-r5 · 冻结复测</strong><br>67.24 分 · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/neon-learning-5-blind-1-1-s1.mp4">MP4</a>
 </td>
 <td width="30%" align="center" valign="top">
-<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-blind-1-1-s1.mp4"><img src="../../docs/media/world-1-1/learning-gpt-6.2-astra-freeze-5-1-1-s1.gif" width="100%" alt="Astra v4 · 冻结复测 · 40.04"></a><br>
-<strong>Astra v4 · 冻结复测</strong><br>40.04 分 · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-blind-1-1-s1.mp4">MP4</a>
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-blind-1-1-s1.mp4"><img src="../../docs/media/world-1-1/learning-gpt-6.2-astra-freeze-5-1-1-s1.gif" width="100%" alt="Astra ckpt-r5 · 冻结复测 · 40.04"></a><br>
+<strong>Astra ckpt-r5 · 冻结复测</strong><br>40.04 分 · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-blind-1-1-s1.mp4">MP4</a>
 </td>
 <td width="40%"><strong>相同五轮训练预算</strong><br>两份规则都由 DeepSeek 执行。在同一个 1-1 起点 s1，Neon 规则比 Astra 规则推进更远。</td>
 </tr>
 <tr>
 <td width="30%" align="center" valign="top">
-<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-1-s1.mp4"><img src="../../docs/media/world-1-1/learning-gpt-6.2-astra-freeze-10-1-1-s1.gif" width="100%" alt="Astra v5 · 1-1 · 98.50"></a><br>
-<strong>Astra v5 · 1-1</strong><br>98.50 分 · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-1-s1.mp4">MP4</a>
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-1-s1.mp4"><img src="../../docs/media/world-1-1/learning-gpt-6.2-astra-freeze-10-1-1-s1.gif" width="100%" alt="Astra ckpt-r10 · 1-1 · 98.50"></a><br>
+<strong>Astra ckpt-r10 · 1-1</strong><br>98.50 分 · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-1-s1.mp4">MP4</a>
 </td>
 <td width="30%" align="center" valign="top">
-<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-2-s1.mp4"><img src="../../docs/media/world-1-1/learning-gpt-6.2-astra-freeze-10-1-2-s1.gif" width="100%" alt="Astra v5 · 1-2 · 19.76"></a><br>
-<strong>Astra v5 · 1-2</strong><br>19.76 分 · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-2-s1.mp4">MP4</a>
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-2-s1.mp4"><img src="../../docs/media/world-1-1/learning-gpt-6.2-astra-freeze-10-1-2-s1.gif" width="100%" alt="Astra ckpt-r10 · 1-2 · 19.76"></a><br>
+<strong>Astra ckpt-r10 · 1-2</strong><br>19.76 分 · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-2-s1.mp4">MP4</a>
 </td>
 <td width="40%"><strong>同一冻结版本，换关卡</strong><br>十轮训练后，DeepSeek 在 1-1 的 s1 夺旗，在 1-2 的 s1 止于 X=853。两关预热时机不同。</td>
 </tr>

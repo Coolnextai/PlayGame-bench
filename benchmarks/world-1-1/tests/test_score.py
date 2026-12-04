@@ -55,3 +55,15 @@ class WholeLevelScoreTest(unittest.TestCase):
         header = output.getvalue().splitlines()[0]
         self.assertIn("120 scores checked: 111 reconstructed from position", header)
         self.assertIn("9 clear scores consistent with finish tick and allowed status bonuses", header)
+
+    def test_bands_use_clamped_distances_before_rounding(self):
+        groups = {}
+        for model, xs in {"at-flag": (3200, 3161, 3161), "above": (820, 820, 821),
+                          "below": (820, 820, 820), "at-start": (0, 0, 40)}.items():
+            groups[("basic", model, "evaluation", "", "1-1")] = [
+                (f"s{i}", Decimal(0), False, x) for i, x in enumerate(xs, 1)]
+        output = io.StringIO()
+        with redirect_stdout(output):
+            SCORE.print_progress_bands(groups)
+        self.assertEqual([line.split("\t")[:2] for line in output.getvalue().splitlines()[1:]],
+                         [["Q4", "at-flag"], ["Q2", "above"], ["Q1", "at-start"], ["Q1", "below"]])

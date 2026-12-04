@@ -123,7 +123,7 @@ L 46.8 231.12
     <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="11.52" y="86.625352" transform="rotate(-0 11.52 86.625352)">gemini-4-neon</text>
    </g>
    <g id="text_12">
-    <text style="font-size: 11px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="133.92" y="86.36668" transform="rotate(-0 133.92 86.36668)">5 · v4</text>
+    <text style="font-size: 11px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="133.92" y="86.36668" transform="rotate(-0 133.92 86.36668)">5</text>
    </g>
    <g id="text_13">
     <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="434.63808" y="86.36668" transform="rotate(-0 434.63808 86.36668)">67.09</text>
@@ -135,7 +135,7 @@ L 46.8 231.12
     <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="11.52" y="130.545352" transform="rotate(-0 11.52 130.545352)">gpt-6.2-astra</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 11px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="133.92" y="130.28668" transform="rotate(-0 133.92 130.28668)">5 · v4</text>
+    <text style="font-size: 11px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="133.92" y="130.28668" transform="rotate(-0 133.92 130.28668)">5</text>
    </g>
    <g id="text_17">
     <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="358.67232" y="130.28668" transform="rotate(-0 358.67232 130.28668)">40.04</text>
@@ -147,7 +147,7 @@ L 46.8 231.12
     <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="11.52" y="174.465352" transform="rotate(-0 11.52 174.465352)">gpt-6.2-astra</text>
    </g>
    <g id="text_20">
-    <text style="font-size: 11px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="133.92" y="174.20668" transform="rotate(-0 133.92 174.20668)">10 · v5</text>
+    <text style="font-size: 11px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="133.92" y="174.20668" transform="rotate(-0 133.92 174.20668)">10</text>
    </g>
    <g id="text_21">
     <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="522.828" y="174.20668" transform="rotate(-0 522.828 174.20668)">98.50</text>

@@ -1,0 +1,20 @@
+RSIGames-PlayBench licensing
+
+Project-owned software, including scoring scripts, tests and build scripts,
+is licensed under the Apache License, Version 2.0. See LICENSES/Apache-2.0.txt.
+
+Project-owned documentation, benchmark definitions, original results data,
+indexes and original analytical charts are licensed under Creative Commons
+Attribution 4.0 International. See LICENSES/CC-BY-4.0.txt.
+
+For attribution, credit RSIGames-PlayBench contributors, link to the source
+and license, preserve supplied credits and identify your changes.
+Source: https://github.com/Coolnextai/RSIGames-PlayBench
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+Third-party material retains its original terms and notices. This includes
+upstream software (see benchmarks/LICENSE), game artwork, characters,
+trademarks and audio or visuals captured in GIFs, screenshots and MP4s,
+including release assets. The project licenses above grant no rights to
+third-party game content. Gameplay excerpts document evaluation outcomes.
+No ROM is distributed here.

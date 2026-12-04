@@ -96,7 +96,7 @@ Each GIF shows up to four continuous seconds. Scores and furthest X are episode 
 
 ## 1-1 同关复测 · Same-world retest
 
-### gpt-6.2-astra · 5 轮 / rounds · v4
+### gpt-6.2-astra · 5 轮 / rounds · ckpt-r5
 
 <table width="100%">
 <tr>
@@ -115,7 +115,7 @@ Each GIF shows up to four continuous seconds. Scores and furthest X are episode 
 </tr>
 </table>
 
-### gpt-6.2-astra · 10 轮 / rounds · v5
+### gpt-6.2-astra · 10 轮 / rounds · ckpt-r10
 
 <table width="100%">
 <tr>
@@ -134,7 +134,7 @@ Each GIF shows up to four continuous seconds. Scores and furthest X are episode 
 </tr>
 </table>
 
-### gemini-4-neon · 5 轮 / rounds · v4
+### gemini-4-neon · 5 轮 / rounds · ckpt-r5
 
 <table width="100%">
 <tr>
@@ -155,7 +155,7 @@ Each GIF shows up to four continuous seconds. Scores and furthest X are episode 
 
 ## 1-2 跨关复测 · Transfer
 
-### gpt-6.2-astra · 5 轮 / rounds · v4
+### gpt-6.2-astra · 5 轮 / rounds · ckpt-r5
 
 <table width="100%">
 <tr>
@@ -170,7 +170,7 @@ Each GIF shows up to four continuous seconds. Scores and furthest X are episode 
 </tr>
 </table>
 
-### gpt-6.2-astra · 10 轮 / rounds · v5
+### gpt-6.2-astra · 10 轮 / rounds · ckpt-r10
 
 <table width="100%">
 <tr>
@@ -185,7 +185,7 @@ Each GIF shows up to four continuous seconds. Scores and furthest X are episode 
 </tr>
 </table>
 
-### gemini-4-neon · 5 轮 / rounds · v4
+### gemini-4-neon · 5 轮 / rounds · ckpt-r5
 
 <table width="100%">
 <tr>

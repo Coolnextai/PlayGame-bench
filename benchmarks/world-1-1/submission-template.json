@@ -1,6 +1,6 @@
 {
   "benchmark": "world-1-1",
-  "spec_version": "1.0",
+  "spec_version": "1.0.1",
   "tier": "basic",
   "runner": {"source": null, "commit": null},
   "harness": {"source": null, "commit": null},
@@ -20,12 +20,12 @@
       "temperature": null,
       "sampling_parameters": null,
       "reasoning_mode": null,
-      "request_timeout_seconds": null,
+      "request_timeout_seconds": 10.0,
       "prompt_files_and_sha256": []
     },
     "rule_model": null
   },
-  "observation_format_and_preprocessing": null,
+  "observation_format_and_preprocessing": "structured-only",
   "planned_warmup_frames": {"1-1": [11, 29, 47]},
   "training_rounds": 0,
   "frozen_controller_file_and_sha256": null,
