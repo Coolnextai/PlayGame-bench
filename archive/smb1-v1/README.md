@@ -1,6 +1,6 @@
 # smb1-v1 归档 · 离线事件判分
 
-这里保存 24 题提案和事件判分器，供复核历史规则。该版没有正式榜单。已实测题集见[20 道公开短任务](../../benchmarks/short-tasks/README.md)。
+这里保存 24 题提案和事件判分器，供复核历史规则。该版没有正式榜单。已实测题集见[20 道公开短任务](../../archive/smb1-v2/README.md)。
 
 [完整评测标准](spec.md) · [机器可读清单](cases.json) · [回放适配器协议](replay-protocol.md)
 

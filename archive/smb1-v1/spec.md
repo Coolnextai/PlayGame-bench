@@ -1,6 +1,6 @@
 # SMB1 v1 · 历史规范
 
-以下保存原提案中的阶段、命令和发布条件。当前 v2 实测及复算入口见[评测页](../../benchmarks/short-tasks/README.md)。[PlayBench 原文](https://github.com/Coolnextai/RSIGames-PlayBench/blob/19de48afb69699e7afbd83a33f2f843a4344472e/README.md)
+以下保存原提案中的阶段、命令和发布条件。当前 v2 实测及复算入口见[评测页](../../archive/smb1-v2/README.md)。[PlayBench 原文](https://github.com/Coolnextai/RSIGames-PlayBench/blob/19de48afb69699e7afbd83a33f2f843a4344472e/README.md)
 
 
 [English](https://github.com/Coolnextai/RSIGames-PlayBench/blob/19de48afb69699e7afbd83a33f2f843a4344472e/README.en.md) · **简体中文**

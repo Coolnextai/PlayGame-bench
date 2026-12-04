@@ -9,7 +9,7 @@ from matplotlib.ticker import MultipleLocator, PercentFormatter
 
 from score import RESULTS, load_attempts, summarize
 
-MEDIA = Path(__file__).resolve().parents[2] / "docs/media/smb1-v2"
+MEDIA = Path(__file__).resolve().parent / "media"
 BLUE = "#1A15AF"
 GOLD = "#FFC71F"
 

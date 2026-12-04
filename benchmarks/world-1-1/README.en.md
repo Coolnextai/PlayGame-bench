@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.md)
 
-The December 3, 2026 experiment compared single-episode play across 15 models, then retested rules from two learning models with one fixed in-game player.
+The December 3, 2026 experiment compared single-episode play across 15 models, then retested rules from two learning models with one fixed in-game player. [World 1-1 v1.0 specification](SPEC.en.md)
 
 ## Results
 
@@ -33,6 +33,8 @@ All 45 bare runs ended at the first Goomba at X=315 for 6.17 points. With the ba
 
 </details>
 
+For each model on the basic Harness, 0/3 starts cleared. As an illustration of sample size, the 95% Wilson interval under independent binomial sampling is 0–56.2% for 0/3 and 43.8–100% for 3/3. These starts are fixed timings. The intervals do not estimate performance across untested levels or arbitrary timings.
+
 <a id="frozen-retests"></a>
 
 ### Retesting frozen rules
@@ -60,7 +62,7 @@ In bare play the model reads the current state and chooses one fixed-duration ac
 
 The warm-ups were 11, 29 and 47 frames. An unfinished run earns 70 times its furthest valid progress fraction, capped at 69.9 points. A clear earns 80 points plus up to 5 for damage status and 15 for speed. Per-seed scores in the table are rounded to one decimal place. Model IDs follow the original results summary. Per-run invocation dates and more precise serving revisions are unavailable.
 
-[Three-tier protocol (中文)](../../docs/realtime-protocol-v2.md) · [Full-level rules (中文)](protocol.md) · [Source evidence (中文)](collection.md)
+[Three-tier protocol (中文)](../../docs/realtime-protocol-v2.md) · [World 1-1 v1.0 specification](SPEC.en.md) · [Source evidence (中文)](collection.md)
 
 ## Limitations
 

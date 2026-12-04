@@ -3,4 +3,4 @@
 <a id="结果"></a>
 <a id="完整录像"></a>
 
-[短任务结果与复核](../short-tasks/README.md) · [录像展示](../short-tasks/gallery.md) · [English results](../short-tasks/README.en.md)
+[短任务结果与复核](../../archive/smb1-v2/README.md) · [录像展示](../../archive/smb1-v2/gallery.md) · [English results](../../archive/smb1-v2/README.en.md)

@@ -2,13 +2,15 @@
 
 **简体中文** · [English](README.en.md)
 
+**已归档，不再更新。** 当前评测标准见 [World 1-1](../../benchmarks/world-1-1/SPEC.md)。
+
 2026-12-02，15 个模型在相同的 20 道公开短任务上各跑一次。单次最高为 13/20。前五名另做同预算对照，Harness 相对独立重试的变化在 −4 到 +5 题之间。这里保存 300 次单次裸跑、65 次额外独立重试和 166 次 Harness 尝试。每次都有逐帧输入、事件和录像。 [版本沿革](../../docs/glossary.md)
 
 <a id="results"></a>
 
 ## 结果
 
-![15 个模型的单次通过题数和平均过程分](../../docs/media/smb1-v2/single-attempt-zh.svg)
+![15 个模型的单次通过题数和平均过程分](media/single-attempt-zh.svg)
 
 | 模型 ID | 通过 / 20 | 平均过程分 |
 | --- | ---: | ---: |
@@ -28,7 +30,7 @@
 | deepseek-v4.1-flash-1017 | 1 | 5.0% |
 | step-5 | 1 | 5.0% |
 
-![五个模型在三种条件下的通过数](../../docs/media/smb1-v2/top5-zh.svg)
+![五个模型在三种条件下的通过数](media/top5-zh.svg)
 
 | 模型 ID | 单次 | 独立重试 | Harness | 通过数差值 |
 | --- | ---: | ---: | ---: | ---: |
@@ -42,7 +44,7 @@
 
 ## 方法
 
-机器清单列出 J01–R04 共 20 个题号。它们与 v1 前 20 题按编号和任务类型对应。v2 全部公开，整关 L 题与未来封存题单独规划。[题目清单](cases.json) · [v1 历史规范](../../archive/smb1-v1/spec.md)
+机器清单列出 J01–R04 共 20 个题号。它们与 v1 前 20 题按编号和任务类型对应。v2 全部公开，整关 L 题与未来封存题单独规划。[题目清单](cases.json) · [v1 历史规范](../smb1-v1/spec.md)
 
 <details>
 <summary>查看全部 20 题的起点参考、指令和帧预算</summary>
@@ -103,7 +105,7 @@
 从项目根目录运行，无需模型密钥或 ROM。判分器逐次读取事件，核对归档结局、判定帧和过程分，然后按题汇总。
 
 ```sh
-python3 benchmarks/short-tasks/score.py
+python3 archive/smb1-v2/score.py
 ```
 
 [逐次数据 · JSONL gzip](results/2026-12-02/attempts.jsonl.gz) · [机器可读汇总](results/2026-12-02/summary.json) · [全部录像索引 · CSV](results/2026-12-02/recordings.csv)
@@ -114,10 +116,10 @@ python3 benchmarks/short-tasks/score.py
 <summary>重新生成汇总和图表</summary>
 
 ```sh
-python3 benchmarks/short-tasks/score.py > benchmarks/short-tasks/results/2026-12-02/summary.json
+python3 archive/smb1-v2/score.py > archive/smb1-v2/results/2026-12-02/summary.json
 # 仅绘图需要 matplotlib
 python3 -m pip install matplotlib
-python3 benchmarks/short-tasks/charts.py
+python3 archive/smb1-v2/charts.py
 ```
 
 </details>

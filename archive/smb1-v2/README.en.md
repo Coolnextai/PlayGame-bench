@@ -2,11 +2,13 @@
 
 **English** · [简体中文](README.md)
 
+**Archived.** This dataset is closed to updates. [Current World 1-1 benchmark](../../benchmarks/world-1-1/README.en.md)
+
 On December 2, 2026, 15 models each played 20 public tasks. The archive covers 300 single bare attempts, 65 additional independent retries and 166 Harness attempts. Each has a recording, frame events and controller inputs. [Version history](../../docs/glossary.md)
 
 ## Results
 
-![Single-attempt passes and mean progress for all 15 models](../../docs/media/smb1-v2/single-attempt-en.svg)
+![Single-attempt passes and mean progress for all 15 models](media/single-attempt-en.svg)
 
 | Model ID | Passed / 20 | Mean progress |
 | --- | ---: | ---: |
@@ -26,7 +28,7 @@ On December 2, 2026, 15 models each played 20 public tasks. The archive covers 3
 | deepseek-v4.1-flash-1017 | 1 | 5.0% |
 | step-5 | 1 | 5.0% |
 
-![Top-five pass counts across three conditions](../../docs/media/smb1-v2/top5-en.svg)
+![Top-five pass counts across three conditions](media/top5-en.svg)
 
 | Model ID | Single bare attempt | Independent retries | Harness | Harness − independent retries (passes) |
 | --- | ---: | ---: | ---: | ---: |
@@ -61,7 +63,7 @@ The public records support rescoring. Re-running the original model calls would 
 From the repository root, run the standard-library scorer to check recorded outcomes, decision frames and progress before aggregation.
 
 ```sh
-python3 benchmarks/short-tasks/score.py
+python3 archive/smb1-v2/score.py
 ```
 
 [Frame records](results/2026-12-02/attempts.jsonl.gz) · [Summary](results/2026-12-02/summary.json)

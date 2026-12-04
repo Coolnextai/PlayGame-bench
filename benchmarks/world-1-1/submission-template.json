@@ -1,0 +1,37 @@
+{
+  "benchmark": "world-1-1",
+  "spec_version": "1.0",
+  "tier": "basic",
+  "runner": {"source": null, "commit": null},
+  "harness": {"source": null, "commit": null},
+  "environment": {
+    "rom_sha256": null,
+    "reset_procedure_or_savestate_sha256": null,
+    "gym_super_mario_bros_version": null,
+    "nes_py_version": null,
+    "physics_hz": 45
+  },
+  "model_roles": {
+    "decision_model": {
+      "provider": null,
+      "model_id": null,
+      "serving_revision": null,
+      "invoked_at_utc": null,
+      "temperature": null,
+      "sampling_parameters": null,
+      "reasoning_mode": null,
+      "request_timeout_seconds": null,
+      "prompt_files_and_sha256": []
+    },
+    "rule_model": null
+  },
+  "observation_format_and_preprocessing": null,
+  "planned_warmup_frames": {"1-1": [11, 29, 47]},
+  "training_rounds": 0,
+  "frozen_controller_file_and_sha256": null,
+  "input_encoding_and_hash_procedure": null,
+  "run_index": "runs.csv",
+  "episode_directories_by_run_key": {},
+  "infrastructure_retries": [],
+  "undisclosed_fields_and_reasons": {}
+}
