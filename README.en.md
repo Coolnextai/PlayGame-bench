@@ -1,3 +1,29 @@
-# RSIGames-PlayBench has moved
+# RSIGames-PlayBench
 
-The Mario benchmark now lives in [RSIGames-Play](https://github.com/Coolnextai/RSIGames-Play/tree/main/benchmarks/smb1). The new location contains the 20 public smb1-v2 tasks, frame-level records for offline scoring and the full model comparison. [Benchmark and scoring instructions](https://github.com/Coolnextai/RSIGames-Play/blob/main/benchmarks/smb1/README.md) · [Archived smb1-v1 specification](https://github.com/Coolnextai/RSIGames-Play/blob/main/benchmarks/smb1/archive/smb1-v1.md) · [简体中文](README.md)
+**English** · [简体中文](README.md)
+
+Two Super Mario Bros. benchmarks compare 15 models and measure how the same model plays with different harness configurations.
+
+| Benchmark | Model comparison | Harness comparison |
+| --- | --- | --- |
+| [20 short tasks](benchmarks/smb1/README.md#结果) | Astra and Neon tied for the most single-attempt passes at 13/20. | With up to three attempts per task, Astra passed five more tasks using the harness than with independent retries. Sol passed four fewer. The archive contains 531 attempts. |
+| [World 1-1](benchmarks/smb1-world-1-1/results.en.md) | Each model played at three matched start timings. All scored 6.17 without the harness. Hydrogen led with the basic harness at 18.66. None cleared the level in either condition. | DeepSeek cleared 0/3 with the basic harness and 3/3 with frozen Astra v5 rules, averaging 98.50 after ten additional training runs. A matched cross-world baseline is still missing. |
+
+![Tasks passed by five models given one attempt, independent retries or harness-assisted retries](docs/media/smb1-v2/top5-en.svg)
+
+[Short-task recordings](benchmarks/smb1/README.md#完整录像) · [120 full-level runs (CSV)](benchmarks/smb1-world-1-1/runs.csv) · [Full-level results and recordings](benchmarks/smb1-world-1-1/results.en.md)
+
+The [MiniGrid LavaGap comparison](benchmarks/lavagap/README.md) covers an action guard on one fixed layout. With the same step budget, the agent won 8/10 runs with the guard disabled and 9/10 with it enabled. No guard blocks were recorded.
+
+## Verify the scores
+
+Run both commands from the repository root with Python 3. They read the archived data and require no model credentials or game ROM.
+
+```sh
+python3 benchmarks/smb1/score.py
+python3 benchmarks/smb1-world-1-1/score.py
+```
+
+The short-task scorer derives passes and progress from frame events. The full-level audit reconstructs 111 unfinished scores from position and checks nine clear scores against finish ticks and permitted status bonuses. Full recordings are hosted in the upstream GitHub Releases.
+
+[Evaluation protocol](docs/evaluation.md) · [LavaGap paired protocol](docs/legacy/lavagap.md) · [Archived SMB1 v1 specification](benchmarks/smb1/archive/smb1-v1.md) · [Upstream framework and data revision](https://github.com/Coolnextai/RSIGames-Play/tree/3481dcf1bb54b0976da094a037a2a79cea8b2db5) · [Upstream code license](benchmarks/LICENSE)

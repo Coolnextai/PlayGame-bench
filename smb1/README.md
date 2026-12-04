@@ -1,6 +1,6 @@
 # SMB1 离线事件判分
 
-[完整评测标准](../README.md) · [机器可读清单](cases.json) · [回放适配器协议](../docs/adapter-spec.md)
+[完整评测标准](../benchmarks/smb1/archive/smb1-v1.md) · [机器可读清单](cases.json) · [回放适配器协议](../docs/adapter-spec.md)
 
 `smb1-v1` 有 24 道题，每题 5 局。每行用例依次给出 ID、集合、原版关卡（留出题为 `null`）、场景组、复位条件、指令、规则、初始帧预算。标准集与留出集各 60 局，恢复能力只计 R02 和 R04，R01 和 R03 单列为对照。
 
@@ -20,4 +20,4 @@ python3 -m unittest discover -s smb1 -v
 
 `--references reference_frames.json` 接受以全部 24 个用例 ID 为键、参考帧数为值的 JSON 对象，参考值须在各题预算内。两套题全部完成后才计算帧效率与综合分。报告按集合列出完成率、能力分和 95% 区间，按题目聚类重抽 10,000 次；同一道题的五局始终一起抽取。
 
-公开提交使用[逐帧手柄输入格式](../README.md#提交格式)。本版本无法从手柄输入生成可信事件，离线判分输出仅用于检查规则。旧版 72 局数据可使用[对应提交的判分器](https://github.com/Coolnextai/RSIGames-PlayBench/tree/e8c229dd8021184a9c641734ada202196216fa10/smb1)复算。
+公开提交使用[逐帧手柄输入格式](../benchmarks/smb1/archive/smb1-v1.md#提交格式)。本版本无法从手柄输入生成可信事件，离线判分输出仅用于检查规则。旧版 72 局数据可使用[对应提交的判分器](https://github.com/Coolnextai/RSIGames-PlayBench/tree/e8c229dd8021184a9c641734ada202196216fa10/smb1)复算。
