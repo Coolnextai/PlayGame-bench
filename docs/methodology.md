@@ -2,7 +2,7 @@
 
 评测先固定可重置的起点、成功判据和预算。游戏提供可核验的事实，评分器按统一口径汇总。可以先选一款游戏，覆盖日常任务与同类任务的新起点或预设扰动。
 
-实时整关实验采用三档对照，分别记录局内决策和局间学习的表现。[跨游戏实时整局标准 v2.0](realtime-protocol-v2.md) · [马力欧专用细则](../benchmarks/smb1-world-1-1/protocol.md)
+实时整关实验采用三档对照，分别记录局内决策和局间学习的表现。[跨游戏实时整局标准 v2.0](realtime-protocol-v2.md) · [马力欧专用细则](../benchmarks/world-1-1/protocol.md)
 
 ## 对照方式
 
@@ -18,13 +18,15 @@
 
 按题集公布成功条件、允许的重试次数、部分完成的计分方法和汇总分母。报告每题各次尝试及缺失原因，区分游戏失败、预算耗尽、模型输出无效和基础设施故障。把模型重试与故障补跑分别登记。
 
-当前的[马力欧整关评测](../benchmarks/smb1-world-1-1/results.zh-CN.md)报告同关复测和跨关测试，[逐局索引与计分核验](../benchmarks/smb1-world-1-1/README.md)注明模型角色、预算和缺失字段。
+当前的[马力欧整关评测](../benchmarks/world-1-1/README.md)报告同关复测和跨关测试，[逐局索引与计分核验](../benchmarks/world-1-1/FIELDS.md)注明模型角色、预算和缺失字段。
 
-[历史短任务题集 smb1-v2](../benchmarks/smb1/README.md) 在 20 道公开短任务上报告通过题数与平均过程分。独立重试和 Harness 使用相同的尝试上限。历史通用场景评分器保留其原始口径，用于复算已有清单。
+[短任务（smb1-v2）](../benchmarks/short-tasks/README.md) 在 20 道公开短任务上报告通过题数与平均过程分。独立重试和 Harness 使用相同的尝试上限。历史通用场景评分器保留其原始口径，用于复算已有清单。
 
 经验收益发布为同一评测集上的完成率和泛化分数变化，同时公布从失败转为成功、从成功转为失败的对数。规则预警的命中、误报和漏报可以作为独立诊断。任务时间、模型请求次数与 Token 成本可随逐局数据附报，便于比较相近得分的运行配置。
 
-## 既有通用场景的逐局格式
+## 后续游戏的通用结果格式
+
+新游戏可用 [generic_score.py](../tools/generic_score.py) 对任务清单和逐局结果评分。两套马力欧实验分别使用各自目录的 `score.py`。
 
 评测清单包含 `suite_id` 和 `cases`。同一个 `id` 对应一组固定的起点、扰动和重复编号。每个起点的复现信息随清单归档。下面是两个虚构场景的最小清单。
 
@@ -48,6 +50,6 @@
 评分器读取已经按游戏语义判定的结果，并检查记录、预算和匹配关系。回执内容由游戏适配器或回放验证器核验。缺失局保留在预定局数中，报告列出缺失项并将总分标为 `null`。单份结果可独立评分，也可以额外提供同一清单的基线结果进行配对。
 
 ```sh
-python3 benchmarks/score.py suite.json results.json
-python3 benchmarks/score.py suite.json results.json --baseline baseline.json
+python3 tools/generic_score.py suite.json results.json
+python3 tools/generic_score.py suite.json results.json --baseline baseline.json
 ```

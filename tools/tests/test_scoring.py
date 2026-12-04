@@ -1,6 +1,6 @@
 import unittest
 
-from benchmarks.score import score_suite
+from tools.generic_score import score_suite
 
 
 def case(case_id, split, *, game="example", task="dispatch"):

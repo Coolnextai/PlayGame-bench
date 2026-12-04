@@ -1,0 +1,22 @@
+# 术语与版本 · Terms and versions
+
+| 术语 / Term | 在本项目中的含义 / Meaning |
+| --- | --- |
+| 裸跑 / bare | 模型直接根据当前观测选动作。The model acts from its current observation without Harness assistance. |
+| 独立重试 / independent retries (best-of-3) | 短任务复用裸跑首试，失败后独立重来，最多三次。The first bare attempt counts toward the same three-attempt budget. |
+| 短任务 Harness / short-task Harness | 视觉子目标、卡顿自检与失败反思。A visual control loop with subgoals, stall checks and reflection after failure. |
+| 基础 Harness / basic Harness | 整关单局控制层，遇险交权、待机原地防守，跨局清空。Single-episode control with hazard handoff and stationary defense. |
+| 冻结规则 / frozen rules | 跨局训练后锁为只读的控制规则。Rules held fixed during evaluation. |
+| 起跑种子 / starting seed | 整关实验中用预热帧改变起跑时机。A warm-up offset that changes the starting timing. |
+
+| 标识 / Version | 内容与状态 / Scope and status |
+| --- | --- |
+| [smb1-v1](../archive/smb1-v1/README.md) | 历史 24 题提案，标准集与留出集，每题五局，无正式榜单。Archived proposal with an event scorer and no official results. |
+| [适配器 / adapter v0.2](../archive/smb1-v1/replay-protocol.md) | v1 的回放与标定协议草案。Archived design for converting controller input to frame events. |
+| [短任务 / short tasks (smb1-v2)](../benchmarks/short-tasks/README.en.md) | 2026-12-02 实测，20 道公开题。Published results on 20 tasks. Jump success requires four consecutive grounded frames in the target area (eight in v1). |
+| smb1-v3 | 计划采用封存场景、每题五局、基线策略与评测方回放。Planned held-out suite, pending release. |
+| [实时整局评测标准 / real-time protocol v2.0](realtime-protocol-v2.md) | 跨游戏三档评测规约，适用于整局实时任务。Three-tier protocol for full real-time episodes. |
+| [learning-layer-v2](../benchmarks/world-1-1/README.en.md) | 1-1 整关实验的外部学习框架。The experimental learning framework used for World 1-1. Its original runner and rule-revision code await publication. |
+| 规则 v4 / v5 · rule checkpoints | 本次实验中 v4 是两个学习模型各自的五轮快照，v5 是 Astra 的十轮冻结版本。Model-specific frozen checkpoints after five or ten training runs. |
+
+[中文首页](../README.md) · [English overview](../README.en.md)

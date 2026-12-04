@@ -1,6 +1,6 @@
 # SMB1 v1 · 历史规范
 
-以下保存原提案中的阶段、命令和发布条件。当前 v2 实测及复算入口见[评测页](../README.md)。[PlayBench 原文](https://github.com/Coolnextai/RSIGames-PlayBench/blob/19de48afb69699e7afbd83a33f2f843a4344472e/README.md)
+以下保存原提案中的阶段、命令和发布条件。当前 v2 实测及复算入口见[评测页](../../benchmarks/short-tasks/README.md)。[PlayBench 原文](https://github.com/Coolnextai/RSIGames-PlayBench/blob/19de48afb69699e7afbd83a33f2f843a4344472e/README.md)
 
 
 [English](https://github.com/Coolnextai/RSIGames-PlayBench/blob/19de48afb69699e7afbd83a33f2f843a4344472e/README.en.md) · **简体中文**
@@ -85,7 +85,7 @@ lmgame-Bench、Orak 等基准也收录了超级马力欧，主要看模型从关
 当前可从本仓库根目录运行离线规则测试，仅依赖 Python 3 标准库。测试使用合成事件，详见 [SMB1 判分器用法](https://github.com/Coolnextai/RSIGames-PlayBench/blob/19de48afb69699e7afbd83a33f2f843a4344472e/smb1/README.md)。
 
 ```sh
-python3 -m unittest discover -s smb1 -v
+python3 -m unittest discover -s archive/smb1-v1 -v
 ```
 
 以下为 **v0.2 规划接口**，待适配器和场景标定完成后开放。
@@ -375,7 +375,7 @@ SMB1 原版关卡在训练数据中极为常见，因此：
 | [英文概览](https://github.com/Coolnextai/RSIGames-PlayBench/blob/19de48afb69699e7afbd83a33f2f843a4344472e/README.en.md) · [贡献指南](https://github.com/Coolnextai/RSIGames-PlayBench/blob/19de48afb69699e7afbd83a33f2f843a4344472e/CONTRIBUTING.md) | 项目范围、发布阶段及参与方式 |
 | [SMB1 用例](https://github.com/Coolnextai/RSIGames-PlayBench/blob/19de48afb69699e7afbd83a33f2f843a4344472e/smb1/cases.json) · [判分器用法](https://github.com/Coolnextai/RSIGames-PlayBench/blob/19de48afb69699e7afbd83a33f2f843a4344472e/smb1/README.md) | 24 题清单、离线事件格式与示例 |
 | [事件判分器](https://github.com/Coolnextai/RSIGames-PlayBench/blob/19de48afb69699e7afbd83a33f2f843a4344472e/smb1/score.py) · [规则测试](https://github.com/Coolnextai/RSIGames-PlayBench/blob/19de48afb69699e7afbd83a33f2f843a4344472e/smb1/test_score.py) | 单局结局、能力分、综合分与置信区间 |
-| [适配器协议](../replay-protocol.md) | v0.2 输入回放、RAM 事件与标定要求 |
+| [适配器协议](replay-protocol.md) | v0.2 输入回放、RAM 事件与标定要求 |
 | [提交目录](https://github.com/Coolnextai/RSIGames-PlayBench/blob/19de48afb69699e7afbd83a33f2f843a4344472e/submissions/README.md) | 正式成绩的接收条件 |
 
 公开标定表、模拟器回放工具及榜单生成页随对应里程碑发布。

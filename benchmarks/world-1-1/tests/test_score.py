@@ -8,7 +8,7 @@ from pathlib import Path
 import unittest
 
 
-BENCHMARK = Path(__file__).resolve().parents[1] / "benchmarks" / "smb1-world-1-1"
+BENCHMARK = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("smb1_world_score", BENCHMARK / "score.py")
 SCORE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(SCORE)
