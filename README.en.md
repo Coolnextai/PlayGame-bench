@@ -6,8 +6,6 @@
 
 **English** · [简体中文](README.md)
 
-[Specification](benchmarks/world-1-1/SPEC.en.md) · [Leaderboard](benchmarks/world-1-1/README.en.md#results) · [Replays](benchmarks/world-1-1/README.en.md#media) · [Verify scores](#verify)
-
 </div>
 
 <p align="center">

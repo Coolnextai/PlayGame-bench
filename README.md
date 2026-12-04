@@ -6,8 +6,6 @@
 
 **简体中文** · [English](README.en.md)
 
-[评测规范](benchmarks/world-1-1/SPEC.md) · [模型榜单](benchmarks/world-1-1/README.md#results) · [录像对照](benchmarks/world-1-1/README.md#media) · [离线复核](#verify)
-
 </div>
 
 <p align="center">
