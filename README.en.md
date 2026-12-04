@@ -1,12 +1,14 @@
 <div align="center">
 
-[简体中文](README.md) · **English**
+# RSIGames-PlayBench — Can AI get better at playing games on its own?
 
-# RSIGames-PlayBench
+[![Models: 15](https://img.shields.io/badge/Models-15-38678a)](benchmarks/world-1-1/README.en.md#results) [![Runs: 120](https://img.shields.io/badge/Runs-120-467560)](benchmarks/world-1-1/runs.csv) [![Code: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-38678a)](LICENSE) [![Docs and data: CC BY 4.0](https://img.shields.io/badge/Docs_%26_data-CC_BY_4.0-776b55)](LICENSE)
 
-**Can AI get better at playing games on its own?**
+**English** · [简体中文](README.md)
 
 </div>
+
+[![World 1-1 panorama stitched from the Hydrogen basic Harness run on seed s1. Open the full replay.](docs/media/mario/world-1-1-panorama.png)](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/hydrogen-basic-1-1-s1.mp4)
 
 PlayBench tests recursive self-improvement (RSI) in games. An AI agent plays in real time, reviews its failures and rewrites its own control rules. We then freeze those rules and test them from new starting points. The first game is *Super Mario Bros.*
 

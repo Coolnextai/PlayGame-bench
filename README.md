@@ -1,12 +1,14 @@
 <div align="center">
 
-**简体中文** · [English](README.en.md)
+# RSIGames-PlayBench：AI 能不能自己把游戏越玩越好？
 
-# RSIGames-PlayBench
+[![Models: 15](https://img.shields.io/badge/Models-15-38678a)](benchmarks/world-1-1/README.md#results) [![Runs: 120](https://img.shields.io/badge/Runs-120-467560)](benchmarks/world-1-1/runs.csv) [![Code: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-38678a)](LICENSE) [![Docs and data: CC BY 4.0](https://img.shields.io/badge/Docs_%26_data-CC_BY_4.0-776b55)](LICENSE)
 
-**AI 能不能自己把游戏越玩越好？**
+[English](README.en.md) · **简体中文**
 
 </div>
+
+[![从 Hydrogen 基础档 s1 的实机录像拼接而成的 1-1 关卡全景，点击观看该局录像。](docs/media/mario/world-1-1-panorama.png)](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/hydrogen-basic-1-1-s1.mp4)
 
 PlayBench 是一套递归自我改进（RSI）游戏评测：AI 在实时游戏中失败、复盘、改写自己的控制规则，再用冻结后的规则在新起点上接受检验。第一站：《超级马力欧兄弟》。
 
