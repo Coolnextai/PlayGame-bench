@@ -15,6 +15,8 @@
 
 ## 马力欧实时整关评测
 
+[跨游戏三档评测标准 v2.0](docs/realtime-protocol-v2.md) · [马力欧动作、计分与审计细则](benchmarks/smb1-world-1-1/protocol.md) · [实验材料与复核缺项](benchmarks/smb1-world-1-1/collection.md)
+
 ![15 个模型在基础 Harness 下的三局均分与裸跑基线](docs/media/mario/basic-harness-zh.svg)
 
 [完整榜单与冻结规则复测](benchmarks/smb1-world-1-1/results.zh-CN.md) · [整关 120 局成绩 CSV](benchmarks/smb1-world-1-1/runs.csv) · [整关对照录像](benchmarks/smb1-world-1-1/results.zh-CN.md#代表录像与逐局成绩)

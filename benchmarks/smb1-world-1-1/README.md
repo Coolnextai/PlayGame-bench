@@ -1,5 +1,7 @@
 # Mario run index and scoring
 
+[整关评测细则](protocol.md) · [原始汇总、学习轮次与录像映射](collection.md)
+
 [Run index](runs.csv) · [Recordings](recordings/) · [中文结果](results.zh-CN.md#冻结规则后的复测) · [English results](results.en.md#retesting-frozen-rules)
 
 From the repository root, run `python3 benchmarks/smb1-world-1-1/score.py`. It checks 120 records and prints mean scores and clear counts by condition, model, checkpoint and world. The recordings directory contains all eight publicly released original MP4s. Compare a downloaded file with its `original_mp4_sha256` using `shasum -a 256 FILE.mp4`.

@@ -1,5 +1,7 @@
 # Mario real-time full-level benchmark
 
+[Three-tier protocol (中文)](../../docs/realtime-protocol-v2.md) · [Full-level rules (中文)](protocol.md) · [Source evidence (中文)](collection.md)
+
 These results come from a separate Mario experiment using `gameagent / learning-layer-v2`. Its SMB1 runner uses `gym-super-mario-bros` and `nes-py` at 45 frames per second. Each run starts at X=40 with one life to reach the flag at X=3161. Unaided and basic-harness runs use the same three starting timings.
 
 All 45 unaided runs ended at the first Goomba at X=315 for 6.17 points. With the basic harness, the 15 model means ranged from 10.10 to 18.66, with no clears. Open circles show individual runs and diamonds show three-run means. In descending order, gemini-4-carbon, gpt-6.2-astra and gpt-6.2-sol placed third through fifth at 15.71, 15.70 and 15.67, a spread of just 0.04 points.

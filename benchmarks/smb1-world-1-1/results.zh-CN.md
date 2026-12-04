@@ -1,5 +1,7 @@
 # 马力欧实时整关评测
 
+[通用三档标准](../../docs/realtime-protocol-v2.md) · [关卡、动作与计分细则](protocol.md) · [学习轮次与录像来源](collection.md)
+
 本组数据来自独立的 `gameagent / learning-layer-v2` 马力欧实验。SMB1 运行器通过 `gym-super-mario-bros` 和 `nes-py` 以 45 帧/秒连续运行。每局一条命，从 X=40 出发，目标是 X=3161 的旗杆。裸跑和基础 Harness 使用相同的三个起跑时机。
 
 45 局裸跑均在第一只栗子怪处结束，最远 X=315，得 6.17 分。使用基础 Harness 后，15 个模型的均分为 10.10 至 18.66，均未通关。图中空心点是单局成绩，菱形是三局均分。按均分排序，第 3 至 5 位的 gemini-4-carbon、gpt-6.2-astra 和 gpt-6.2-sol 分别为 15.71、15.70 和 15.67，最大分差仅 0.04。

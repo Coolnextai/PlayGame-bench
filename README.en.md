@@ -15,6 +15,8 @@ Two Super Mario Bros. benchmarks compare 15 models and measure how the same mode
 
 ## Mario real-time full-level benchmark
 
+[Three-tier real-time protocol (中文)](docs/realtime-protocol-v2.md) · [Mario controls, scoring and audit requirements (中文)](benchmarks/smb1-world-1-1/protocol.md) · [Source collection and evidence coverage (中文)](benchmarks/smb1-world-1-1/collection.md)
+
 ![Three-run basic-harness means for 15 models against the unaided baseline](docs/media/mario/basic-harness-en.svg)
 
 [Leaderboard and frozen-rule retests](benchmarks/smb1-world-1-1/results.en.md) · [120 full-level runs (CSV)](benchmarks/smb1-world-1-1/runs.csv) · [Full-level results and recordings](benchmarks/smb1-world-1-1/results.en.md)
