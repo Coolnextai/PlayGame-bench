@@ -1,14 +1,14 @@
 <div align="center">
 
+[简体中文](README.md) · **English**
+
 # RSIGames-PlayBench
 
 **Can AI get better at playing games on its own?**
 
-PlayBench tests recursive self-improvement (RSI) in games. An AI agent plays in real time, reviews its failures and rewrites its own control rules. We then freeze those rules and test them from new starting points. The first game is *Super Mario Bros.*
-
-**English** · [简体中文](README.md)
-
 </div>
+
+PlayBench tests recursive self-improvement (RSI) in games. An AI agent plays in real time, reviews its failures and rewrites its own control rules. We then freeze those rules and test them from new starting points. The first game is *Super Mario Bros.*
 
 PlayBench evaluates real-time control by AI agents in World 1-1 of Super Mario Bros. on the NES. The main leaderboard compares models using the same single-episode control loop (the basic Harness) and the same starting timings. It measures how far each model gets and whether it reaches the flag.
 
