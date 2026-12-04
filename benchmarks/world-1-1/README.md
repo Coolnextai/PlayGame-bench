@@ -1,6 +1,12 @@
+<div align="center">
+
 # 1-1 整关
 
 **简体中文** · [English](README.en.md)
+
+[主榜](#results) · [冻结复测](#frozen-retests) · [实验局限](#limitations) · [实机录像](#media)
+
+</div>
 
 2026-12-03 的整关实验比较了 15 个模型的单局操作，并用同一局内操作模型复测两种学习层生成的规则。 [World 1-1 v1.0 评测规范](SPEC.md)
 
@@ -92,17 +98,61 @@ python3 benchmarks/world-1-1/score.py
 
 ## 数据与录像
 
-DeepSeek 使用 Astra 十轮规则（v5）在种子 s1 夺旗。下图是录像的最后五秒。
+下表的八段 GIF 来自已公开的代表录像。每段最长四秒，分数为整局成绩。点击动图可播放或下载完整 MP4。
 
-![DeepSeek 使用 Astra 十轮规则在同关复测中夺旗](../../docs/media/smb1-world-1-1/astra-v5-flag-preview.gif)
+<table>
+<thead><tr><th>实机片段 A</th><th>实机片段 B</th><th>观察要点</th></tr></thead>
+<tbody>
+<tr>
+<td width="30%" align="center" valign="top">
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-bare-1-1-s1.mp4"><img src="../../docs/media/world-1-1/bare-gpt-6.2-astra-s1.gif" width="220" alt="Astra · 裸跑 · 6.17"></a><br>
+<strong>Astra · 裸跑</strong><br>6.17 分 · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-bare-1-1-s1.mp4">MP4</a>
+</td>
+<td width="30%" align="center" valign="top">
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-basic-1-1-s1.mp4"><img src="../../docs/media/world-1-1/basic-gpt-6.2-astra-s1.gif" width="220" alt="Astra · 基础 Harness · 15.34"></a><br>
+<strong>Astra · 基础 Harness</strong><br>15.34 分 · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-basic-1-1-s1.mp4">MP4</a>
+</td>
+<td width="40%"><strong>同一模型、同一起点</strong><br>两局均为 1-1 的 s1。基础 Harness 让 Astra 从最远 X=315 推进到 X=724。</td>
+</tr>
+<tr>
+<td width="30%" align="center" valign="top">
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/hydrogen-basic-1-1-s1.mp4"><img src="../../docs/media/world-1-1/basic-gemini-4-hydrogen-s1.gif" width="220" alt="Hydrogen · 基础 Harness · 19.27"></a><br>
+<strong>Hydrogen · 基础 Harness</strong><br>19.27 分 · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/hydrogen-basic-1-1-s1.mp4">MP4</a>
+</td>
+<td width="30%" align="center" valign="top">
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-training-1-1.mp4"><img src="../../docs/media/world-1-1/learning-gpt-6.2-astra-train-5.gif" width="220" alt="Astra v4 · 第 5 轮训练 · 98.50"></a><br>
+<strong>Astra v4 · 第 5 轮训练</strong><br>98.50 分 · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-training-1-1.mp4">MP4</a>
+</td>
+<td width="40%"><strong>主榜与训练样例</strong><br>左侧是基础 Harness 均分最高模型的 s1。右侧是 DeepSeek 使用 Astra 规则首次训练夺旗。训练局单列。</td>
+</tr>
+<tr>
+<td width="30%" align="center" valign="top">
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/neon-learning-5-blind-1-1-s1.mp4"><img src="../../docs/media/world-1-1/learning-gemini-4-neon-freeze-5-1-1-s1.gif" width="220" alt="Neon v4 · 冻结复测 · 67.24"></a><br>
+<strong>Neon v4 · 冻结复测</strong><br>67.24 分 · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/neon-learning-5-blind-1-1-s1.mp4">MP4</a>
+</td>
+<td width="30%" align="center" valign="top">
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-blind-1-1-s1.mp4"><img src="../../docs/media/world-1-1/learning-gpt-6.2-astra-freeze-5-1-1-s1.gif" width="220" alt="Astra v4 · 冻结复测 · 40.04"></a><br>
+<strong>Astra v4 · 冻结复测</strong><br>40.04 分 · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-blind-1-1-s1.mp4">MP4</a>
+</td>
+<td width="40%"><strong>相同五轮训练预算</strong><br>两份规则都由 DeepSeek 执行。在同一个 1-1 起点 s1，Neon 规则比 Astra 规则推进更远。</td>
+</tr>
+<tr>
+<td width="30%" align="center" valign="top">
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-1-s1.mp4"><img src="../../docs/media/world-1-1/learning-gpt-6.2-astra-freeze-10-1-1-s1.gif" width="220" alt="Astra v5 · 1-1 · 98.50"></a><br>
+<strong>Astra v5 · 1-1</strong><br>98.50 分 · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-1-s1.mp4">MP4</a>
+</td>
+<td width="30%" align="center" valign="top">
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-2-s1.mp4"><img src="../../docs/media/world-1-1/learning-gpt-6.2-astra-freeze-10-1-2-s1.gif" width="220" alt="Astra v5 · 1-2 · 19.76"></a><br>
+<strong>Astra v5 · 1-2</strong><br>19.76 分 · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-2-s1.mp4">MP4</a>
+</td>
+<td width="40%"><strong>同一冻结版本，换关卡</strong><br>十轮训练后，DeepSeek 在 1-1 的 s1 夺旗，在 1-2 的 s1 止于 X=853。两关预热时机不同。</td>
+</tr>
+</tbody>
+</table>
 
-| 对照 | 同一起跑种子 s1 的录像（单局得分） |
-| --- | --- |
-| 前两档由 Astra 操作，第三档由 DeepSeek 执行 Astra 规则 | [裸跑 6.17](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-bare-1-1-s1.mp4) · [基础 Harness 15.34](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-basic-1-1-s1.mp4) · [学习 10 轮 98.50](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-1-s1.mp4) |
-| 学习 5 轮后复测 | [Neon 67.24](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/neon-learning-5-blind-1-1-s1.mp4) · [Astra 40.04](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-blind-1-1-s1.mp4) |
-| 基础 Harness 均分第一 | [Hydrogen 19.27](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/hydrogen-basic-1-1-s1.mp4) |
+**全部 120 局的 GIF**　[裸跑 45 局](replays/bare.md) · [基础 Harness 45 局](replays/basic.md) · [学习与冻结复测 30 局](replays/learning.md)
 
-DeepSeek 在训练第 5 轮使用 Astra 的 v4 规则首次夺旗（98.50 分）。冻结 v4 后，三个复测起点均停在 X=1825。Astra 在第 7 轮修订出 v5，此后第 8 至 10 轮沿用该版本，DeepSeek 三局均夺旗。第 10 轮结束后冻结 v5，DeepSeek 又在三个复测起点全部通关。[第 5 轮学习录像](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-training-1-1.mp4) · [第 5 轮冻结后的 s1 录像](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-blind-1-1-s1.mp4) · [10 轮版跨关测试](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-2-s1.mp4)
+DeepSeek 在训练第 5 轮使用 Astra 的 v4 规则首次夺旗（98.50 分）。冻结 v4 后，三个复测起点均停在 X=1825。Astra 在第 7 轮修订出 v5，此后第 8 至 10 轮沿用该版本，DeepSeek 三局均夺旗。第 10 轮结束后冻结 v5，DeepSeek 又在三个复测起点全部通关。
 
 <details>
 <summary>逐轮训练得分与冻结复测</summary>

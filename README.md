@@ -1,8 +1,28 @@
+<div align="center">
+
 # RSIGames-PlayBench
+
+**马力欧 1-1 实时整关评测**
 
 **简体中文** · [English](README.en.md)
 
-PlayBench 用 NES《超级马力欧兄弟》1-1 整关评测 AI 智能体的实时操作能力。主榜固定单局控制框架（基础 Harness），比较不同模型在相同起跑时机能走多远、能否夺旗。[World 1-1 v1.0 评测规范](benchmarks/world-1-1/SPEC.md)
+[评测规范](benchmarks/world-1-1/SPEC.md) · [模型榜单](benchmarks/world-1-1/README.md#results) · [录像对照](benchmarks/world-1-1/README.md#media) · [离线复核](#verify)
+
+</div>
+
+<p align="center">
+  <a href="benchmarks/world-1-1/README.md#media"><img src="docs/media/world-1-1/world-1-1-s1-comparison.gif" width="100%" alt="同一 s1 起点的实机对照：裸跑 6.17 分、基础 Harness 15.34 分、冻结规则 98.50 分"></a>
+</p>
+
+**同一起点，三种控制配置。** 左、中为 Astra 裸跑与基础 Harness；右为 DeepSeek 执行 Astra 经十轮训练后冻结的规则。均为 1-1 种子 s1 的单局成绩，画面选自各局不同时间点。
+
+PlayBench 用 NES《超级马力欧兄弟》1-1 整关评测 AI 智能体的实时操作能力。主榜固定单局控制框架（基础 Harness），比较不同模型在相同起跑时机能走多远、能否夺旗。
+
+### 浏览 120 局实机片段
+
+| 裸跑 | 基础 Harness · 主榜 | 学习与冻结复测 |
+| --- | --- | --- |
+| [45 局 GIF](benchmarks/world-1-1/replays/bare.md) · 直接选动作 | [45 局 GIF](benchmarks/world-1-1/replays/basic.md) · 单局控制 | [30 局 GIF](benchmarks/world-1-1/replays/learning.md) · 训练与留出起点 |
 
 ## 1-1 整关主榜
 
@@ -17,6 +37,8 @@ PlayBench 用 NES《超级马力欧兄弟》1-1 整关评测 AI 智能体的实�
 ## 诊断赛道
 
 裸跑时模型直接选动作，45 局均在第一只栗子怪处结束。学习赛道固定局内操作者，比较不同训练预算下冻结规则的表现。要估计规则本身的收益，还缺等量练习且关闭规则提取的对照；要判断跨关收益，还需补齐 1-2 同起点基线。[冻结规则复测](benchmarks/world-1-1/README.md#frozen-retests) · [实验局限](benchmarks/world-1-1/README.md#limitations)
+
+<a id="verify"></a>
 
 ## 离线复核
 

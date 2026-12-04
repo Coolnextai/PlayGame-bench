@@ -1,8 +1,28 @@
+<div align="center">
+
 # RSIGames-PlayBench
+
+**A real-time benchmark for Super Mario Bros. World 1-1**
 
 **English** · [简体中文](README.md)
 
-PlayBench evaluates real-time control by AI agents in World 1-1 of Super Mario Bros. on the NES. The main leaderboard compares models using the same single-episode control loop (the basic Harness) and the same starting timings. It measures how far each model gets and whether it reaches the flag. [World 1-1 v1.0 specification](benchmarks/world-1-1/SPEC.en.md)
+[Specification](benchmarks/world-1-1/SPEC.en.md) · [Leaderboard](benchmarks/world-1-1/README.en.md#results) · [Replays](benchmarks/world-1-1/README.en.md#media) · [Verify scores](#verify)
+
+</div>
+
+<p align="center">
+  <a href="benchmarks/world-1-1/README.en.md#media"><img src="docs/media/world-1-1/world-1-1-s1-comparison.gif" width="100%" alt="Gameplay from seed s1: bare 6.17, basic Harness 15.34, frozen rules 98.50"></a>
+</p>
+
+**One start, three control setups.** Left and center show Astra playing bare and with the basic Harness. Right shows DeepSeek using Astra rules frozen after ten training rounds. The scores are for individual 1-1 runs on seed s1. Excerpts start at different times.
+
+PlayBench evaluates real-time control by AI agents in World 1-1 of Super Mario Bros. on the NES. The main leaderboard compares models using the same single-episode control loop (the basic Harness) and the same starting timings. It measures how far each model gets and whether it reaches the flag.
+
+### Explore the 120 runs
+
+| Bare | Basic Harness · leaderboard | Training and frozen retests |
+| --- | --- | --- |
+| [45 GIFs](benchmarks/world-1-1/replays/bare.md) · direct actions | [45 GIFs](benchmarks/world-1-1/replays/basic.md) · single-episode control | [30 GIFs](benchmarks/world-1-1/replays/learning.md) · training and held-out starts |
 
 ## World 1-1 leaderboard
 
@@ -17,6 +37,8 @@ Across 15 models, basic Harness means ranged from **10.10 to 18.66**. `gemini-4-
 ## Diagnostic tracks
 
 In bare play the model chooses actions directly. All 45 bare runs ended at the first Goomba. The learning track fixes the in-game player and retests frozen rules from different training budgets. Isolating the effect of rule extraction requires an equal-practice control with extraction disabled. Transfer to World 1-2 still needs a basic Harness baseline at matching start timings. [Frozen-rule retests](benchmarks/world-1-1/README.en.md#frozen-retests) · [Limitations](benchmarks/world-1-1/README.en.md#limitations)
+
+<a id="verify"></a>
 
 ## Offline verification
 
