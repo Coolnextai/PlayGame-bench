@@ -94,49 +94,49 @@ python3 benchmarks/world-1-1/score.py
 
 These eight GIFs sample the published recordings. Each shows up to four seconds, with the score for the full episode. Select a preview to open the original MP4.
 
-<table>
+<table width="100%">
 <thead><tr><th>Replay A</th><th>Replay B</th><th>What to look for</th></tr></thead>
 <tbody>
 <tr>
 <td width="30%" align="center" valign="top">
-<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-bare-1-1-s1.mp4"><img src="../../docs/media/world-1-1/bare-gpt-6.2-astra-s1.gif" width="220" alt="Astra · bare · 6.17"></a><br>
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-bare-1-1-s1.mp4"><img src="../../docs/media/world-1-1/bare-gpt-6.2-astra-s1.gif" width="100%" alt="Astra · bare · 6.17"></a><br>
 <strong>Astra · bare</strong><br>6.17 pts · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-bare-1-1-s1.mp4">MP4</a>
 </td>
 <td width="30%" align="center" valign="top">
-<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-basic-1-1-s1.mp4"><img src="../../docs/media/world-1-1/basic-gpt-6.2-astra-s1.gif" width="220" alt="Astra · basic Harness · 15.34"></a><br>
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-basic-1-1-s1.mp4"><img src="../../docs/media/world-1-1/basic-gpt-6.2-astra-s1.gif" width="100%" alt="Astra · basic Harness · 15.34"></a><br>
 <strong>Astra · basic Harness</strong><br>15.34 pts · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-basic-1-1-s1.mp4">MP4</a>
 </td>
 <td width="40%"><strong>Same model and start</strong><br>Both use 1-1 seed s1. With the basic Harness, Astra reached X=724, compared with X=315 in bare play.</td>
 </tr>
 <tr>
 <td width="30%" align="center" valign="top">
-<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/hydrogen-basic-1-1-s1.mp4"><img src="../../docs/media/world-1-1/basic-gemini-4-hydrogen-s1.gif" width="220" alt="Hydrogen · basic Harness · 19.27"></a><br>
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/hydrogen-basic-1-1-s1.mp4"><img src="../../docs/media/world-1-1/basic-gemini-4-hydrogen-s1.gif" width="100%" alt="Hydrogen · basic Harness · 19.27"></a><br>
 <strong>Hydrogen · basic Harness</strong><br>19.27 pts · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/hydrogen-basic-1-1-s1.mp4">MP4</a>
 </td>
 <td width="30%" align="center" valign="top">
-<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-training-1-1.mp4"><img src="../../docs/media/world-1-1/learning-gpt-6.2-astra-train-5.gif" width="220" alt="Astra v4 · training round 5 · 98.50"></a><br>
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-training-1-1.mp4"><img src="../../docs/media/world-1-1/learning-gpt-6.2-astra-train-5.gif" width="100%" alt="Astra v4 · training round 5 · 98.50"></a><br>
 <strong>Astra v4 · training round 5</strong><br>98.50 pts · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-training-1-1.mp4">MP4</a>
 </td>
 <td width="40%"><strong>Leaderboard and training examples</strong><br>Left: seed s1 for the top basic Harness model by mean score. Right: DeepSeek’s first training clear with Astra rules, scored separately from retests.</td>
 </tr>
 <tr>
 <td width="30%" align="center" valign="top">
-<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/neon-learning-5-blind-1-1-s1.mp4"><img src="../../docs/media/world-1-1/learning-gemini-4-neon-freeze-5-1-1-s1.gif" width="220" alt="Neon v4 · frozen retest · 67.24"></a><br>
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/neon-learning-5-blind-1-1-s1.mp4"><img src="../../docs/media/world-1-1/learning-gemini-4-neon-freeze-5-1-1-s1.gif" width="100%" alt="Neon v4 · frozen retest · 67.24"></a><br>
 <strong>Neon v4 · frozen retest</strong><br>67.24 pts · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/neon-learning-5-blind-1-1-s1.mp4">MP4</a>
 </td>
 <td width="30%" align="center" valign="top">
-<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-blind-1-1-s1.mp4"><img src="../../docs/media/world-1-1/learning-gpt-6.2-astra-freeze-5-1-1-s1.gif" width="220" alt="Astra v4 · frozen retest · 40.04"></a><br>
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-blind-1-1-s1.mp4"><img src="../../docs/media/world-1-1/learning-gpt-6.2-astra-freeze-5-1-1-s1.gif" width="100%" alt="Astra v4 · frozen retest · 40.04"></a><br>
 <strong>Astra v4 · frozen retest</strong><br>40.04 pts · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-blind-1-1-s1.mp4">MP4</a>
 </td>
 <td width="40%"><strong>Five training rounds each</strong><br>DeepSeek uses each frozen controller on 1-1 seed s1. It advanced farther with the Neon rules on this start.</td>
 </tr>
 <tr>
 <td width="30%" align="center" valign="top">
-<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-1-s1.mp4"><img src="../../docs/media/world-1-1/learning-gpt-6.2-astra-freeze-10-1-1-s1.gif" width="220" alt="Astra v5 · 1-1 · 98.50"></a><br>
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-1-s1.mp4"><img src="../../docs/media/world-1-1/learning-gpt-6.2-astra-freeze-10-1-1-s1.gif" width="100%" alt="Astra v5 · 1-1 · 98.50"></a><br>
 <strong>Astra v5 · 1-1</strong><br>98.50 pts · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-1-s1.mp4">MP4</a>
 </td>
 <td width="30%" align="center" valign="top">
-<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-2-s1.mp4"><img src="../../docs/media/world-1-1/learning-gpt-6.2-astra-freeze-10-1-2-s1.gif" width="220" alt="Astra v5 · 1-2 · 19.76"></a><br>
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-2-s1.mp4"><img src="../../docs/media/world-1-1/learning-gpt-6.2-astra-freeze-10-1-2-s1.gif" width="100%" alt="Astra v5 · 1-2 · 19.76"></a><br>
 <strong>Astra v5 · 1-2</strong><br>19.76 pts · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-2-s1.mp4">MP4</a>
 </td>
 <td width="40%"><strong>Same frozen rules, different world</strong><br>After ten training rounds, DeepSeek cleared 1-1 on s1 and reached X=853 on 1-2 s1. The two worlds use different warm-ups.</td>

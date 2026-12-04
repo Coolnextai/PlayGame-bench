@@ -100,49 +100,49 @@ python3 benchmarks/world-1-1/score.py
 
 下表的八段 GIF 来自已公开的代表录像。每段最长四秒，分数为整局成绩。点击动图可播放或下载完整 MP4。
 
-<table>
+<table width="100%">
 <thead><tr><th>实机片段 A</th><th>实机片段 B</th><th>观察要点</th></tr></thead>
 <tbody>
 <tr>
 <td width="30%" align="center" valign="top">
-<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-bare-1-1-s1.mp4"><img src="../../docs/media/world-1-1/bare-gpt-6.2-astra-s1.gif" width="220" alt="Astra · 裸跑 · 6.17"></a><br>
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-bare-1-1-s1.mp4"><img src="../../docs/media/world-1-1/bare-gpt-6.2-astra-s1.gif" width="100%" alt="Astra · 裸跑 · 6.17"></a><br>
 <strong>Astra · 裸跑</strong><br>6.17 分 · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-bare-1-1-s1.mp4">MP4</a>
 </td>
 <td width="30%" align="center" valign="top">
-<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-basic-1-1-s1.mp4"><img src="../../docs/media/world-1-1/basic-gpt-6.2-astra-s1.gif" width="220" alt="Astra · 基础 Harness · 15.34"></a><br>
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-basic-1-1-s1.mp4"><img src="../../docs/media/world-1-1/basic-gpt-6.2-astra-s1.gif" width="100%" alt="Astra · 基础 Harness · 15.34"></a><br>
 <strong>Astra · 基础 Harness</strong><br>15.34 分 · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-basic-1-1-s1.mp4">MP4</a>
 </td>
 <td width="40%"><strong>同一模型、同一起点</strong><br>两局均为 1-1 的 s1。基础 Harness 让 Astra 从最远 X=315 推进到 X=724。</td>
 </tr>
 <tr>
 <td width="30%" align="center" valign="top">
-<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/hydrogen-basic-1-1-s1.mp4"><img src="../../docs/media/world-1-1/basic-gemini-4-hydrogen-s1.gif" width="220" alt="Hydrogen · 基础 Harness · 19.27"></a><br>
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/hydrogen-basic-1-1-s1.mp4"><img src="../../docs/media/world-1-1/basic-gemini-4-hydrogen-s1.gif" width="100%" alt="Hydrogen · 基础 Harness · 19.27"></a><br>
 <strong>Hydrogen · 基础 Harness</strong><br>19.27 分 · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/hydrogen-basic-1-1-s1.mp4">MP4</a>
 </td>
 <td width="30%" align="center" valign="top">
-<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-training-1-1.mp4"><img src="../../docs/media/world-1-1/learning-gpt-6.2-astra-train-5.gif" width="220" alt="Astra v4 · 第 5 轮训练 · 98.50"></a><br>
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-training-1-1.mp4"><img src="../../docs/media/world-1-1/learning-gpt-6.2-astra-train-5.gif" width="100%" alt="Astra v4 · 第 5 轮训练 · 98.50"></a><br>
 <strong>Astra v4 · 第 5 轮训练</strong><br>98.50 分 · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-training-1-1.mp4">MP4</a>
 </td>
 <td width="40%"><strong>主榜与训练样例</strong><br>左侧是基础 Harness 均分最高模型的 s1。右侧是 DeepSeek 使用 Astra 规则首次训练夺旗。训练局单列。</td>
 </tr>
 <tr>
 <td width="30%" align="center" valign="top">
-<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/neon-learning-5-blind-1-1-s1.mp4"><img src="../../docs/media/world-1-1/learning-gemini-4-neon-freeze-5-1-1-s1.gif" width="220" alt="Neon v4 · 冻结复测 · 67.24"></a><br>
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/neon-learning-5-blind-1-1-s1.mp4"><img src="../../docs/media/world-1-1/learning-gemini-4-neon-freeze-5-1-1-s1.gif" width="100%" alt="Neon v4 · 冻结复测 · 67.24"></a><br>
 <strong>Neon v4 · 冻结复测</strong><br>67.24 分 · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/neon-learning-5-blind-1-1-s1.mp4">MP4</a>
 </td>
 <td width="30%" align="center" valign="top">
-<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-blind-1-1-s1.mp4"><img src="../../docs/media/world-1-1/learning-gpt-6.2-astra-freeze-5-1-1-s1.gif" width="220" alt="Astra v4 · 冻结复测 · 40.04"></a><br>
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-blind-1-1-s1.mp4"><img src="../../docs/media/world-1-1/learning-gpt-6.2-astra-freeze-5-1-1-s1.gif" width="100%" alt="Astra v4 · 冻结复测 · 40.04"></a><br>
 <strong>Astra v4 · 冻结复测</strong><br>40.04 分 · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-blind-1-1-s1.mp4">MP4</a>
 </td>
 <td width="40%"><strong>相同五轮训练预算</strong><br>两份规则都由 DeepSeek 执行。在同一个 1-1 起点 s1，Neon 规则比 Astra 规则推进更远。</td>
 </tr>
 <tr>
 <td width="30%" align="center" valign="top">
-<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-1-s1.mp4"><img src="../../docs/media/world-1-1/learning-gpt-6.2-astra-freeze-10-1-1-s1.gif" width="220" alt="Astra v5 · 1-1 · 98.50"></a><br>
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-1-s1.mp4"><img src="../../docs/media/world-1-1/learning-gpt-6.2-astra-freeze-10-1-1-s1.gif" width="100%" alt="Astra v5 · 1-1 · 98.50"></a><br>
 <strong>Astra v5 · 1-1</strong><br>98.50 分 · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-1-s1.mp4">MP4</a>
 </td>
 <td width="30%" align="center" valign="top">
-<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-2-s1.mp4"><img src="../../docs/media/world-1-1/learning-gpt-6.2-astra-freeze-10-1-2-s1.gif" width="220" alt="Astra v5 · 1-2 · 19.76"></a><br>
+<a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-2-s1.mp4"><img src="../../docs/media/world-1-1/learning-gpt-6.2-astra-freeze-10-1-2-s1.gif" width="100%" alt="Astra v5 · 1-2 · 19.76"></a><br>
 <strong>Astra v5 · 1-2</strong><br>19.76 分 · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-2-s1.mp4">MP4</a>
 </td>
 <td width="40%"><strong>同一冻结版本，换关卡</strong><br>十轮训练后，DeepSeek 在 1-1 的 s1 夺旗，在 1-2 的 s1 止于 X=853。两关预热时机不同。</td>

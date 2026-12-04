@@ -12,18 +12,18 @@ Each GIF shows up to four continuous seconds. Scores and furthest X are episode 
 
 ## gemini-4-hydrogen
 
-<table>
+<table width="100%">
 <tr>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-gemini-4-hydrogen-s1.gif"><img src="../../../docs/media/world-1-1/bare-gemini-4-hydrogen-s1.gif" width="192" alt="gemini-4-hydrogen · s1 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-gemini-4-hydrogen-s1.gif"><img src="../../../docs/media/world-1-1/bare-gemini-4-hydrogen-s1.gif" width="100%" alt="gemini-4-hydrogen · s1 · 6.17 pts · X 315"></a><br>
 <strong>s1</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-gemini-4-hydrogen-s2.gif"><img src="../../../docs/media/world-1-1/bare-gemini-4-hydrogen-s2.gif" width="192" alt="gemini-4-hydrogen · s2 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-gemini-4-hydrogen-s2.gif"><img src="../../../docs/media/world-1-1/bare-gemini-4-hydrogen-s2.gif" width="100%" alt="gemini-4-hydrogen · s2 · 6.17 pts · X 315"></a><br>
 <strong>s2</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-gemini-4-hydrogen-s3.gif"><img src="../../../docs/media/world-1-1/bare-gemini-4-hydrogen-s3.gif" width="192" alt="gemini-4-hydrogen · s3 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-gemini-4-hydrogen-s3.gif"><img src="../../../docs/media/world-1-1/bare-gemini-4-hydrogen-s3.gif" width="100%" alt="gemini-4-hydrogen · s3 · 6.17 pts · X 315"></a><br>
 <strong>s3</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 </tr>
@@ -31,18 +31,18 @@ Each GIF shows up to four continuous seconds. Scores and furthest X are episode 
 
 ## gemini-4-neon
 
-<table>
+<table width="100%">
 <tr>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-gemini-4-neon-s1.gif"><img src="../../../docs/media/world-1-1/bare-gemini-4-neon-s1.gif" width="192" alt="gemini-4-neon · s1 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-gemini-4-neon-s1.gif"><img src="../../../docs/media/world-1-1/bare-gemini-4-neon-s1.gif" width="100%" alt="gemini-4-neon · s1 · 6.17 pts · X 315"></a><br>
 <strong>s1</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-gemini-4-neon-s2.gif"><img src="../../../docs/media/world-1-1/bare-gemini-4-neon-s2.gif" width="192" alt="gemini-4-neon · s2 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-gemini-4-neon-s2.gif"><img src="../../../docs/media/world-1-1/bare-gemini-4-neon-s2.gif" width="100%" alt="gemini-4-neon · s2 · 6.17 pts · X 315"></a><br>
 <strong>s2</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-gemini-4-neon-s3.gif"><img src="../../../docs/media/world-1-1/bare-gemini-4-neon-s3.gif" width="192" alt="gemini-4-neon · s3 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-gemini-4-neon-s3.gif"><img src="../../../docs/media/world-1-1/bare-gemini-4-neon-s3.gif" width="100%" alt="gemini-4-neon · s3 · 6.17 pts · X 315"></a><br>
 <strong>s3</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 </tr>
@@ -50,18 +50,18 @@ Each GIF shows up to four continuous seconds. Scores and furthest X are episode 
 
 ## gemini-4-carbon
 
-<table>
+<table width="100%">
 <tr>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-gemini-4-carbon-s1.gif"><img src="../../../docs/media/world-1-1/bare-gemini-4-carbon-s1.gif" width="192" alt="gemini-4-carbon · s1 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-gemini-4-carbon-s1.gif"><img src="../../../docs/media/world-1-1/bare-gemini-4-carbon-s1.gif" width="100%" alt="gemini-4-carbon · s1 · 6.17 pts · X 315"></a><br>
 <strong>s1</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-gemini-4-carbon-s2.gif"><img src="../../../docs/media/world-1-1/bare-gemini-4-carbon-s2.gif" width="192" alt="gemini-4-carbon · s2 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-gemini-4-carbon-s2.gif"><img src="../../../docs/media/world-1-1/bare-gemini-4-carbon-s2.gif" width="100%" alt="gemini-4-carbon · s2 · 6.17 pts · X 315"></a><br>
 <strong>s2</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-gemini-4-carbon-s3.gif"><img src="../../../docs/media/world-1-1/bare-gemini-4-carbon-s3.gif" width="192" alt="gemini-4-carbon · s3 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-gemini-4-carbon-s3.gif"><img src="../../../docs/media/world-1-1/bare-gemini-4-carbon-s3.gif" width="100%" alt="gemini-4-carbon · s3 · 6.17 pts · X 315"></a><br>
 <strong>s3</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 </tr>
@@ -69,18 +69,18 @@ Each GIF shows up to four continuous seconds. Scores and furthest X are episode 
 
 ## gpt-6.2-astra
 
-<table>
+<table width="100%">
 <tr>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-gpt-6.2-astra-s1.gif"><img src="../../../docs/media/world-1-1/bare-gpt-6.2-astra-s1.gif" width="192" alt="gpt-6.2-astra · s1 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-gpt-6.2-astra-s1.gif"><img src="../../../docs/media/world-1-1/bare-gpt-6.2-astra-s1.gif" width="100%" alt="gpt-6.2-astra · s1 · 6.17 pts · X 315"></a><br>
 <strong>s1</strong> · 6.17 pts<br>X 315 · 0.0s · <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-bare-1-1-s1.mp4">MP4</a>
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-gpt-6.2-astra-s2.gif"><img src="../../../docs/media/world-1-1/bare-gpt-6.2-astra-s2.gif" width="192" alt="gpt-6.2-astra · s2 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-gpt-6.2-astra-s2.gif"><img src="../../../docs/media/world-1-1/bare-gpt-6.2-astra-s2.gif" width="100%" alt="gpt-6.2-astra · s2 · 6.17 pts · X 315"></a><br>
 <strong>s2</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-gpt-6.2-astra-s3.gif"><img src="../../../docs/media/world-1-1/bare-gpt-6.2-astra-s3.gif" width="192" alt="gpt-6.2-astra · s3 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-gpt-6.2-astra-s3.gif"><img src="../../../docs/media/world-1-1/bare-gpt-6.2-astra-s3.gif" width="100%" alt="gpt-6.2-astra · s3 · 6.17 pts · X 315"></a><br>
 <strong>s3</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 </tr>
@@ -88,18 +88,18 @@ Each GIF shows up to four continuous seconds. Scores and furthest X are episode 
 
 ## gpt-6.2-sol
 
-<table>
+<table width="100%">
 <tr>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-gpt-6.2-sol-s1.gif"><img src="../../../docs/media/world-1-1/bare-gpt-6.2-sol-s1.gif" width="192" alt="gpt-6.2-sol · s1 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-gpt-6.2-sol-s1.gif"><img src="../../../docs/media/world-1-1/bare-gpt-6.2-sol-s1.gif" width="100%" alt="gpt-6.2-sol · s1 · 6.17 pts · X 315"></a><br>
 <strong>s1</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-gpt-6.2-sol-s2.gif"><img src="../../../docs/media/world-1-1/bare-gpt-6.2-sol-s2.gif" width="192" alt="gpt-6.2-sol · s2 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-gpt-6.2-sol-s2.gif"><img src="../../../docs/media/world-1-1/bare-gpt-6.2-sol-s2.gif" width="100%" alt="gpt-6.2-sol · s2 · 6.17 pts · X 315"></a><br>
 <strong>s2</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-gpt-6.2-sol-s3.gif"><img src="../../../docs/media/world-1-1/bare-gpt-6.2-sol-s3.gif" width="192" alt="gpt-6.2-sol · s3 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-gpt-6.2-sol-s3.gif"><img src="../../../docs/media/world-1-1/bare-gpt-6.2-sol-s3.gif" width="100%" alt="gpt-6.2-sol · s3 · 6.17 pts · X 315"></a><br>
 <strong>s3</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 </tr>
@@ -107,18 +107,18 @@ Each GIF shows up to four continuous seconds. Scores and furthest X are episode 
 
 ## gpt-6.1-terra
 
-<table>
+<table width="100%">
 <tr>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-gpt-6.1-terra-s1.gif"><img src="../../../docs/media/world-1-1/bare-gpt-6.1-terra-s1.gif" width="192" alt="gpt-6.1-terra · s1 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-gpt-6.1-terra-s1.gif"><img src="../../../docs/media/world-1-1/bare-gpt-6.1-terra-s1.gif" width="100%" alt="gpt-6.1-terra · s1 · 6.17 pts · X 315"></a><br>
 <strong>s1</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-gpt-6.1-terra-s2.gif"><img src="../../../docs/media/world-1-1/bare-gpt-6.1-terra-s2.gif" width="192" alt="gpt-6.1-terra · s2 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-gpt-6.1-terra-s2.gif"><img src="../../../docs/media/world-1-1/bare-gpt-6.1-terra-s2.gif" width="100%" alt="gpt-6.1-terra · s2 · 6.17 pts · X 315"></a><br>
 <strong>s2</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-gpt-6.1-terra-s3.gif"><img src="../../../docs/media/world-1-1/bare-gpt-6.1-terra-s3.gif" width="192" alt="gpt-6.1-terra · s3 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-gpt-6.1-terra-s3.gif"><img src="../../../docs/media/world-1-1/bare-gpt-6.1-terra-s3.gif" width="100%" alt="gpt-6.1-terra · s3 · 6.17 pts · X 315"></a><br>
 <strong>s3</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 </tr>
@@ -126,18 +126,18 @@ Each GIF shows up to four continuous seconds. Scores and furthest X are episode 
 
 ## step-5
 
-<table>
+<table width="100%">
 <tr>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-step-5-s1.gif"><img src="../../../docs/media/world-1-1/bare-step-5-s1.gif" width="192" alt="step-5 · s1 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-step-5-s1.gif"><img src="../../../docs/media/world-1-1/bare-step-5-s1.gif" width="100%" alt="step-5 · s1 · 6.17 pts · X 315"></a><br>
 <strong>s1</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-step-5-s2.gif"><img src="../../../docs/media/world-1-1/bare-step-5-s2.gif" width="192" alt="step-5 · s2 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-step-5-s2.gif"><img src="../../../docs/media/world-1-1/bare-step-5-s2.gif" width="100%" alt="step-5 · s2 · 6.17 pts · X 315"></a><br>
 <strong>s2</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-step-5-s3.gif"><img src="../../../docs/media/world-1-1/bare-step-5-s3.gif" width="192" alt="step-5 · s3 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-step-5-s3.gif"><img src="../../../docs/media/world-1-1/bare-step-5-s3.gif" width="100%" alt="step-5 · s3 · 6.17 pts · X 315"></a><br>
 <strong>s3</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 </tr>
@@ -145,18 +145,18 @@ Each GIF shows up to four continuous seconds. Scores and furthest X are episode 
 
 ## kimi-k3.1-pro
 
-<table>
+<table width="100%">
 <tr>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-kimi-k3.1-pro-s1.gif"><img src="../../../docs/media/world-1-1/bare-kimi-k3.1-pro-s1.gif" width="192" alt="kimi-k3.1-pro · s1 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-kimi-k3.1-pro-s1.gif"><img src="../../../docs/media/world-1-1/bare-kimi-k3.1-pro-s1.gif" width="100%" alt="kimi-k3.1-pro · s1 · 6.17 pts · X 315"></a><br>
 <strong>s1</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-kimi-k3.1-pro-s2.gif"><img src="../../../docs/media/world-1-1/bare-kimi-k3.1-pro-s2.gif" width="192" alt="kimi-k3.1-pro · s2 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-kimi-k3.1-pro-s2.gif"><img src="../../../docs/media/world-1-1/bare-kimi-k3.1-pro-s2.gif" width="100%" alt="kimi-k3.1-pro · s2 · 6.17 pts · X 315"></a><br>
 <strong>s2</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-kimi-k3.1-pro-s3.gif"><img src="../../../docs/media/world-1-1/bare-kimi-k3.1-pro-s3.gif" width="192" alt="kimi-k3.1-pro · s3 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-kimi-k3.1-pro-s3.gif"><img src="../../../docs/media/world-1-1/bare-kimi-k3.1-pro-s3.gif" width="100%" alt="kimi-k3.1-pro · s3 · 6.17 pts · X 315"></a><br>
 <strong>s3</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 </tr>
@@ -164,18 +164,18 @@ Each GIF shows up to four continuous seconds. Scores and furthest X are episode 
 
 ## deepseek-v4.1-flash-1017
 
-<table>
+<table width="100%">
 <tr>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-deepseek-v4.1-flash-1017-s1.gif"><img src="../../../docs/media/world-1-1/bare-deepseek-v4.1-flash-1017-s1.gif" width="192" alt="deepseek-v4.1-flash-1017 · s1 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-deepseek-v4.1-flash-1017-s1.gif"><img src="../../../docs/media/world-1-1/bare-deepseek-v4.1-flash-1017-s1.gif" width="100%" alt="deepseek-v4.1-flash-1017 · s1 · 6.17 pts · X 315"></a><br>
 <strong>s1</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-deepseek-v4.1-flash-1017-s2.gif"><img src="../../../docs/media/world-1-1/bare-deepseek-v4.1-flash-1017-s2.gif" width="192" alt="deepseek-v4.1-flash-1017 · s2 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-deepseek-v4.1-flash-1017-s2.gif"><img src="../../../docs/media/world-1-1/bare-deepseek-v4.1-flash-1017-s2.gif" width="100%" alt="deepseek-v4.1-flash-1017 · s2 · 6.17 pts · X 315"></a><br>
 <strong>s2</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-deepseek-v4.1-flash-1017-s3.gif"><img src="../../../docs/media/world-1-1/bare-deepseek-v4.1-flash-1017-s3.gif" width="192" alt="deepseek-v4.1-flash-1017 · s3 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-deepseek-v4.1-flash-1017-s3.gif"><img src="../../../docs/media/world-1-1/bare-deepseek-v4.1-flash-1017-s3.gif" width="100%" alt="deepseek-v4.1-flash-1017 · s3 · 6.17 pts · X 315"></a><br>
 <strong>s3</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 </tr>
@@ -183,18 +183,18 @@ Each GIF shows up to four continuous seconds. Scores and furthest X are episode 
 
 ## qwen4-max
 
-<table>
+<table width="100%">
 <tr>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-qwen4-max-s1.gif"><img src="../../../docs/media/world-1-1/bare-qwen4-max-s1.gif" width="192" alt="qwen4-max · s1 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-qwen4-max-s1.gif"><img src="../../../docs/media/world-1-1/bare-qwen4-max-s1.gif" width="100%" alt="qwen4-max · s1 · 6.17 pts · X 315"></a><br>
 <strong>s1</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-qwen4-max-s2.gif"><img src="../../../docs/media/world-1-1/bare-qwen4-max-s2.gif" width="192" alt="qwen4-max · s2 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-qwen4-max-s2.gif"><img src="../../../docs/media/world-1-1/bare-qwen4-max-s2.gif" width="100%" alt="qwen4-max · s2 · 6.17 pts · X 315"></a><br>
 <strong>s2</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-qwen4-max-s3.gif"><img src="../../../docs/media/world-1-1/bare-qwen4-max-s3.gif" width="192" alt="qwen4-max · s3 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-qwen4-max-s3.gif"><img src="../../../docs/media/world-1-1/bare-qwen4-max-s3.gif" width="100%" alt="qwen4-max · s3 · 6.17 pts · X 315"></a><br>
 <strong>s3</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 </tr>
@@ -202,18 +202,18 @@ Each GIF shows up to four continuous seconds. Scores and furthest X are episode 
 
 ## grok-4.7
 
-<table>
+<table width="100%">
 <tr>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-grok-4.7-s1.gif"><img src="../../../docs/media/world-1-1/bare-grok-4.7-s1.gif" width="192" alt="grok-4.7 · s1 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-grok-4.7-s1.gif"><img src="../../../docs/media/world-1-1/bare-grok-4.7-s1.gif" width="100%" alt="grok-4.7 · s1 · 6.17 pts · X 315"></a><br>
 <strong>s1</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-grok-4.7-s2.gif"><img src="../../../docs/media/world-1-1/bare-grok-4.7-s2.gif" width="192" alt="grok-4.7 · s2 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-grok-4.7-s2.gif"><img src="../../../docs/media/world-1-1/bare-grok-4.7-s2.gif" width="100%" alt="grok-4.7 · s2 · 6.17 pts · X 315"></a><br>
 <strong>s2</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-grok-4.7-s3.gif"><img src="../../../docs/media/world-1-1/bare-grok-4.7-s3.gif" width="192" alt="grok-4.7 · s3 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-grok-4.7-s3.gif"><img src="../../../docs/media/world-1-1/bare-grok-4.7-s3.gif" width="100%" alt="grok-4.7 · s3 · 6.17 pts · X 315"></a><br>
 <strong>s3</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 </tr>
@@ -221,18 +221,18 @@ Each GIF shows up to four continuous seconds. Scores and furthest X are episode 
 
 ## claude-sonnet-5-5
 
-<table>
+<table width="100%">
 <tr>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-claude-sonnet-5-5-s1.gif"><img src="../../../docs/media/world-1-1/bare-claude-sonnet-5-5-s1.gif" width="192" alt="claude-sonnet-5-5 · s1 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-claude-sonnet-5-5-s1.gif"><img src="../../../docs/media/world-1-1/bare-claude-sonnet-5-5-s1.gif" width="100%" alt="claude-sonnet-5-5 · s1 · 6.17 pts · X 315"></a><br>
 <strong>s1</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-claude-sonnet-5-5-s2.gif"><img src="../../../docs/media/world-1-1/bare-claude-sonnet-5-5-s2.gif" width="192" alt="claude-sonnet-5-5 · s2 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-claude-sonnet-5-5-s2.gif"><img src="../../../docs/media/world-1-1/bare-claude-sonnet-5-5-s2.gif" width="100%" alt="claude-sonnet-5-5 · s2 · 6.17 pts · X 315"></a><br>
 <strong>s2</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-claude-sonnet-5-5-s3.gif"><img src="../../../docs/media/world-1-1/bare-claude-sonnet-5-5-s3.gif" width="192" alt="claude-sonnet-5-5 · s3 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-claude-sonnet-5-5-s3.gif"><img src="../../../docs/media/world-1-1/bare-claude-sonnet-5-5-s3.gif" width="100%" alt="claude-sonnet-5-5 · s3 · 6.17 pts · X 315"></a><br>
 <strong>s3</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 </tr>
@@ -240,18 +240,18 @@ Each GIF shows up to four continuous seconds. Scores and furthest X are episode 
 
 ## claude-opus-5-5
 
-<table>
+<table width="100%">
 <tr>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-claude-opus-5-5-s1.gif"><img src="../../../docs/media/world-1-1/bare-claude-opus-5-5-s1.gif" width="192" alt="claude-opus-5-5 · s1 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-claude-opus-5-5-s1.gif"><img src="../../../docs/media/world-1-1/bare-claude-opus-5-5-s1.gif" width="100%" alt="claude-opus-5-5 · s1 · 6.17 pts · X 315"></a><br>
 <strong>s1</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-claude-opus-5-5-s2.gif"><img src="../../../docs/media/world-1-1/bare-claude-opus-5-5-s2.gif" width="192" alt="claude-opus-5-5 · s2 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-claude-opus-5-5-s2.gif"><img src="../../../docs/media/world-1-1/bare-claude-opus-5-5-s2.gif" width="100%" alt="claude-opus-5-5 · s2 · 6.17 pts · X 315"></a><br>
 <strong>s2</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-claude-opus-5-5-s3.gif"><img src="../../../docs/media/world-1-1/bare-claude-opus-5-5-s3.gif" width="192" alt="claude-opus-5-5 · s3 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-claude-opus-5-5-s3.gif"><img src="../../../docs/media/world-1-1/bare-claude-opus-5-5-s3.gif" width="100%" alt="claude-opus-5-5 · s3 · 6.17 pts · X 315"></a><br>
 <strong>s3</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 </tr>
@@ -259,18 +259,18 @@ Each GIF shows up to four continuous seconds. Scores and furthest X are episode 
 
 ## glm-5.4-or
 
-<table>
+<table width="100%">
 <tr>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-glm-5.4-or-s1.gif"><img src="../../../docs/media/world-1-1/bare-glm-5.4-or-s1.gif" width="192" alt="glm-5.4-or · s1 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-glm-5.4-or-s1.gif"><img src="../../../docs/media/world-1-1/bare-glm-5.4-or-s1.gif" width="100%" alt="glm-5.4-or · s1 · 6.17 pts · X 315"></a><br>
 <strong>s1</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-glm-5.4-or-s2.gif"><img src="../../../docs/media/world-1-1/bare-glm-5.4-or-s2.gif" width="192" alt="glm-5.4-or · s2 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-glm-5.4-or-s2.gif"><img src="../../../docs/media/world-1-1/bare-glm-5.4-or-s2.gif" width="100%" alt="glm-5.4-or · s2 · 6.17 pts · X 315"></a><br>
 <strong>s2</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-glm-5.4-or-s3.gif"><img src="../../../docs/media/world-1-1/bare-glm-5.4-or-s3.gif" width="192" alt="glm-5.4-or · s3 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-glm-5.4-or-s3.gif"><img src="../../../docs/media/world-1-1/bare-glm-5.4-or-s3.gif" width="100%" alt="glm-5.4-or · s3 · 6.17 pts · X 315"></a><br>
 <strong>s3</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 </tr>
@@ -278,18 +278,18 @@ Each GIF shows up to four continuous seconds. Scores and furthest X are episode 
 
 ## minimax-m3.1-flash
 
-<table>
+<table width="100%">
 <tr>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-minimax-m3.1-flash-s1.gif"><img src="../../../docs/media/world-1-1/bare-minimax-m3.1-flash-s1.gif" width="192" alt="minimax-m3.1-flash · s1 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-minimax-m3.1-flash-s1.gif"><img src="../../../docs/media/world-1-1/bare-minimax-m3.1-flash-s1.gif" width="100%" alt="minimax-m3.1-flash · s1 · 6.17 pts · X 315"></a><br>
 <strong>s1</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-minimax-m3.1-flash-s2.gif"><img src="../../../docs/media/world-1-1/bare-minimax-m3.1-flash-s2.gif" width="192" alt="minimax-m3.1-flash · s2 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-minimax-m3.1-flash-s2.gif"><img src="../../../docs/media/world-1-1/bare-minimax-m3.1-flash-s2.gif" width="100%" alt="minimax-m3.1-flash · s2 · 6.17 pts · X 315"></a><br>
 <strong>s2</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 <td align="center" valign="top" width="33%">
-<a href="../../../docs/media/world-1-1/bare-minimax-m3.1-flash-s3.gif"><img src="../../../docs/media/world-1-1/bare-minimax-m3.1-flash-s3.gif" width="192" alt="minimax-m3.1-flash · s3 · 6.17 pts · X 315"></a><br>
+<a href="../../../docs/media/world-1-1/bare-minimax-m3.1-flash-s3.gif"><img src="../../../docs/media/world-1-1/bare-minimax-m3.1-flash-s3.gif" width="100%" alt="minimax-m3.1-flash · s3 · 6.17 pts · X 315"></a><br>
 <strong>s3</strong> · 6.17 pts<br>X 315 · 0.0s
 </td>
 </tr>
