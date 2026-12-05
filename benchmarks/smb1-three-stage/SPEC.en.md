@@ -2,7 +2,7 @@
 
 [简体中文](SPEC.md) · [Results and replay ledger](README.en.md) · [Field dictionary](FIELDS.md)
 
-This document describes the batch released on 2026-12-05 (UTC). Archive paths are relative to the extracted ZIP. [Release](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05)
+This document describes the batch released on 2026-12-05 (UTC). The release tag and ZIP retain the collection identifier `mario-v3-2026-12-05`. Archive paths are relative to the extracted ZIP. [Release](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05)
 
 ## Tasks, roles and budgets
 

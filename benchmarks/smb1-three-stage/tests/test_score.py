@@ -17,6 +17,10 @@ def read_csv(name):
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_legacy_csv_matches_release(self):
+        legacy = BENCHMARK.parent / "smb1-v3" / "runs.csv"
+        self.assertEqual(legacy.read_bytes(), score.CSV_PATH.read_bytes())
+
     def test_published_scores(self):
         groups = score.load_scores(score.CSV_PATH)
         baseline, _ = score.aggregate(groups["minimax-m4"]["evaluation"])

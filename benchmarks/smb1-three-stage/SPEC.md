@@ -2,7 +2,7 @@
 
 [English](SPEC.en.md) · [本批成绩与补跑记录](README.md) · [逐局字段](FIELDS.md)
 
-本文记录 2026-12-05（UTC）发布批次的实际条件。发布包中的路径均相对于解压根目录。[发布包](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05)
+本文记录 2026-12-05（UTC）发布批次的实际条件。发布包沿用采集时的批次名 `mario-v3-2026-12-05`。发布包中的路径均相对于解压根目录。[发布包](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05)
 
 ## 任务、角色与预算
 
