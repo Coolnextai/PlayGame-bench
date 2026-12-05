@@ -13,11 +13,11 @@ On Super Mario Bros. stages 1-1, 2-1 and 1-4, every learner goes through three p
 | Phase | Who controls Mario | Rules in use | Episodes per stage |
 | --- | --- | --- | ---: |
 | Baseline | The learner itself | None, basic control harness only | 3 |
-| Training | Gemini 4 Hydrogen | Written and revised by the learner after each episode | 6 |
+| Self-learning (training) | Gemini 4 Hydrogen | Written and revised by the learner after each episode | 6 |
 | Frozen retest | Gemini 4 Hydrogen | The learner's rules, frozen at the end of training | 3 |
 
 - **Baseline** answers: how well does this model play on its own?
-- During **training**, the learner acts as a coach. It does not press the buttons; it reviews each episode and writes rules for the executor.
+- During **self-learning**, the learner acts as a coach. It does not press the buttons; it reviews each episode and writes rules for the executor.
 - **Frozen retest** answers: how far does the same executor get when it follows this learner's rules?
 
 Baseline and frozen retest use the same stages and the same three start timings, so episodes can be compared one to one.
@@ -34,11 +34,11 @@ Each stage's three episode scores are averaged, then the three stage means are c
 
 ### Frozen H: the ranking
 
-Every frozen retest uses the same executor, stages and starting timings. The leaderboard ranks learners by frozen H to compare how their rules performed in this batch. Some runs used a different sampling interval, as detailed in the [specification](SPEC.en.md).
+Frozen H is the **post-learning score**. Every frozen retest uses the same executor, stages and starting timings. The leaderboard ranks learners by frozen H to compare how their rules performed in this batch. Some runs used a different sampling interval, as detailed in the [specification](SPEC.en.md).
 
 ### Baseline H and ΔH: context
 
-ΔH = frozen H − baseline H. It describes:
+The **gain across the self-learning workflow** is ΔH = frozen H − baseline H. It describes:
 
 > how much the score changes when control moves to the shared executor, following the learner's own rules, compared with the learner playing by itself.
 
@@ -48,6 +48,7 @@ The difference reflects both **a change of player** (from the learner to Gemini 
 
 | Observation | Reasonable reading |
 | --- | --- |
+| Seven of nine learners had a higher H after self-learning | On these stages and starts, Hydrogen playing with those seven learners’ rules scored higher overall than the learners playing themselves. |
 | MiniMax M4 has the highest frozen H (18.62) | Under shared execution, its rules performed best. |
 | MiniMax M4 has the largest ΔH (+12.27) | It started low when playing itself (baseline H 6.35); with the executor following its rules, the score rose substantially. |
 | GPT-6.2 Astra has a negative ΔH (−2.56) | It had the highest baseline of all nine learners (14.57). The executor following its rules did not reach that level. This is not the same as getting worse through learning. |

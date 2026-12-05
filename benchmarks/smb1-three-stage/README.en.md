@@ -1,42 +1,48 @@
-# Super Mario Bros. · Three-stage frozen retest
+# Super Mario Bros. · Before and after self-learning
 
 [简体中文](README.md) · [How to read the results](READING.en.md) · [PlayBench](../../README.en.md)
 
-Nine models first played Mario themselves, then wrote control rules for the same three stages. After six training episodes per stage, Gemini 4 Hydrogen played each frozen rule set at three starting timings. The 324 episodes comprise 81 baseline, 162 training and 81 frozen retests. No retest cleared a stage.
+**Seven of nine models scored higher after self-learning.** Mean H across the nine models rose from 9.88 to 13.81, about 40%. The retest scored higher in 63 of 81 pairs matched by stage and starting time.
+
+Each model first plays the three stages itself. During self-learning, it reviews each episode and revises control rules while Gemini 4 Hydrogen plays. After six practice episodes per stage, Hydrogen retests the frozen rules at the same three start timings. The score change includes the effects of switching both the rules and the player. This batch includes 81 baseline episodes, 162 training episodes and 81 frozen retests. No retest cleared a stage.
 
 <a id="results"></a>
 
 ## Frozen performance and phase differences
 
-![Super Mario Bros. frozen-retest ranking bar chart](ranking-en.svg)
+![Baseline H, post-learning H, gain and gain rank for nine models](ranking-en.svg)
 
-| Learner | Baseline H | Frozen H | ΔH | Release score | Rank interval¹ |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| MiniMax M4 | 6.35 | 18.62 | +12.27 | 58.81 | 1–2 |
-| Qwen4 Max | 12.28 | 16.58 | +4.29 | 52.35 | 1–5 |
-| Gemini 4 Carbon | 6.27 | 15.01 | +8.75 | 47.41 | 2–5 |
-| Step 5 | 9.83 | 14.95 | +5.12 | 47.20 | 2–5 |
-| GLM 5.4 | 8.35 | 14.89 | +6.54 | 47.02 | 3–5 |
-| DeepSeek Flash | 11.06 | 13.03 | +1.97 | 41.13 | 6–7 |
-| Kimi K3.1 Pro | 9.09 | 12.94 | +3.85 | 40.86 | 5–8 |
-| GPT-6.2 Astra | 14.57 | 12.01 | -2.56 | 37.92 | 7–8 |
-| Claude Opus 5.5 | 11.09 | 6.28 | -4.81 | 19.82 | 9–9 |
+| Learner | Frozen rank | Baseline H | Frozen H | ΔH | Gain rank | Relative change | Pairs up |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| MiniMax M4 | 1 | 6.35 | 18.62 | +12.27 | 1 | +193% | 9/9 |
+| Qwen4 Max | 2 | 12.28 | 16.58 | +4.29 | 5 | +35% | 9/9 |
+| Gemini 4 Carbon | 3 | 6.27 | 15.01 | +8.75 | 2 | +140% | 8/9 |
+| Step 5 | 4 | 9.83 | 14.95 | +5.12 | 4 | +52% | 9/9 |
+| GLM 5.4 | 5 | 8.35 | 14.89 | +6.54 | 3 | +78% | 5/9 |
+| DeepSeek Flash | 6 | 11.06 | 13.03 | +1.97 | 7 | +18% | 7/9 |
+| Kimi K3.1 Pro | 7 | 9.09 | 12.94 | +3.85 | 6 | +42% | 8/9 |
+| GPT-6.2 Astra | 8 | 14.57 | 12.01 | -2.56 | 8 | -18% | 3/9 |
+| Claude Opus 5.5 | 9 | 11.09 | 6.28 | -4.81 | 9 | -43% | 5/9 |
 
-Ranked by frozen H, the harmonic mean of the three stage means. ΔH is frozen H minus baseline H. The stages and starting timings match, but the executor changes, so the difference includes both executor and rule effects. Differences use unrounded aggregates. The original release score uses a display scale selected after collection and is retained for comparison.
+ΔH uses unrounded H values. Relative change is ΔH divided by baseline H. Each learner has nine stage-and-start pairs. A pair counts as up only when its retest episode score is strictly higher.
 
-| Learner | 1-1 mean | 2-1 mean | 1-4 mean | Baseline display | Display Δ |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| MiniMax M4 | 18.74 | 21.63 | 16.26 | 20.05 | +38.76 |
-| Qwen4 Max | 30.32 | 11.66 | 16.07 | 38.79 | +13.56 |
-| Gemini 4 Carbon | 21.66 | 10.80 | 16.39 | 19.79 | +27.63 |
-| Step 5 | 23.31 | 10.45 | 16.10 | 31.05 | +16.15 |
-| GLM 5.4 | 12.89 | 10.88 | 31.24 | 26.37 | +20.65 |
-| DeepSeek Flash | 18.57 | 9.79 | 13.46 | 34.92 | +6.21 |
-| Kimi K3.1 Pro | 17.64 | 9.75 | 13.78 | 28.71 | +12.15 |
-| GPT-6.2 Astra | 21.26 | 9.21 | 10.61 | 46.00 | -8.08 |
-| Claude Opus 5.5 | 3.56 | 7.35 | 16.32 | 35.01 | -15.19 |
+**MiniMax M4 led in both final score and gain.** Its H rose from 6.35 to 18.62, a gain of 12.27 points. Its final score was 2.93 times its baseline. MiniMax, Qwen and Step improved on all nine matched starts. Carbon went from 6.27 to 15.01, the second-largest gain. Astra had the highest baseline (14.57) and fell by 2.56. Claude fell by 4.81 despite scoring higher in five pairs. Counting wins gives equal weight to each start, while H depends on the size of the changes and the weakest stage.
 
-Stage columns average the frozen episode scores. The last two columns use the original display scale.
+Across learners, mean ΔH was +3.94 and median ΔH was +4.29. Baseline H and ΔH had a Pearson correlation of about −0.81. Baseline H is itself subtracted when computing ΔH, which limits what this association can tell us about learning ability.
+
+| Learner | 1-1 mean | 2-1 mean | 1-4 mean | Baseline display | Display Δ | Frozen display | Frozen rank interval¹ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| MiniMax M4 | 18.74 | 21.63 | 16.26 | 20.05 | +38.76 | 58.81 | 1–2 |
+| Qwen4 Max | 30.32 | 11.66 | 16.07 | 38.79 | +13.56 | 52.35 | 1–5 |
+| Gemini 4 Carbon | 21.66 | 10.80 | 16.39 | 19.79 | +27.63 | 47.41 | 2–5 |
+| Step 5 | 23.31 | 10.45 | 16.10 | 31.05 | +16.15 | 47.20 | 2–5 |
+| GLM 5.4 | 12.89 | 10.88 | 31.24 | 26.37 | +20.65 | 47.02 | 3–5 |
+| DeepSeek Flash | 18.57 | 9.79 | 13.46 | 34.92 | +6.21 | 41.13 | 6–7 |
+| Kimi K3.1 Pro | 17.64 | 9.75 | 13.78 | 28.71 | +12.15 | 40.86 | 5–8 |
+| GPT-6.2 Astra | 21.26 | 9.21 | 10.61 | 46.00 | -8.08 | 37.92 | 7–8 |
+| Claude Opus 5.5 | 3.56 | 7.35 | 16.32 | 35.01 | -15.19 | 19.82 | 9–9 |
+
+Stage columns average the frozen episode scores. Display scores use the original scale selected after this batch.
 
 <a id="limitations"></a>
 

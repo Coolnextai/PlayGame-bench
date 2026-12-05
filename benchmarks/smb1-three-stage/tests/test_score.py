@@ -41,6 +41,8 @@ class ReleaseTests(unittest.TestCase):
         root = ET.fromstring(charts.draw("en", data))
         entries = root.findall("{*}g/{*}title")
         self.assertEqual([item.text.split()[0] for item in entries], ["#1", "#1", "#3"])
+        self.assertEqual([item.text.split()[-1] for item in entries], ["#3", "#1", "#2"])
+        self.assertEqual("".join(root.itertext()).count("First in score and gain"), 1)
 
     def test_missing_baseline_timing_is_rejected(self):
         rows = read_csv("runs.csv")

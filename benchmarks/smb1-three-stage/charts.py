@@ -26,19 +26,21 @@ NAMES = {
 
 TEXT = {
     "zh": {
-        "title": "马力欧三关 · 冻结复测排名",
-        "subtitle": "按冻结 H 排名：三关均分的调和平均，越高越好",
-        "frozen": "冻结复测",
-        "base": "基础评测",
-        "delta": "ΔH",
+        "title": "马力欧三关 · 自学习前后排名",
+        "subtitle": "按自学习后 H 排名（三关均分的调和平均，越高越好）",
+        "frozen": "自学习后",
+        "base": "自学习前（自己操作）",
+        "delta": "ΔH · 增幅排名",
+        "leader": "成绩第一 · 增幅第一",
         "axis": "调和平均 H",
     },
     "en": {
-        "title": "Super Mario Bros. · Frozen-retest ranking",
-        "subtitle": "Ranked by frozen H, the harmonic mean of three stage means (higher is better)",
-        "frozen": "Frozen retest",
-        "base": "Baseline",
-        "delta": "ΔH",
+        "title": "Super Mario Bros. · Before and after self-learning",
+        "subtitle": "Ranked by H after self-learning, the harmonic mean of three stage means (higher is better)",
+        "frozen": "After self-learning",
+        "base": "Before (learner plays)",
+        "delta": "ΔH · gain rank",
+        "leader": "First in score and gain",
         "axis": "Harmonic mean H",
     },
 }
@@ -52,7 +54,7 @@ INK_2 = "#5f6273"
 FONT = "'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Source Han Sans SC',system-ui,-apple-system,'Segoe UI',sans-serif"
 
 W, ROW, BAR_H, GAP = 780, 52, 16, 2
-LEFT, RIGHT_COL, TOP = 190, 84, 112
+LEFT, RIGHT_COL, TOP = 190, 116, 112
 TICK_STEP = 5
 
 
@@ -97,6 +99,7 @@ def draw(lang, data):
         out.append(f'<text x="{x:.1f}" y="{y_end + 18}" font-size="12" fill="{INK_2}" text-anchor="middle">{v}</text>')
     out.append(f'<text x="{LEFT + plot_w / 2:.1f}" y="{y_end + 40}" font-size="12" fill="{INK_2}" text-anchor="middle">{escape(t["axis"])}</text>')
 
+    gains = [frozen - base for frozen, base, _ in data]
     rank, prev = 0, None
     for i, (frozen, base, model) in enumerate(data):
         rank = i + 1 if prev is None or frozen < prev else rank
@@ -105,18 +108,23 @@ def draw(lang, data):
         yb = cy - BAR_H - GAP / 2
         yy = cy + GAP / 2
         delta = frozen - base
+        gain_rank = 1 + sum(gain > delta for gain in gains)
+        leader = rank == 1 and gain_rank == 1
+        name_y = cy - 3 if leader else cy + 5
         out.append("<g>")
         out.append(f"<title>#{rank} {escape(NAMES[model])} · {escape(t['frozen'])} {frozen:.2f} · "
-                   f"{escape(t['base'])} {base:.2f} · ΔH {delta:+.2f}</title>")
+                   f"{escape(t['base'])} {base:.2f} · {t['delta']} {delta:+.2f} · #{gain_rank}</title>")
         out.append(f'<text x="24" y="{cy + 5:.1f}" font-size="14" font-weight="600" fill="{INK_2}">{rank}</text>')
-        out.append(f'<text x="{LEFT - 12}" y="{cy + 5:.1f}" font-size="14" fill="{INK}" text-anchor="end">{escape(NAMES[model])}</text>')
+        out.append(f'<text x="{LEFT - 12}" y="{name_y:.1f}" font-size="14" fill="{INK}" text-anchor="end">{escape(NAMES[model])}</text>')
+        if leader:
+            out.append(f'<text x="{LEFT - 12}" y="{cy + 14:.1f}" font-size="11" fill="{BLUE}" text-anchor="end">{t["leader"]}</text>')
         out.append(f'<rect x="{LEFT}" y="{yb:.1f}" width="{frozen * scale:.1f}" height="{BAR_H}" fill="{BLUE}"/>')
         out.append(f'<rect x="{LEFT}" y="{yy:.1f}" width="{base * scale:.1f}" height="{BAR_H}" fill="{YELLOW}"/>')
         out.append(f'<text x="{LEFT + frozen * scale + 6:.1f}" y="{yb + 12.5:.1f}" font-size="12.5" font-weight="600" fill="{INK}">{frozen:.2f}</text>')
         out.append(f'<text x="{LEFT + base * scale + 6:.1f}" y="{yy + 12.5:.1f}" font-size="12" fill="{INK_2}">{base:.2f}</text>')
         arrow = "▲" if delta > 0 else "▼" if delta < 0 else "–"
         out.append(f'<text x="{W - 24}" y="{cy + 5:.1f}" font-size="13" fill="{INK}" text-anchor="end">'
-                   f'<tspan fill="{INK_2}" font-size="10">{arrow} </tspan>{delta:+.2f}</text>')
+                   f'<tspan fill="{INK_2}" font-size="10">{arrow} </tspan>{delta:+.2f}<tspan fill="{INK_2}" font-size="11"> · #{gain_rank}</tspan></text>')
         if i:
             out.append(f'<line x1="24" y1="{cy - ROW / 2:.1f}" x2="{W - 24}" y2="{cy - ROW / 2:.1f}" stroke="{GRID}" stroke-width="0.6" stroke-dasharray="2 3"/>')
         out.append("</g>")

@@ -8,23 +8,34 @@
 
 </div>
 
-## 马力欧三关 · 冻结复测
+## 马力欧三关 · 自学习前后对比
 
-九个模型先各自操作马力欧，再为同样三关编写控制规则。每关训练六局后冻结规则，由同一个执行器 Gemini 4 Hydrogen 在三个起跑时机复测。
+**9 个模型中有 7 个在自学习后得分更高。** 九个模型的平均 H 从 9.88 升至 13.81，约提高 40%。在 81 组同关卡、同起跑时机的配对中，63 组复测得分高于基础评测。
 
-![马力欧三关冻结复测排名柱状图](benchmarks/smb1-three-stage/ranking-zh.svg)
+**MiniMax M4 在两个维度都排第一。** 它的 H 从 6.35 升至 18.62，增加 12.27 分，复测成绩约为基础成绩的 2.93 倍。
 
-按冻结后三关均分的调和平均 H 排序。ΔH = 冻结 H − 基础 H。两阶段的关卡和起跑预热相同，执行器发生了变化，所以差值包含执行器与规则的共同影响。
+基础评测由模型自己操作。进入自学习阶段后，模型观察每局结果、编写和修订控制规则，由 Gemini 4 Hydrogen 操作。每关练习六局后冻结规则，在同样的三个起跑时机复测。因此，前后分差同时包含规则和执行器变化的影响。
+
+![九个模型的基础 H、自学习后 H、分差和增幅名次](benchmarks/smb1-three-stage/ranking-zh.svg)
+
+图中 H 是三关均分的调和平均。按自学习后的 H 排主榜，右侧按 ΔH（冻结 H − 基础 H）标出增幅名次。
+
+| 单局分（每阶段 81 局） | 基础评测 | 自学习后 |
+| --- | ---: | ---: |
+| 1-1 平均 | 12.80 | 18.66 |
+| 2-1 平均 | 9.44 | 11.28 |
+| 1-4 平均 | 10.91 | 16.69 |
+| 最高单局分 | 41.61 | 54.41 |
 
 [如何读懂成绩](benchmarks/smb1-three-stage/READING.md) · [逐关成绩与补跑记录](benchmarks/smb1-three-stage/README.md) · [评测规范](benchmarks/smb1-three-stage/SPEC.md) · [逐局数据](benchmarks/smb1-three-stage/runs.csv)
 
-### 同一起点的三组录像
+### 同一起点 · 自学习前后对比
 
-每一行的两局都来自同一关卡、同一开局时机（括号内为预热帧数）。左边由被测模型操作，右边由 Hydrogen 执行冻结规则，分差同时包含执行器与规则的影响。动图从开局到录像末帧等距抽取 32 帧，方便比较路线。图下列出终局回执的评测分、最远横坐标和推进比例。
+每一行的两局都来自同一关卡、同一开局时机（括号内为预热帧数）。左边是模型自己操作，右边是自学习后由 Hydrogen 执行它写下的规则，分差同时包含执行器与规则的影响。动图从开局到录像末帧等距抽取 32 帧，方便比较路线。图下列出终局回执的评测分、最远横坐标和推进比例。
 
 | 案例 | 基础评测 · 模型自己操作 | 冻结复测 · Hydrogen 操作 |
 | --- | --- | --- |
-| **分数上升 · MiniMax M4**<br>2-1 · s1（11 帧）<br>Δ +26.40 | ![MiniMax M4 2-1 s1 基础](benchmarks/smb1-three-stage/media/minimax-2-1-s1-baseline.gif)<br>**6.64** · x=339 (9.5%) | ![MiniMax M4 2-1 s1 冻结](benchmarks/smb1-three-stage/media/minimax-2-1-s1-frozen.gif)<br>**33.04** · x=1528 (47.2%) |
+| **分数上升 · MiniMax M4**（本批 ΔH 最大）<br>2-1 · s1（11 帧）<br>Δ +26.40 | ![MiniMax M4 2-1 s1 基础](benchmarks/smb1-three-stage/media/minimax-2-1-s1-baseline.gif)<br>**6.64** · x=339 (9.5%) | ![MiniMax M4 2-1 s1 冻结](benchmarks/smb1-three-stage/media/minimax-2-1-s1-frozen.gif)<br>**33.04** · x=1528 (47.2%) |
 | **分数接近 · DeepSeek Flash**<br>1-4 · s3（47 帧）<br>Δ +0.57 | ![DeepSeek Flash 1-4 s3 基础](benchmarks/smb1-three-stage/media/deepseek-flash-1-4-s3-baseline.gif)<br>**13.09** · x=452 (18.7%) | ![DeepSeek Flash 1-4 s3 冻结](benchmarks/smb1-three-stage/media/deepseek-flash-1-4-s3-frozen.gif)<br>**13.66** · x=470 (19.5%) |
 | **分数下降 · GPT-6.2 Astra**<br>1-1 · s1（11 帧）<br>Δ -22.93 | ![GPT-6.2 Astra 1-1 s1 基础](benchmarks/smb1-three-stage/media/gpt-6.2-astra-1-1-s1-baseline.gif)<br>**41.61** · x=1895 (59.4%) | ![GPT-6.2 Astra 1-1 s1 冻结](benchmarks/smb1-three-stage/media/gpt-6.2-astra-1-1-s1-frozen.gif)<br>**18.68** · x=873 (26.7%) |
 

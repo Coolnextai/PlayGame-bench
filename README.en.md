@@ -8,23 +8,34 @@
 
 </div>
 
-## Super Mario Bros. · Three-stage frozen retest
+## Super Mario Bros. · Before and after self-learning
 
-Nine models first played Mario themselves, then wrote control rules for the same three stages. After six training episodes per stage, Gemini 4 Hydrogen played each frozen rule set at three starting timings.
+**Seven of nine models scored higher after self-learning.** Mean H across the nine models rose from 9.88 to 13.81, about 40%. The retest scored higher in 63 of 81 pairs matched by stage and starting time.
 
-![Super Mario Bros. frozen-retest ranking bar chart](benchmarks/smb1-three-stage/ranking-en.svg)
+**MiniMax M4 led in both final score and gain.** Its H rose from 6.35 to 18.62, a gain of 12.27 points. Its final score was 2.93 times its baseline.
 
-Ranked by frozen H, the harmonic mean of the three stage means. ΔH is frozen H minus baseline H. The stages and starting timings match, but the executor changes, so the difference includes both executor and rule effects.
+Each model first plays the three stages itself. During self-learning, it reviews each episode and revises control rules while Gemini 4 Hydrogen plays. After six practice episodes per stage, Hydrogen retests the frozen rules at the same three start timings. The score change includes the effects of switching both the rules and the player.
+
+![Baseline H, post-learning H, gain and gain rank for nine models](benchmarks/smb1-three-stage/ranking-en.svg)
+
+H is the harmonic mean of the three stage means. The chart is ordered by post-learning H. The right column ranks gains by ΔH (frozen H minus baseline H).
+
+| Episode scores (81 per phase) | Baseline | After self-learning |
+| --- | ---: | ---: |
+| 1-1 mean | 12.80 | 18.66 |
+| 2-1 mean | 9.44 | 11.28 |
+| 1-4 mean | 10.91 | 16.69 |
+| Best single episode | 41.61 | 54.41 |
 
 [How to read the results](benchmarks/smb1-three-stage/READING.en.md) · [Stage scores and replay ledger](benchmarks/smb1-three-stage/README.en.md) · [Protocol](benchmarks/smb1-three-stage/SPEC.en.md) · [Episode data](benchmarks/smb1-three-stage/runs.csv)
 
-### Three pairs from matched starts
+### Before and after self-learning from matched starts
 
-Each pair shares a stage and start timing (warm-up frames in parentheses). The learner plays on the left and Hydrogen uses its frozen rules on the right, so the difference includes both changes. Each preview samples 32 evenly spaced frames from the first to the last recorded frame so you can compare routes. Captions give the recorded episode score, furthest x and percentage of the stage traversed.
+Each pair shares a stage and start timing (warm-up frames in parentheses). The learner plays on the left and Hydrogen follows its rules after self-learning on the right, so the difference includes both changes. Each preview samples 32 evenly spaced frames from the first to the last recorded frame so you can compare routes. Captions give the recorded episode score, furthest x and percentage of the stage traversed.
 
 | Case | Baseline · learner plays | Frozen retest · Hydrogen plays |
 | --- | --- | --- |
-| **Increase · MiniMax M4**<br>2-1 · s1 (11 frames)<br>Δ +26.40 | ![MiniMax M4 2-1 s1 baseline](benchmarks/smb1-three-stage/media/minimax-2-1-s1-baseline.gif)<br>**6.64** · x=339 (9.5%) | ![MiniMax M4 2-1 s1 frozen](benchmarks/smb1-three-stage/media/minimax-2-1-s1-frozen.gif)<br>**33.04** · x=1528 (47.2%) |
+| **Increase · MiniMax M4** (largest ΔH)<br>2-1 · s1 (11 frames)<br>Δ +26.40 | ![MiniMax M4 2-1 s1 baseline](benchmarks/smb1-three-stage/media/minimax-2-1-s1-baseline.gif)<br>**6.64** · x=339 (9.5%) | ![MiniMax M4 2-1 s1 frozen](benchmarks/smb1-three-stage/media/minimax-2-1-s1-frozen.gif)<br>**33.04** · x=1528 (47.2%) |
 | **Near match · DeepSeek Flash**<br>1-4 · s3 (47 frames)<br>Δ +0.57 | ![DeepSeek Flash 1-4 s3 baseline](benchmarks/smb1-three-stage/media/deepseek-flash-1-4-s3-baseline.gif)<br>**13.09** · x=452 (18.7%) | ![DeepSeek Flash 1-4 s3 frozen](benchmarks/smb1-three-stage/media/deepseek-flash-1-4-s3-frozen.gif)<br>**13.66** · x=470 (19.5%) |
 | **Decrease · GPT-6.2 Astra**<br>1-1 · s1 (11 frames)<br>Δ -22.93 | ![GPT-6.2 Astra 1-1 s1 baseline](benchmarks/smb1-three-stage/media/gpt-6.2-astra-1-1-s1-baseline.gif)<br>**41.61** · x=1895 (59.4%) | ![GPT-6.2 Astra 1-1 s1 frozen](benchmarks/smb1-three-stage/media/gpt-6.2-astra-1-1-s1-frozen.gif)<br>**18.68** · x=873 (26.7%) |
 
