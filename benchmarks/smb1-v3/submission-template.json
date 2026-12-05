@@ -1,0 +1,34 @@
+{
+  "benchmark": "smb1-v3",
+  "submission_id": null,
+  "collection_time_utc": null,
+  "learner_model_id": null,
+  "baseline_executor_id": null,
+  "frozen_executor_id": null,
+  "independent_training_run_id": null,
+  "environment": {
+    "game_version_and_hash": null,
+    "runner_revision": null,
+    "harness_revision": null,
+    "reset_procedure": null,
+    "dependency_lock": null
+  },
+  "protocol": {
+    "stages": ["1-1", "2-1", "1-4"],
+    "baseline_and_retest_warmup_ticks": [11, 29, 47],
+    "training_warmup_ticks": [0, 8, 16, 24, 32, 40],
+    "episode_limits_by_phase": null,
+    "prompt_and_call_settings": null,
+    "scoring_revision": null,
+    "preregistered_replay_criteria": null
+  },
+  "artifacts": {
+    "runs_csv": null,
+    "replay_ledger_and_originals": null,
+    "freeze_files_and_sha256_by_stage": null,
+    "episode_receipts_and_input_logs": null,
+    "recordings_and_checksums": null,
+    "offline_score_output": null
+  },
+  "deviations_and_missing_evidence": []
+}

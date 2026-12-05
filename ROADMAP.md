@@ -1,6 +1,18 @@
-# 下一轮评测 · Next evaluation
+# 从 Mario v3 到 v4 · Roadmap
 
-v3 三关冻结盲测已发布，含 9 个模型、81 局盲测及可复算数据。[中文成绩](benchmarks/smb1-v3/README.md) · [English results](benchmarks/smb1-v3/README.en.md)
+v3 已发布九个模型的同关冻结复测、基础对照与补跑索引。[中文成绩](benchmarks/smb1-v3/README.md) · [English results](benchmarks/smb1-v3/README.en.md)
+
+## v4 采集前 / Before collection
+
+| 目标 / Goal | 验收材料 / Evidence |
+| --- | --- |
+| 测量规则收益 / Isolate learned rules | 同一执行器、提示、预热和预算，配对比较空规则与冻结规则。预注册原始 H、配对 Δ 和补跑判据。 |
+| 测量迁移 / Test transfer | 训练关与留出关分别锁定，例如训练 1-1、2-1、1-4，留出 1-2、3-1。冻结前禁止使用留出关调参，单独报告迁移分。 |
+| 量化训练波动 / Repeat training | 每个模型每关至少两次独立训练，目标三次。保留独立运行 ID、各次 H、均值与区间，注明小样本限制。 |
+| 复现实机 / Reproduce live runs | 提供可运行、可再分发的固定版本运行器与 Harness、环境锁、调用参数、提示词和复位校验值，给出端到端命令。 |
+| 控制仓库体积 / Bound media growth | 完整录像和批量动图随 Release 发布，仓库保留首页的小样片及校验索引。 |
+
+<details><summary>历史 World 1-1 待办 / Historical backlog</summary>
 
 以下为历史 1-1 评测的待交付材料与采集计划。现有样本与后续实验分别发布。[历史符合情况 / Historical conformance](benchmarks/world-1-1/conformance-2026-12-03.md)
 
@@ -15,3 +27,5 @@ v3 三关冻结盲测已发布，含 9 个模型、81 局盲测及可复算数�
 | v1.1 如何分离动作和控制逻辑？ / Isolate the control loop | 将裸跑与基础档的原子动作、时长及组合权限对齐，只切换控制逻辑；记录逐次决策延迟与首个有效输入帧。Match the action interface and record decision latency and first input. |
 
 历史跳转页最早于 **2027-06-04** 清理，届时先核对上游引用是否迁移。Legacy redirects remain until at least that date and until known upstream links have migrated.
+
+</details>

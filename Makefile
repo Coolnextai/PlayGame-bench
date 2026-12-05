@@ -11,6 +11,7 @@ verify-archive:
 	$(PYTHON) archive/smb1-v2/score.py
 
 test:
+	$(PYTHON) -m unittest discover -s benchmarks/smb1-v3/tests -v
 	cd archive/smb1-v2 && $(PYTHON) -m unittest discover -s tests -v
 	$(PYTHON) -m unittest discover -s benchmarks/world-1-1/tests -v
 	$(PYTHON) -m unittest discover -s tools/tests -v

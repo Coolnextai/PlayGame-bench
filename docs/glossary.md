@@ -14,11 +14,27 @@
 | [smb1-v1](../archive/smb1-v1/README.md) | 历史 24 题提案，标准集与留出集，每题五局，无正式榜单。Archived proposal with an event scorer and no official results. |
 | [适配器 / adapter v0.2](../archive/smb1-v1/replay-protocol.md) | v1 的回放与标定协议草案。Archived design for converting controller input to frame events. |
 | [短任务 / short tasks (smb1-v2)](../archive/smb1-v2/README.en.md) | 已归档，2026-12-02 实测的 20 道公开题。Archived results on 20 public tasks. Jump success requires four consecutive grounded frames in the target area (eight in v1). |
-| [World 1-1 v1.0.1](../benchmarks/world-1-1/SPEC.md) | 当前整关规范，固定结构化观测、10 秒时限与推进分档。Current execution profile for new runs. [v1.0 与历史实验 / Historical conformance](../benchmarks/world-1-1/conformance-2026-12-03.md) |
-| smb1-v3 | 计划采用封存场景、每题五局、基线策略与评测方回放。Planned held-out suite, pending release. |
+| [World 1-1 v1.0.1](../benchmarks/world-1-1/SPEC.md) | 历史单关规范，固定结构化观测、10 秒时限与推进分档。Historical single-stage execution profile. [v1.0 与历史实验 / Historical conformance](../benchmarks/world-1-1/conformance-2026-12-03.md) |
+| [smb1-v3](../benchmarks/smb1-v3/SPEC.md) | 2026-12-05 (UTC) 发布。每模型每关基础 3 局、训练 6 局、Hydrogen 同关冻结复测 3 局。Three stages, nine learners, one training campaign per learner and stage. |
 | [实时整局评测标准 / real-time protocol v2.0](realtime-protocol-v2.md) | 跨游戏三档评测规约，适用于整局实时任务。Three-tier protocol for full real-time episodes. |
 | [learning-layer-v2](../benchmarks/world-1-1/README.en.md) | 1-1 整关实验的外部学习框架。The experimental learning framework used for World 1-1. Its original runner and rule-revision code await publication. |
 | `ckpt-r5` / `ckpt-r10` | 连同规则作者标识冻结轮次。Astra 与 Neon 各自的五轮截点在原索引都叫 v4，Astra 十轮截点为 v5。The aliases name model-specific freeze rounds. Training logs retain their original evolving rule labels. |
 | [media-v2](https://github.com/Coolnextai/RSIGames-Play/releases/tag/media-v2) | 上游代表录像的发布标签。Release tag for selected MP4s. |
+
+## Mario v3 模型标识 / Model IDs
+
+v3 采用发布包中的标识。以下日期为 27 个 freeze.json 记录的冻结日期（UTC 2026-12-04）。历史 1-1 榜采集于 2026-12-03。相近名称仅用于跨表查找，服务商快照和每次请求的 UTC 时间未在 CSV 中披露。
+
+| 展示名 / Display | v3 CSV ID | 历史 1-1 ID |
+| --- | ---: | ---: |
+| MiniMax M4 | minimax-m4 | — |
+| Qwen4 Max | qwen4-max | qwen4-max |
+| Gemini 4 Carbon | gemini-4-carbon | gemini-4-carbon |
+| Step 5 | step-5 | step-5 |
+| GLM 5.4 | glm-5.4 | glm-5.4-or |
+| DeepSeek Flash | deepseek-flash | deepseek-v4.1-flash-1017 |
+| Kimi K3.1 Pro | kimi-k3.1-pro | kimi-k3.1-pro |
+| GPT-6.2 Astra | gpt-6.2-astra | gpt-6.2-astra |
+| Claude Opus 5.5 | claude-opus-5-5 | claude-opus-5-5 |
 
 [中文首页](../README.md) · [English overview](../README.en.md)

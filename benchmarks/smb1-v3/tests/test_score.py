@@ -1,0 +1,62 @@
+import csv
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+BENCHMARK = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(BENCHMARK))
+import score
+
+
+def read_csv(name):
+    with (BENCHMARK / name).open(newline="", encoding="utf-8") as stream:
+        return list(csv.DictReader(stream))
+
+
+class ReleaseTests(unittest.TestCase):
+    def test_published_scores(self):
+        groups = score.load_scores(score.CSV_PATH)
+        baseline, _ = score.aggregate(groups["minimax-m4"]["evaluation"])
+        frozen, _ = score.aggregate(groups["minimax-m4"]["blind"])
+        self.assertEqual(round(frozen - baseline, 2), 12.27)
+        display, model, *means = score.leaderboard(score.CSV_PATH)[0]
+        self.assertEqual((model, round(display, 2)), ("minimax-m4", 58.81))
+        self.assertEqual([round(value, 2) for value in means], [18.74, 21.63, 16.26])
+
+    def test_missing_baseline_timing_is_rejected(self):
+        rows = read_csv("runs.csv")
+        first = rows[0]
+        first["warmup_ticks"] = "47"
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "runs.csv"
+            with path.open("w", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=first)
+                writer.writeheader()
+                writer.writerows(rows)
+            with self.assertRaises(ValueError):
+                score.load_scores(path)
+
+    def test_replay_ledger_matches_included_runs(self):
+        def key(row):
+            return tuple(row[k] for k in ("model", "stage", "phase", "episode"))
+
+        flagged = {key(r): r for r in read_csv("runs.csv") if r["supplemental_replay"] == "1"}
+        ledger = read_csv("replays.csv")
+        self.assertCountEqual(map(key, ledger), flagged.keys())
+        for entry in ledger:
+            included = flagged[key(entry)]
+            self.assertEqual(float(entry["replacement_score"]), float(included["score"]))
+            self.assertEqual(entry["warmup_ticks"], included["warmup_ticks"])
+            self.assertTrue(entry["reason"] and entry["replay_evidence"])
+
+    def test_display_scale_and_zero_stage(self):
+        stages = {s: [12, 12, 12] for s in score.STAGES}
+        stages["2-1"] = [0, 0, 0]
+        self.assertEqual(score.aggregate(stages)[0], 0)
+        self.assertEqual([score.display_score(h) for h in (0, 19, 100)], [0, 60, 100])
+
+    def test_equal_frozen_scores_share_rank(self):
+        fixed = {s: [10, 10, 10] for s in score.STAGES}
+        groups = {m: {"blind": fixed} for m in ("a", "b")}
+        self.assertEqual(score.rank_intervals(groups, repetitions=5), {"a": (1, 1), "b": (1, 1)})
