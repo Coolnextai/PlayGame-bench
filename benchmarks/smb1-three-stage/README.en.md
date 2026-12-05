@@ -8,11 +8,11 @@ Each model first plays the three stages itself. During self-learning, it reviews
 
 <a id="results"></a>
 
-## Frozen performance and phase differences
+## Scores and gains after self-learning
 
 ![Baseline H, post-learning H, gain and gain rank for nine models](ranking-en.svg)
 
-| Learner | Frozen rank | Baseline H | Frozen H | ΔH | Gain rank | Relative change | Pairs up |
+| Learner | Rank after learning | Baseline H | H after learning | ΔH | Gain rank | Relative change | Pairs up |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | MiniMax M4 | 1 | 6.35 | 18.62 | +12.27 | 1 | +193% | 9/9 |
 | Qwen4 Max | 2 | 12.28 | 16.58 | +4.29 | 5 | +35% | 9/9 |
@@ -23,6 +23,8 @@ Each model first plays the three stages itself. During self-learning, it reviews
 | Kimi K3.1 Pro | 7 | 9.09 | 12.94 | +3.85 | 6 | +42% | 8/9 |
 | GPT-6.2 Astra | 8 | 14.57 | 12.01 | -2.56 | 8 | -18% | 3/9 |
 | Claude Opus 5.5 | 9 | 11.09 | 6.28 | -4.81 | 9 | -43% | 5/9 |
+
+“After learning” refers to the frozen retest in the protocol (`phase = blind` in the per-run CSV).
 
 ΔH uses unrounded H values. Relative change is ΔH divided by baseline H. Each learner has nine stage-and-start pairs. A pair counts as up only when its retest episode score is strictly higher.
 

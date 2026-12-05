@@ -2,7 +2,7 @@
 
 # RSIGames-PlayBench：AI 能不能自己把游戏越玩越好？
 
-PlayBench 是一项游戏评测，比较大模型自己操作时的成绩，以及统一执行器按模型逐局总结的规则操作时的成绩。
+大模型逐局总结操作规则。PlayBench 比较模型亲自操作和统一执行器按这些规则操作时的得分。
 
 [![Models: 9](https://img.shields.io/badge/Models-9-38678a)](benchmarks/smb1-three-stage/README.md) [![Improved: 7/9](https://img.shields.io/badge/Improved-7%2F9-1a15af)](benchmarks/smb1-three-stage/README.md) [![Code: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-38678a)](LICENSE) [![Docs and data: CC BY 4.0](https://img.shields.io/badge/Docs_%26_data-CC_BY_4.0-776b55)](LICENSES/CC-BY-4.0.txt)
 

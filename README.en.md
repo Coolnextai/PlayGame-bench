@@ -2,7 +2,7 @@
 
 # RSIGames-PlayBench — Can AI get better at playing games on its own?
 
-PlayBench is a game benchmark that compares a language model’s own play with a shared executor’s performance using rules the model learns from each run.
+Models write rules from each game. PlayBench compares their scores with those of a shared executor following their rules.
 
 [![Models: 9](https://img.shields.io/badge/Models-9-38678a)](benchmarks/smb1-three-stage/README.en.md) [![Improved: 7/9](https://img.shields.io/badge/Improved-7%2F9-1a15af)](benchmarks/smb1-three-stage/README.en.md) [![Code: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-38678a)](LICENSE) [![Docs and data: CC BY 4.0](https://img.shields.io/badge/Docs_%26_data-CC_BY_4.0-776b55)](LICENSES/CC-BY-4.0.txt)
 
