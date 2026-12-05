@@ -1,10 +1,10 @@
 # 参与 RSIGames-PlayBench
 
-当前评测采用 Mario v3 三关协议。外部参与者可以提交复核、更正和可复现实验材料，维护者审核后决定如何收录。[v3 规范](benchmarks/smb1-v3/SPEC.md) · [逐局字段](benchmarks/smb1-v3/FIELDS.md)
+当前评测采用 马力欧三关协议。外部参与者可以提交复核、更正和可复现实验材料，维护者审核后决定如何收录。[三关评测规范](benchmarks/smb1-three-stage/SPEC.md) · [逐局字段](benchmarks/smb1-three-stage/FIELDS.md)
 
-## 准备 v3 复核材料
+## 准备三关评测复核材料
 
-1. 从 [v3 提交清单](benchmarks/smb1-v3/submission-template.json) 登记学习模型、基础与冻结阶段执行器、运行器及 Harness 版本、提示词、预算和冻结文件的校验值。
+1. 从 [三关评测提交清单](benchmarks/smb1-three-stage/submission-template.json) 登记学习模型、基础与冻结阶段执行器、运行器及 Harness 版本、提示词、预算和冻结文件的校验值。
 2. 逐局提供模型、关卡、阶段、局次、预热帧、得分回执、录像与操作日志。补跑需同时保留原局、故障证据与替代局。请注明缺失项及原因。
 3. 附独立复算结果与代码版本。复核历史 1-1 数据时使用该批自己的[规范](benchmarks/world-1-1/SPEC.md)、[清单](benchmarks/world-1-1/submission-template.json)与[符合情况说明](benchmarks/world-1-1/conformance-2026-12-03.md)。
 

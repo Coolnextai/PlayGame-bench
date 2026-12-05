@@ -2,7 +2,7 @@
 
 Standard library only. Run from the repository root:
 
-    python3 benchmarks/smb1-v3/charts.py
+    python3 benchmarks/smb1-three-stage/charts.py
 """
 from html import escape
 from math import ceil

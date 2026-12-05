@@ -1,8 +1,8 @@
-# Mario v3 · Three-stage frozen retest protocol
+# Super Mario Bros. · Three-stage frozen retest protocol
 
 [简体中文](SPEC.md) · [Results and replay ledger](README.en.md) · [Field dictionary](FIELDS.md)
 
-This document describes the collected batch tagged `mario-v3-2026-12-05`. Archive paths are relative to the extracted ZIP. [Release](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05)
+This document describes the batch released on 2026-12-05 (UTC). Archive paths are relative to the extracted ZIP. [Release](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05)
 
 ## Tasks, roles and budgets
 
@@ -22,7 +22,7 @@ Baseline and retest share start positions, timings and stage tick limits. Both t
 
 ## Execution and freeze evidence
 
-Archive file code/SNAPSHOT.txt identifies base commit 999971c5ad7e2710e71bd24697a8094094015199 plus local v3 changes. Use the release snapshot and freeze hashes to identify this code.
+Archive file code/SNAPSHOT.txt identifies base commit 999971c5ad7e2710e71bd24697a8094094015199 plus local changes for this benchmark. Use the release snapshot and freeze hashes to identify this code.
 
 The training and retest executor ID is `gemini-4-hydrogen`. Inspect result.json for executor_model, host_variant and the input digest. Inspect episode.json for policy, skill pack, version and warm-up. The release stores campaign-state.json, freeze.json, freeze.sha256 and evaluation_summary.json under checkpoints/MODEL/STAGE/. The freeze records the selected version, rules, rationale, time and code hashes. Selection may recover an earlier checkpoint. Retest uses the selected version. Kimi used v0 on 2-1 and 1-4 after some training reviews exhausted retries. The episode CSV does not identify immutable provider snapshots.
 
@@ -39,4 +39,4 @@ The [results](README.en.md#replays) and [CSV ledger](replays.csv) identify every
 
 For future collection, register infrastructure fault criteria, log thresholds and a replay cap before running, for example host boot fallback or consecutive executor request failures. Retain low scores, normal deaths and ordinary budget exhaustion. Preserve original receipts and logs for faults, repeat with the same executor, rules, budget and warm-up, and link both attempts with the reason and evidence. For this batch, the ledger describes the evidence actually available.
 
-Run `make verify` from the repository root to check scores and ranks. Use `python3 benchmarks/smb1-v3/score.py --ci` for conditional rank intervals. Live reproduction also requires the game environment, model access and matching runtime configuration. [Submission manifest](submission-template.json)
+Run `make verify` from the repository root to check scores and ranks. Use `python3 benchmarks/smb1-three-stage/score.py --ci` for conditional rank intervals. Live reproduction also requires the game environment, model access and matching runtime configuration. [Submission manifest](submission-template.json)

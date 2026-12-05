@@ -1,6 +1,6 @@
-# Mario v3 · Three-stage frozen retest
+# Super Mario Bros. · Three-stage frozen retest
 
-[简体中文](README.md) · [PlayBench](../../README.en.md)
+[简体中文](README.md) · [How to read the results](READING.en.md) · [PlayBench](../../README.en.md)
 
 Nine models first played Mario themselves, then wrote control rules for the same three stages. After six training episodes per stage, Gemini 4 Hydrogen played each frozen rule set at three starting timings. The 324 episodes comprise 81 baseline, 162 training and 81 frozen retests. No retest cleared a stage.
 
@@ -8,7 +8,7 @@ Nine models first played Mario themselves, then wrote control rules for the same
 
 ## Frozen performance and phase differences
 
-![Mario v3 frozen-retest ranking bar chart](ranking-en.svg)
+![Super Mario Bros. frozen-retest ranking bar chart](ranking-en.svg)
 
 | Learner | Baseline H | Frozen H | ΔH | Release score | Rank interval¹ |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -106,7 +106,7 @@ From the repository root run
 ~~~sh
 make verify
 make charts
-python3 benchmarks/smb1-v3/score.py --ci
+python3 benchmarks/smb1-three-stage/score.py --ci
 ~~~
 
 Open index.html in the extracted release to browse the included videos by learner, stage and phase. [Release](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05) · [Protocol](SPEC.en.md) · [Per-run CSV](runs.csv)

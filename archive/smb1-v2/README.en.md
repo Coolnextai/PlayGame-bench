@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.md)
 
-**Archived.** This dataset is closed to updates. [Current Mario v3 benchmark](../../benchmarks/smb1-v3/README.en.md)
+**Archived.** This dataset is closed to updates. [Current three-stage Mario benchmark](../../benchmarks/smb1-three-stage/README.en.md)
 
 On December 2, 2026, 15 models each played 20 public tasks. The archive covers 300 single bare attempts, 65 additional independent retries and 166 Harness attempts. Each has a recording, frame events and controller inputs. [Version history](../../docs/glossary.md)
 

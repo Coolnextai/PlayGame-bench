@@ -1,6 +1,6 @@
-# 马力欧 v3 · 三关冻结复测
+# 马力欧三关 · 冻结复测
 
-[English](README.en.md) · [项目首页](../../README.md)
+[English](README.en.md) · [如何读懂成绩](READING.md) · [项目首页](../../README.md)
 
 九个模型先各自操作马力欧，再为同样三关编写控制规则。每关训练六局后冻结规则，由同一个执行器 Gemini 4 Hydrogen 在三个起跑时机复测。 本批 324 局，包括基础 81 局、训练 162 局、冻结复测 81 局。复测通关 0 局。
 
@@ -8,7 +8,7 @@
 
 ## 冻结成绩与阶段变化
 
-![马力欧 v3 冻结复测排名柱状图](ranking-zh.svg)
+![马力欧三关冻结复测排名柱状图](ranking-zh.svg)
 
 | 模型 | 基础 H | 冻结 H | ΔH | 原展示分 | 名次区间¹ |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -106,7 +106,7 @@ Kimi 的 2-1 和 1-4 在部分训练复盘耗尽重试后冻结 v0。这两关�
 ~~~sh
 make verify
 make charts
-python3 benchmarks/smb1-v3/score.py --ci
+python3 benchmarks/smb1-three-stage/score.py --ci
 ~~~
 
 解压发布包后打开 index.html 可按模型、关卡与阶段观看有效录像。 [发布包](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05) · [规范](SPEC.md) · [逐局 CSV](runs.csv)

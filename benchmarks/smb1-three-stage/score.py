@@ -1,4 +1,4 @@
-"""Recompute Mario v3 phase scores and conditional frozen-retest rank intervals."""
+"""Recompute the three-stage Mario phase scores and conditional frozen-retest rank intervals."""
 import argparse
 import csv
 import math

@@ -1,5 +1,5 @@
 {
-  "benchmark": "smb1-v3",
+  "benchmark": "smb1-three-stage",
   "submission_id": null,
   "collection_time_utc": null,
   "learner_model_id": null,

@@ -1,8 +1,8 @@
-# Mario v3 · 三关冻结复测规范
+# Super Mario Bros. · 三关冻结复测规范
 
 [English](SPEC.en.md) · [本批成绩与补跑记录](README.md) · [逐局字段](FIELDS.md)
 
-本文记录发布批次 `mario-v3-2026-12-05` 的实际条件。发布包中的路径均相对于解压根目录。[发布包](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05)
+本文记录 2026-12-05（UTC）发布批次的实际条件。发布包中的路径均相对于解压根目录。[发布包](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05)
 
 ## 任务、角色与预算
 
@@ -22,7 +22,7 @@
 
 ## 运行与冻结证据
 
-发布包的 code/SNAPSHOT.txt 标注源码以提交 999971c5ad7e2710e71bd24697a8094094015199 为基础，包含当时工作区的 v3 修改。应按发布包及冻结件哈希定位这批代码。
+发布包的 code/SNAPSHOT.txt 标注源码以提交 999971c5ad7e2710e71bd24697a8094094015199 为基础，包含当时工作区的三关评测修改。应按发布包及冻结件哈希定位这批代码。
 
 本批训练与复测的执行器 ID 为 `gemini-4-hydrogen`。result.json 记录 executor_model、host_variant 和输入哈希。episode.json 记录策略、技能包、版本和预热。发布包在 checkpoints/MODEL/STAGE/ 下保存 campaign-state.json、freeze.json、freeze.sha256 与 evaluation_summary.json。freeze.json 记录所选版本、规则、选择理由、冻结时间及代码哈希。训练可选择较早版本，复测沿用选定版本。Kimi 在 2-1 和 1-4 的部分复盘耗尽重试，最终使用 v0。模型服务端的不可变快照未在逐局 CSV 中披露。
 
@@ -39,4 +39,4 @@
 
 后续采集应在开跑前公布可判定的基础设施故障条件、日志阈值和最大补跑次数，例如宿主启动回退或执行器连续请求失败。低分、正常死亡和按协议耗尽预算均保留。触发补跑时保存原始回执和日志，以同一执行器、规则、预算与预热补跑，记录双方键、原因与证据路径。这些是后续采集要求，本批能验证的事实以索引为准。
 
-从仓库根目录运行 `make verify` 核对单局分和榜单。`python3 benchmarks/smb1-v3/score.py --ci` 复算固定规则下的名次区间。实机复跑还需相应游戏环境、模型服务和运行配置。[提交清单](submission-template.json)
+从仓库根目录运行 `make verify` 核对单局分和榜单。`python3 benchmarks/smb1-three-stage/score.py --ci` 复算固定规则下的名次区间。实机复跑还需相应游戏环境、模型服务和运行配置。[提交清单](submission-template.json)

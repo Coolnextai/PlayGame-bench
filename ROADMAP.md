@@ -1,6 +1,6 @@
-# 从 Mario v3 到 v4 · Roadmap
+# 马力欧三关评测与后续计划 · Roadmap
 
-v3 已发布九个模型的同关冻结复测、基础对照与补跑索引。[中文成绩](benchmarks/smb1-v3/README.md) · [English results](benchmarks/smb1-v3/README.en.md)
+本批已发布九个模型的同关冻结复测、基础对照与补跑索引。[中文成绩](benchmarks/smb1-three-stage/README.md) · [English results](benchmarks/smb1-three-stage/README.en.md)
 
 ## v4 采集前 / Before collection
 
