@@ -1,6 +1,8 @@
 # 下一轮评测 · Next evaluation
 
-以下为待交付材料与采集计划。现有样本与后续实验分别发布。[历史符合情况 / Historical conformance](benchmarks/world-1-1/conformance-2026-12-03.md)
+v3 三关冻结盲测已发布，含 9 个模型、81 局盲测及可复算数据。[中文成绩](benchmarks/smb1-v3/README.md) · [English results](benchmarks/smb1-v3/README.en.md)
+
+以下为历史 1-1 评测的待交付材料与采集计划。现有样本与后续实验分别发布。[历史符合情况 / Historical conformance](benchmarks/world-1-1/conformance-2026-12-03.md)
 
 | 待解决的问题 / Question | 交付或验收条件 / Evidence needed |
 | --- | --- |

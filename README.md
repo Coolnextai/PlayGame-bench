@@ -2,27 +2,25 @@
 
 # RSIGames-PlayBench：AI 能不能自己把游戏越玩越好？
 
-[![Models: 15](https://img.shields.io/badge/Models-15-38678a)](benchmarks/world-1-1/README.md#results) [![Runs: 120](https://img.shields.io/badge/Runs-120-467560)](benchmarks/world-1-1/runs.csv) [![Code: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-38678a)](LICENSE) [![Docs and data: CC BY 4.0](https://img.shields.io/badge/Docs_%26_data-CC_BY_4.0-776b55)](LICENSE)
+[![Models: 9](https://img.shields.io/badge/Models-9-38678a)](benchmarks/smb1-v3/README.md) [![Blind runs: 81](https://img.shields.io/badge/Blind_runs-81-467560)](benchmarks/smb1-v3/runs.csv) [![Code: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-38678a)](LICENSE) [![Docs and data: CC BY 4.0](https://img.shields.io/badge/Docs_%26_data-CC_BY_4.0-776b55)](LICENSE)
 
 [English](README.en.md) · **简体中文**
 
 </div>
 
-[![从 Hydrogen 基础档 s1 的实机录像拼接而成的 1-1 关卡全景，点击观看该局录像。](docs/media/mario/world-1-1-panorama.png)](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/hydrogen-basic-1-1-s1.mp4)
+## 马力欧 v3 · 三关盲测
 
-PlayBench 是一套递归自我改进（RSI）游戏评测：AI 在实时游戏中失败、复盘、改写自己的控制规则，再用冻结后的规则在新起点上接受检验。第一站：《超级马力欧兄弟》。
+9 个模型分别为《超级马力欧兄弟》1-1、2-1、1-4 学习控制规则。训练结束后冻结规则，统一由 Gemini 4 Hydrogen 执行，每个模型每关盲测 3 局。MiniMax M4 以 58.81 分排名第一，其次是 Qwen4 Max（52.35）和 Gemini 4 Carbon（47.41）。
 
-PlayBench 用 NES《超级马力欧兄弟》1-1 整关评测 AI 智能体的实时操作能力。主榜固定单局控制框架（基础 Harness），比较不同模型在相同起跑时机能走多远、能否夺旗。
+![9 个模型三关盲测排名](benchmarks/smb1-v3/leaderboard-zh.svg)
 
-## 1-1 整关主榜
+[三关成绩与评分方法](benchmarks/smb1-v3/README.md) · [逐局数据](benchmarks/smb1-v3/runs.csv) · [成绩、录像与源码 ZIP](https://github.com/Coolnextai/RSIGames-PlayBench/releases/download/mario-v3-2026-12-05/mario-v3-2026-12-05.zip)
 
-游戏以 45 Hz 连续运行，每局一条命。15 个模型各跑三个固定起点，45 局均未夺旗。按三局平均推进距离看，仅 gemini-4-hydrogen 越过全程的 25%（26.66%），其余 14 个模型都在关卡的前四分之一。三局均分为 **10.10～18.66**。
+## 历史评测 · 1-1 整关榜
 
-![15 个模型在三个起跑时机的得分。菱形表示均分，虚线表示裸跑基线。](docs/media/mario/basic-harness-zh.svg)
+上一轮比较了 15 个模型在基础 Harness 下直接玩 1-1 的表现。[历史整关榜与方法](benchmarks/world-1-1/README.md) · [历史 120 局数据](benchmarks/world-1-1/runs.csv)
 
-[按推进分档查看成绩](benchmarks/world-1-1/README.md#results) · [逐局数据](benchmarks/world-1-1/runs.csv) · [历史实验符合情况](benchmarks/world-1-1/conformance-2026-12-03.md)
-
-## 诊断赛道
+### 历史诊断赛道
 
 下面三局都由 DeepSeek 操作，都从 1-1 的 s1 起跑。动图各取一段关键时刻。裸跑和基础档的控制逻辑、按键时长与组合动作都有差别；第三局还使用了 Astra 经十局训练后冻结的规则。要量出规则本身的收益，仍需同样练习十局、关闭规则提取的对照。
 
@@ -40,7 +38,7 @@ PlayBench 用 NES《超级马力欧兄弟》1-1 整关评测 AI 智能体的实�
 
 <a id="verify"></a>
 
-## 离线复核
+## 历史 1-1 离线复核
 
 从仓库根目录运行。评分器只用 Python 3 标准库，无需 ROM 或模型密钥。
 

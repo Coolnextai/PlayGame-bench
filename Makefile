@@ -4,6 +4,7 @@ export PYTHONDONTWRITEBYTECODE = 1
 .PHONY: verify verify-archive test
 
 verify:
+	$(PYTHON) benchmarks/smb1-v3/score.py
 	$(PYTHON) benchmarks/world-1-1/score.py
 
 verify-archive:
