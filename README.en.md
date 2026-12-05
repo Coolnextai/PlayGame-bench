@@ -12,31 +12,35 @@
 
 Nine models first played Mario themselves, then wrote control rules for the same three stages. After six training episodes per stage, Gemini 4 Hydrogen played each frozen rule set at three starting timings.
 
-| Learner | Baseline H | Frozen H | ΔH | Release score | Rank interval¹ |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| MiniMax M4 | 6.35 | 18.62 | +12.27 | 58.81 | 1–2 |
-| Qwen4 Max | 12.28 | 16.58 | +4.29 | 52.35 | 1–5 |
-| Gemini 4 Carbon | 6.27 | 15.01 | +8.75 | 47.41 | 2–5 |
-| Step 5 | 9.83 | 14.95 | +5.12 | 47.20 | 2–5 |
-| GLM 5.4 | 8.35 | 14.89 | +6.54 | 47.02 | 3–5 |
-| DeepSeek Flash | 11.06 | 13.03 | +1.97 | 41.13 | 6–7 |
-| Kimi K3.1 Pro | 9.09 | 12.94 | +3.85 | 40.86 | 5–8 |
-| GPT-6.2 Astra | 14.57 | 12.01 | -2.56 | 37.92 | 7–8 |
-| Claude Opus 5.5 | 11.09 | 6.28 | -4.81 | 19.82 | 9–9 |
+![Mario v3 frozen-retest ranking bar chart](benchmarks/smb1-v3/ranking-en.svg)
+
+| Learner | Baseline H | Frozen H | ΔH |
+| --- | ---: | ---: | ---: |
+| MiniMax M4 | 6.35 | 18.62 | +12.27 |
+| Qwen4 Max | 12.28 | 16.58 | +4.29 |
+| Gemini 4 Carbon | 6.27 | 15.01 | +8.75 |
+| Step 5 | 9.83 | 14.95 | +5.12 |
+| GLM 5.4 | 8.35 | 14.89 | +6.54 |
+| DeepSeek Flash | 11.06 | 13.03 | +1.97 |
+| Kimi K3.1 Pro | 9.09 | 12.94 | +3.85 |
+| GPT-6.2 Astra | 14.57 | 12.01 | -2.56 |
+| Claude Opus 5.5 | 11.09 | 6.28 | -4.81 |
 
 Ranked by frozen H, the harmonic mean of the three stage means. ΔH is frozen H minus baseline H. The stages and starting timings match, but the executor changes, so the difference includes both executor and rule effects.
 
-¹ The 90% rank intervals reflect variation across starts for fixed rules. Each learner trained once per stage. Carbon, Step and GLM span about 0.12 frozen H points and form a close group in this batch.
-
 [Stage scores and replay ledger](benchmarks/smb1-v3/README.en.md) · [Protocol](benchmarks/smb1-v3/SPEC.en.md) · [Episode data](benchmarks/smb1-v3/runs.csv)
 
-### Two runs from the same start
+### Three pairs from matched starts
 
-MiniMax M4 on 2-1, s1, with 11 warm-up frames. The clips show the closing seconds of each recording. Open index.html in the release to inspect both full runs by phase.
+Each pair shares a stage and start timing (warm-up frames in parentheses). The learner plays on the left and Hydrogen uses its frozen rules on the right, so the difference includes both changes. Each preview samples 32 evenly spaced frames from the first to the last recorded frame so you can compare routes. Captions give the recorded episode score, furthest x and percentage of the stage traversed.
 
-| Baseline · MiniMax plays · 6.64 | Frozen retest · Hydrogen plays · 33.04 |
-| --- | --- |
-| ![MiniMax 2-1 s1 baseline](benchmarks/smb1-v3/media/minimax-2-1-s1-baseline.gif) | ![MiniMax 2-1 s1 frozen](benchmarks/smb1-v3/media/minimax-2-1-s1-frozen.gif) |
+| Case | Baseline · learner plays | Frozen retest · Hydrogen plays |
+| --- | --- | --- |
+| **Increase · MiniMax M4**<br>2-1 · s1 (11 frames)<br>Δ +26.40 | ![MiniMax M4 2-1 s1 baseline](benchmarks/smb1-v3/media/minimax-2-1-s1-baseline.gif)<br>**6.64** · x=339 (9.5%) | ![MiniMax M4 2-1 s1 frozen](benchmarks/smb1-v3/media/minimax-2-1-s1-frozen.gif)<br>**33.04** · x=1528 (47.2%) |
+| **Near match · DeepSeek Flash**<br>1-4 · s3 (47 frames)<br>Δ +0.57 | ![DeepSeek Flash 1-4 s3 baseline](benchmarks/smb1-v3/media/deepseek-flash-1-4-s3-baseline.gif)<br>**13.09** · x=452 (18.7%) | ![DeepSeek Flash 1-4 s3 frozen](benchmarks/smb1-v3/media/deepseek-flash-1-4-s3-frozen.gif)<br>**13.66** · x=470 (19.5%) |
+| **Decrease · GPT-6.2 Astra**<br>1-1 · s1 (11 frames)<br>Δ -22.93 | ![GPT-6.2 Astra 1-1 s1 baseline](benchmarks/smb1-v3/media/gpt-6.2-astra-1-1-s1-baseline.gif)<br>**41.61** · x=1895 (59.4%) | ![GPT-6.2 Astra 1-1 s1 frozen](benchmarks/smb1-v3/media/gpt-6.2-astra-1-1-s1-frozen.gif)<br>**18.68** · x=873 (26.7%) |
+
+These examples illustrate different episode-score changes. MiniMax’s +26.40 is its largest gain across nine pairs, with a median of +9.08. The DeepSeek pair changes little and the Astra pair declines. [See the median pair for each of the nine learners](benchmarks/smb1-v3/README.en.md#gallery)
 
 <a id="verify"></a>
 
@@ -44,6 +48,7 @@ MiniMax M4 on 2-1, s1, with 11 warm-up frames. The clips show the closing second
 
 ~~~sh
 make verify
+make charts
 python3 benchmarks/smb1-v3/score.py --ci
 ~~~
 

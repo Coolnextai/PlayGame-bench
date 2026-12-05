@@ -12,31 +12,35 @@
 
 九个模型先各自操作马力欧，再为同样三关编写控制规则。每关训练六局后冻结规则，由同一个执行器 Gemini 4 Hydrogen 在三个起跑时机复测。
 
-| 模型 | 基础 H | 冻结 H | ΔH | 原展示分 | 名次区间¹ |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| MiniMax M4 | 6.35 | 18.62 | +12.27 | 58.81 | 1–2 |
-| Qwen4 Max | 12.28 | 16.58 | +4.29 | 52.35 | 1–5 |
-| Gemini 4 Carbon | 6.27 | 15.01 | +8.75 | 47.41 | 2–5 |
-| Step 5 | 9.83 | 14.95 | +5.12 | 47.20 | 2–5 |
-| GLM 5.4 | 8.35 | 14.89 | +6.54 | 47.02 | 3–5 |
-| DeepSeek Flash | 11.06 | 13.03 | +1.97 | 41.13 | 6–7 |
-| Kimi K3.1 Pro | 9.09 | 12.94 | +3.85 | 40.86 | 5–8 |
-| GPT-6.2 Astra | 14.57 | 12.01 | -2.56 | 37.92 | 7–8 |
-| Claude Opus 5.5 | 11.09 | 6.28 | -4.81 | 19.82 | 9–9 |
+![马力欧 v3 冻结复测排名柱状图](benchmarks/smb1-v3/ranking-zh.svg)
+
+| 模型 | 基础 H | 冻结 H | ΔH |
+| --- | ---: | ---: | ---: |
+| MiniMax M4 | 6.35 | 18.62 | +12.27 |
+| Qwen4 Max | 12.28 | 16.58 | +4.29 |
+| Gemini 4 Carbon | 6.27 | 15.01 | +8.75 |
+| Step 5 | 9.83 | 14.95 | +5.12 |
+| GLM 5.4 | 8.35 | 14.89 | +6.54 |
+| DeepSeek Flash | 11.06 | 13.03 | +1.97 |
+| Kimi K3.1 Pro | 9.09 | 12.94 | +3.85 |
+| GPT-6.2 Astra | 14.57 | 12.01 | -2.56 |
+| Claude Opus 5.5 | 11.09 | 6.28 | -4.81 |
 
 按冻结后三关均分的调和平均 H 排序。ΔH = 冻结 H − 基础 H。两阶段的关卡和起跑预热相同，执行器发生了变化，所以差值包含执行器与规则的共同影响。
 
-¹ 90% 名次区间只反映固定规则下三次起跑的波动。每个模型每关只训练过一次。Carbon、Step 和 GLM 的冻结 H 相差约 0.12 分，三者在本批成绩相近。
-
 [逐关成绩与补跑记录](benchmarks/smb1-v3/README.md) · [评测规范](benchmarks/smb1-v3/SPEC.md) · [逐局数据](benchmarks/smb1-v3/runs.csv)
 
-### 同一起跑时机的两局录像
+### 同一起点的三组录像
 
-MiniMax M4，2-1，s1，预热 11 帧。下图各取录像末段，完整录像可在发布包的 index.html 中按阶段查看。
+每一行的两局都来自同一关卡、同一开局时机（括号内为预热帧数）。左边由被测模型操作，右边由 Hydrogen 执行冻结规则，分差同时包含执行器与规则的影响。动图从开局到录像末帧等距抽取 32 帧，方便比较路线。图下列出终局回执的评测分、最远横坐标和推进比例。
 
-| 基础评测 · MiniMax 操作 · 6.64 分 | 冻结复测 · Hydrogen 操作 · 33.04 分 |
-| --- | --- |
-| ![MiniMax 2-1 s1 baseline](benchmarks/smb1-v3/media/minimax-2-1-s1-baseline.gif) | ![MiniMax 2-1 s1 frozen](benchmarks/smb1-v3/media/minimax-2-1-s1-frozen.gif) |
+| 案例 | 基础评测 · 模型自己操作 | 冻结复测 · Hydrogen 操作 |
+| --- | --- | --- |
+| **分数上升 · MiniMax M4**<br>2-1 · s1（11 帧）<br>Δ +26.40 | ![MiniMax M4 2-1 s1 基础](benchmarks/smb1-v3/media/minimax-2-1-s1-baseline.gif)<br>**6.64** · x=339 (9.5%) | ![MiniMax M4 2-1 s1 冻结](benchmarks/smb1-v3/media/minimax-2-1-s1-frozen.gif)<br>**33.04** · x=1528 (47.2%) |
+| **分数接近 · DeepSeek Flash**<br>1-4 · s3（47 帧）<br>Δ +0.57 | ![DeepSeek Flash 1-4 s3 基础](benchmarks/smb1-v3/media/deepseek-flash-1-4-s3-baseline.gif)<br>**13.09** · x=452 (18.7%) | ![DeepSeek Flash 1-4 s3 冻结](benchmarks/smb1-v3/media/deepseek-flash-1-4-s3-frozen.gif)<br>**13.66** · x=470 (19.5%) |
+| **分数下降 · GPT-6.2 Astra**<br>1-1 · s1（11 帧）<br>Δ -22.93 | ![GPT-6.2 Astra 1-1 s1 基础](benchmarks/smb1-v3/media/gpt-6.2-astra-1-1-s1-baseline.gif)<br>**41.61** · x=1895 (59.4%) | ![GPT-6.2 Astra 1-1 s1 冻结](benchmarks/smb1-v3/media/gpt-6.2-astra-1-1-s1-frozen.gif)<br>**18.68** · x=873 (26.7%) |
+
+这三组按单局分差选例。MiniMax 的 +26.40 是它九组配对中的最大增幅，中位数为 +9.08。DeepSeek 此例接近持平，Astra 此例下降。 [查看九个模型各自的中位配对](benchmarks/smb1-v3/README.md#gallery)
 
 <a id="verify"></a>
 
@@ -44,6 +48,7 @@ MiniMax M4，2-1，s1，预热 11 帧。下图各取录像末段，完整录像�
 
 ~~~sh
 make verify
+make charts
 python3 benchmarks/smb1-v3/score.py --ci
 ~~~
 

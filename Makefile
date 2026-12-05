@@ -1,7 +1,7 @@
 PYTHON ?= python3
 export PYTHONDONTWRITEBYTECODE = 1
 
-.PHONY: verify verify-archive test
+.PHONY: verify verify-archive test charts
 
 verify:
 	$(PYTHON) benchmarks/smb1-v3/score.py
@@ -16,3 +16,6 @@ test:
 	$(PYTHON) -m unittest discover -s benchmarks/world-1-1/tests -v
 	$(PYTHON) -m unittest discover -s tools/tests -v
 	$(PYTHON) -m unittest discover -s archive/smb1-v1 -v
+
+charts:
+	$(PYTHON) benchmarks/smb1-v3/charts.py

@@ -8,6 +8,8 @@ Nine models first played Mario themselves, then wrote control rules for the same
 
 ## Frozen performance and phase differences
 
+![Mario v3 frozen-retest ranking bar chart](ranking-en.svg)
+
 | Learner | Baseline H | Frozen H | ΔH | Release score | Rank interval¹ |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | MiniMax M4 | 6.35 | 18.62 | +12.27 | 58.81 | 1–2 |
@@ -21,8 +23,6 @@ Nine models first played Mario themselves, then wrote control rules for the same
 | Claude Opus 5.5 | 11.09 | 6.28 | -4.81 | 19.82 | 9–9 |
 
 Ranked by frozen H, the harmonic mean of the three stage means. ΔH is frozen H minus baseline H. The stages and starting timings match, but the executor changes, so the difference includes both executor and rule effects. Differences use unrounded aggregates. The original release score uses a display scale selected after collection and is retained for comparison.
-
-![Baseline and frozen H for each learner](leaderboard-en.svg)
 
 | Learner | 1-1 mean | 2-1 mean | 1-4 mean | Baseline display | Display Δ |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -43,6 +43,28 @@ Stage columns average the frozen episode scores. The last two columns use the or
 ### Interpreting rank intervals
 
 ¹ The 90% rank intervals reflect variation across starts for fixed rules. Each learner trained once per stage. Carbon, Step and GLM span about 0.12 frozen H points and form a close group in this batch. Within each learner and stage, resample three frozen episodes with replacement. Recompute H and ranks 5,000 times (seed 42), rank equal scores equally, and report the 5th and 95th percentile ranks. These intervals omit retraining variance. Overlap alone cannot establish equivalence.
+
+<a id="gallery"></a>
+
+## Median pair for each learner
+
+For each learner, pair the three stages and three starting timings to obtain nine pairs. Sort them by frozen minus baseline episode score and select the fifth. Break ties by stage order (1-1, 2-1, 1-4), then by s1, s2, s3. Here Δ is a difference in episode scores. The leaderboard’s ΔH uses three-stage harmonic means.
+
+Each pair shares a stage and start timing (warm-up frames in parentheses). The learner plays on the left and Hydrogen uses its frozen rules on the right, so the difference includes both changes. Each preview samples 32 evenly spaced frames from the first to the last recorded frame so you can compare routes. Captions give the recorded episode score, furthest x and percentage of the stage traversed.
+
+| Case | Baseline · learner plays | Frozen retest · Hydrogen plays |
+| --- | --- | --- |
+| **MiniMax M4**<br>2-1 · s3 (47 frames)<br>Δ +9.08 | ![MiniMax M4 2-1 s3 baseline](media/minimax-2-1-s3-baseline.gif)<br>**9.86** · x=484 (14.1%) | ![MiniMax M4 2-1 s3 frozen](media/minimax-2-1-s3-frozen.gif)<br>**18.94** · x=893 (27.1%) |
+| **Qwen4 Max**<br>1-4 · s1 (11 frames)<br>Δ +2.48 | ![Qwen4 Max 1-4 s1 baseline](media/qwen4-max-1-4-s1-baseline.gif)<br>**13.59** · x=468 (19.4%) | ![Qwen4 Max 1-4 s1 frozen](media/qwen4-max-1-4-s1-frozen.gif)<br>**16.07** · x=546 (23.0%) |
+| **Gemini 4 Carbon**<br>1-4 · s2 (29 frames)<br>Δ +4.77 | ![Gemini 4 Carbon 1-4 s2 baseline](media/gemini-4-carbon-1-4-s2-baseline.gif)<br>**11.62** · x=406 (16.6%) | ![Gemini 4 Carbon 1-4 s2 frozen](media/gemini-4-carbon-1-4-s2-frozen.gif)<br>**16.39** · x=556 (23.4%) |
+| **Step 5**<br>1-1 · s2 (29 frames)<br>Δ +3.48 | ![Step 5 1-1 s2 baseline](media/step-5-1-1-s2-baseline.gif)<br>**15.61** · x=736 (22.3%) | ![Step 5 1-1 s2 frozen](media/step-5-1-1-s2-frozen.gif)<br>**19.09** · x=891 (27.3%) |
+| **GLM 5.4**<br>1-1 · s1 (11 frames)<br>Δ +8.68 | ![GLM 5.4 1-1 s1 baseline](media/glm-5.4-1-1-s1-baseline.gif)<br>**3.77** · x=208 (5.4%) | ![GLM 5.4 1-1 s1 frozen](media/glm-5.4-1-1-s1-frozen.gif)<br>**12.45** · x=595 (17.8%) |
+| **DeepSeek Flash**<br>1-4 · s3 (47 frames)<br>Δ +0.57 | ![DeepSeek Flash 1-4 s3 baseline](media/deepseek-flash-1-4-s3-baseline.gif)<br>**13.09** · x=452 (18.7%) | ![DeepSeek Flash 1-4 s3 frozen](media/deepseek-flash-1-4-s3-frozen.gif)<br>**13.66** · x=470 (19.5%) |
+| **Kimi K3.1 Pro**<br>2-1 · s1 (11 frames)<br>Δ +4.31 | ![Kimi K3.1 Pro 2-1 s1 baseline](media/kimi-k3.1-pro-2-1-s1-baseline.gif)<br>**5.15** · x=272 (7.4%) | ![Kimi K3.1 Pro 2-1 s1 frozen](media/kimi-k3.1-pro-2-1-s1-frozen.gif)<br>**9.46** · x=466 (13.5%) |
+| **GPT-6.2 Astra**<br>2-1 · s3 (47 frames)<br>Δ -2.49 | ![GPT-6.2 Astra 2-1 s3 baseline](media/gpt-6.2-astra-2-1-s3-baseline.gif)<br>**10.88** · x=530 (15.5%) | ![GPT-6.2 Astra 2-1 s3 frozen](media/gpt-6.2-astra-2-1-s3-frozen.gif)<br>**8.39** · x=418 (12.0%) |
+| **Claude Opus 5.5**<br>2-1 · s1 (11 frames)<br>Δ +0.71 | ![Claude Opus 5.5 2-1 s1 baseline](media/claude-opus-5-5-2-1-s1-baseline.gif)<br>**6.64** · x=339 (9.5%) | ![Claude Opus 5.5 2-1 s1 frozen](media/claude-opus-5-5-2-1-s1-frozen.gif)<br>**7.35** · x=371 (10.5%) |
+
+To watch the full recordings, extract the release, open index.html and select the learner, stage, start and phase listed above. [Release](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05)
 
 <a id="replays"></a>
 
@@ -83,6 +105,7 @@ From the repository root run
 
 ~~~sh
 make verify
+make charts
 python3 benchmarks/smb1-v3/score.py --ci
 ~~~
 

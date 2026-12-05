@@ -2,10 +2,12 @@ import csv
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 BENCHMARK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BENCHMARK))
+import charts
 import score
 
 
@@ -23,6 +25,18 @@ class ReleaseTests(unittest.TestCase):
         display, model, *means = score.leaderboard(score.CSV_PATH)[0]
         self.assertEqual((model, round(display, 2)), ("minimax-m4", 58.81))
         self.assertEqual([round(value, 2) for value in means], [18.74, 21.63, 16.26])
+
+    def test_ranking_charts_match_release_data(self):
+        data = charts.rows()
+        for lang in ("zh", "en"):
+            svg = (BENCHMARK / f"ranking-{lang}.svg").read_text(encoding="utf-8")
+            self.assertEqual(svg, charts.draw(lang, data))
+
+    def test_chart_ties_use_competition_rank(self):
+        data = [(22, 22, "minimax-m4"), (22, 10, "step-5"), (20, 18, "glm-5.4")]
+        root = ET.fromstring(charts.draw("en", data))
+        entries = root.findall("{*}g/{*}title")
+        self.assertEqual([item.text.split()[0] for item in entries], ["#1", "#1", "#3"])
 
     def test_missing_baseline_timing_is_rejected(self):
         rows = read_csv("runs.csv")

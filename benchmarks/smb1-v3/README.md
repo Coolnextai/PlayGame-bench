@@ -8,6 +8,8 @@
 
 ## 冻结成绩与阶段变化
 
+![马力欧 v3 冻结复测排名柱状图](ranking-zh.svg)
+
 | 模型 | 基础 H | 冻结 H | ΔH | 原展示分 | 名次区间¹ |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | MiniMax M4 | 6.35 | 18.62 | +12.27 | 58.81 | 1–2 |
@@ -21,8 +23,6 @@
 | Claude Opus 5.5 | 11.09 | 6.28 | -4.81 | 19.82 | 9–9 |
 
 按冻结后三关均分的调和平均 H 排序。ΔH = 冻结 H − 基础 H。两阶段的关卡和起跑预热相同，执行器发生了变化，所以差值包含执行器与规则的共同影响。 Δ 用未舍入的数值计算。原发布分使用采集结束后选定的展示刻度，保留供对照。
-
-![各模型基础与冻结复测 H 配对图](leaderboard-zh.svg)
 
 | 模型 | 1-1 均分 | 2-1 均分 | 1-4 均分 | 基础展示分 | 展示分 Δ |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -43,6 +43,28 @@
 ### 怎样读名次区间
 
 ¹ 90% 名次区间只反映固定规则下三次起跑的波动。每个模型每关只训练过一次。Carbon、Step 和 GLM 的冻结 H 相差约 0.12 分，三者在本批成绩相近。 逐模型、逐关从三局复测中有放回抽三局，重算 H 和名次，共 5,000 次（随机种子 42）。报告名次第 5、95 百分位，同分取相同名次。该方法未覆盖重新训练的波动，区间重叠也不足以证明模型等效。
+
+<a id="gallery"></a>
+
+## 九个模型的中位配对
+
+每个模型有九组配对（三关 × 三种开局时机）。分别按单局分差 Δ = 冻结分 − 基础分从小到大排序，取第五组。分差相同时按关卡 1-1、2-1、1-4，再按 s1、s2、s3 排序。这里的 Δ 以单局分计，榜单中的 ΔH 以三关调和平均计。
+
+每一行的两局都来自同一关卡、同一开局时机（括号内为预热帧数）。左边由被测模型操作，右边由 Hydrogen 执行冻结规则，分差同时包含执行器与规则的影响。动图从开局到录像末帧等距抽取 32 帧，方便比较路线。图下列出终局回执的评测分、最远横坐标和推进比例。
+
+| 案例 | 基础评测 · 模型自己操作 | 冻结复测 · Hydrogen 操作 |
+| --- | --- | --- |
+| **MiniMax M4**<br>2-1 · s3（47 帧）<br>Δ +9.08 | ![MiniMax M4 2-1 s3 基础](media/minimax-2-1-s3-baseline.gif)<br>**9.86** · x=484 (14.1%) | ![MiniMax M4 2-1 s3 冻结](media/minimax-2-1-s3-frozen.gif)<br>**18.94** · x=893 (27.1%) |
+| **Qwen4 Max**<br>1-4 · s1（11 帧）<br>Δ +2.48 | ![Qwen4 Max 1-4 s1 基础](media/qwen4-max-1-4-s1-baseline.gif)<br>**13.59** · x=468 (19.4%) | ![Qwen4 Max 1-4 s1 冻结](media/qwen4-max-1-4-s1-frozen.gif)<br>**16.07** · x=546 (23.0%) |
+| **Gemini 4 Carbon**<br>1-4 · s2（29 帧）<br>Δ +4.77 | ![Gemini 4 Carbon 1-4 s2 基础](media/gemini-4-carbon-1-4-s2-baseline.gif)<br>**11.62** · x=406 (16.6%) | ![Gemini 4 Carbon 1-4 s2 冻结](media/gemini-4-carbon-1-4-s2-frozen.gif)<br>**16.39** · x=556 (23.4%) |
+| **Step 5**<br>1-1 · s2（29 帧）<br>Δ +3.48 | ![Step 5 1-1 s2 基础](media/step-5-1-1-s2-baseline.gif)<br>**15.61** · x=736 (22.3%) | ![Step 5 1-1 s2 冻结](media/step-5-1-1-s2-frozen.gif)<br>**19.09** · x=891 (27.3%) |
+| **GLM 5.4**<br>1-1 · s1（11 帧）<br>Δ +8.68 | ![GLM 5.4 1-1 s1 基础](media/glm-5.4-1-1-s1-baseline.gif)<br>**3.77** · x=208 (5.4%) | ![GLM 5.4 1-1 s1 冻结](media/glm-5.4-1-1-s1-frozen.gif)<br>**12.45** · x=595 (17.8%) |
+| **DeepSeek Flash**<br>1-4 · s3（47 帧）<br>Δ +0.57 | ![DeepSeek Flash 1-4 s3 基础](media/deepseek-flash-1-4-s3-baseline.gif)<br>**13.09** · x=452 (18.7%) | ![DeepSeek Flash 1-4 s3 冻结](media/deepseek-flash-1-4-s3-frozen.gif)<br>**13.66** · x=470 (19.5%) |
+| **Kimi K3.1 Pro**<br>2-1 · s1（11 帧）<br>Δ +4.31 | ![Kimi K3.1 Pro 2-1 s1 基础](media/kimi-k3.1-pro-2-1-s1-baseline.gif)<br>**5.15** · x=272 (7.4%) | ![Kimi K3.1 Pro 2-1 s1 冻结](media/kimi-k3.1-pro-2-1-s1-frozen.gif)<br>**9.46** · x=466 (13.5%) |
+| **GPT-6.2 Astra**<br>2-1 · s3（47 帧）<br>Δ -2.49 | ![GPT-6.2 Astra 2-1 s3 基础](media/gpt-6.2-astra-2-1-s3-baseline.gif)<br>**10.88** · x=530 (15.5%) | ![GPT-6.2 Astra 2-1 s3 冻结](media/gpt-6.2-astra-2-1-s3-frozen.gif)<br>**8.39** · x=418 (12.0%) |
+| **Claude Opus 5.5**<br>2-1 · s1（11 帧）<br>Δ +0.71 | ![Claude Opus 5.5 2-1 s1 基础](media/claude-opus-5-5-2-1-s1-baseline.gif)<br>**6.64** · x=339 (9.5%) | ![Claude Opus 5.5 2-1 s1 冻结](media/claude-opus-5-5-2-1-s1-frozen.gif)<br>**7.35** · x=371 (10.5%) |
+
+查看完整录像：解压发布包，打开 index.html，按表中的模型、关卡、局次切换基础或冻结阶段。 [发布包](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05)
 
 <a id="replays"></a>
 
@@ -83,6 +105,7 @@ Kimi 的 2-1 和 1-4 在部分训练复盘耗尽重试后冻结 v0。这两关�
 
 ~~~sh
 make verify
+make charts
 python3 benchmarks/smb1-v3/score.py --ci
 ~~~
 
