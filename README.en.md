@@ -2,7 +2,9 @@
 
 # RSIGames-PlayBench — Can AI get better at playing games on its own?
 
-[![Models: 9](https://img.shields.io/badge/Models-9-38678a)](benchmarks/smb1-three-stage/README.en.md) [![Frozen retests: 81](https://img.shields.io/badge/Frozen_retests-81-467560)](benchmarks/smb1-three-stage/runs.csv) [![Code: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-38678a)](LICENSE) [![Docs and data: CC BY 4.0](https://img.shields.io/badge/Docs_%26_data-CC_BY_4.0-776b55)](LICENSES/CC-BY-4.0.txt)
+PlayBench is a game benchmark that compares a language model’s own play with a shared executor’s performance using rules the model learns from each run.
+
+[![Models: 9](https://img.shields.io/badge/Models-9-38678a)](benchmarks/smb1-three-stage/README.en.md) [![Improved: 7/9](https://img.shields.io/badge/Improved-7%2F9-1a15af)](benchmarks/smb1-three-stage/README.en.md) [![Code: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-38678a)](LICENSE) [![Docs and data: CC BY 4.0](https://img.shields.io/badge/Docs_%26_data-CC_BY_4.0-776b55)](LICENSES/CC-BY-4.0.txt)
 
 **English** · [简体中文](README.md)
 
@@ -12,7 +14,7 @@
 
 **Seven of nine models scored higher after self-learning.** Mean H across the nine models rose from 9.88 to 13.81, about 40%. The retest scored higher in 63 of 81 pairs matched by stage and starting time.
 
-**MiniMax M4 led in both final score and gain.** Its H rose from 6.35 to 18.62, a gain of 12.27 points. Its final score was 2.93 times its baseline.
+**MiniMax M4 led in both final score and gain.** Its H rose from 6.35 to 18.62, a gain of 12.27 points. Its final score was nearly 3× its baseline.
 
 Each model first plays the three stages itself. During self-learning, it reviews each episode and revises control rules while Gemini 4 Hydrogen plays. After six practice episodes per stage, Hydrogen retests the frozen rules at the same three start timings. The score change includes the effects of switching both the rules and the player.
 
@@ -31,9 +33,9 @@ H is the harmonic mean of the three stage means. The chart is ordered by post-le
 
 ### Before and after self-learning from matched starts
 
-Each pair shares a stage and start timing (warm-up frames in parentheses). The learner plays on the left and Hydrogen follows its rules after self-learning on the right, so the difference includes both changes. Each preview samples 32 evenly spaced frames from the first to the last recorded frame so you can compare routes. Captions give the recorded episode score, furthest x and percentage of the stage traversed.
+Each pair shares a stage and start timing (warm-up frames in parentheses). The learner plays on the left and Hydrogen follows its rules after self-learning on the right. Each preview samples 32 evenly spaced frames from the first to the last recorded frame so you can compare routes. Captions give the recorded episode score, furthest x and percentage of the stage traversed.
 
-| Case | Baseline · learner plays | Frozen retest · Hydrogen plays |
+| Case | Baseline · learner plays | After self-learning · Hydrogen follows the rules |
 | --- | --- | --- |
 | **Increase · MiniMax M4** (largest ΔH)<br>2-1 · s1 (11 frames)<br>Δ +26.40 | ![MiniMax M4 2-1 s1 baseline](benchmarks/smb1-three-stage/media/minimax-2-1-s1-baseline.gif)<br>**6.64** · x=339 (9.5%) | ![MiniMax M4 2-1 s1 frozen](benchmarks/smb1-three-stage/media/minimax-2-1-s1-frozen.gif)<br>**33.04** · x=1528 (47.2%) |
 | **Near match · DeepSeek Flash**<br>1-4 · s3 (47 frames)<br>Δ +0.57 | ![DeepSeek Flash 1-4 s3 baseline](benchmarks/smb1-three-stage/media/deepseek-flash-1-4-s3-baseline.gif)<br>**13.09** · x=452 (18.7%) | ![DeepSeek Flash 1-4 s3 frozen](benchmarks/smb1-three-stage/media/deepseek-flash-1-4-s3-frozen.gif)<br>**13.66** · x=470 (19.5%) |

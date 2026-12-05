@@ -2,7 +2,9 @@
 
 # RSIGames-PlayBench：AI 能不能自己把游戏越玩越好？
 
-[![Models: 9](https://img.shields.io/badge/Models-9-38678a)](benchmarks/smb1-three-stage/README.md) [![Frozen retests: 81](https://img.shields.io/badge/Frozen_retests-81-467560)](benchmarks/smb1-three-stage/runs.csv) [![Code: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-38678a)](LICENSE) [![Docs and data: CC BY 4.0](https://img.shields.io/badge/Docs_%26_data-CC_BY_4.0-776b55)](LICENSES/CC-BY-4.0.txt)
+PlayBench 是一项游戏评测，比较大模型自己操作时的成绩，以及统一执行器按模型逐局总结的规则操作时的成绩。
+
+[![Models: 9](https://img.shields.io/badge/Models-9-38678a)](benchmarks/smb1-three-stage/README.md) [![Improved: 7/9](https://img.shields.io/badge/Improved-7%2F9-1a15af)](benchmarks/smb1-three-stage/README.md) [![Code: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-38678a)](LICENSE) [![Docs and data: CC BY 4.0](https://img.shields.io/badge/Docs_%26_data-CC_BY_4.0-776b55)](LICENSES/CC-BY-4.0.txt)
 
 [English](README.en.md) · **简体中文**
 
@@ -12,7 +14,7 @@
 
 **9 个模型中有 7 个在自学习后得分更高。** 九个模型的平均 H 从 9.88 升至 13.81，约提高 40%。在 81 组同关卡、同起跑时机的配对中，63 组复测得分高于基础评测。
 
-**MiniMax M4 在两个维度都排第一。** 它的 H 从 6.35 升至 18.62，增加 12.27 分，复测成绩约为基础成绩的 2.93 倍。
+**MiniMax M4 自学习后成绩第一，增幅也第一。** 它的 H 从 6.35 升至 18.62，增加 12.27 分，复测成绩接近基础成绩的 3 倍。
 
 基础评测由模型自己操作。进入自学习阶段后，模型观察每局结果、编写和修订控制规则，由 Gemini 4 Hydrogen 操作。每关练习六局后冻结规则，在同样的三个起跑时机复测。因此，前后分差同时包含规则和执行器变化的影响。
 
@@ -31,9 +33,9 @@
 
 ### 同一起点 · 自学习前后对比
 
-每一行的两局都来自同一关卡、同一开局时机（括号内为预热帧数）。左边是模型自己操作，右边是自学习后由 Hydrogen 执行它写下的规则，分差同时包含执行器与规则的影响。动图从开局到录像末帧等距抽取 32 帧，方便比较路线。图下列出终局回执的评测分、最远横坐标和推进比例。
+每一行的两局都来自同一关卡、同一开局时机（括号内为预热帧数）。左边是模型自己操作，右边是自学习后由 Hydrogen 执行它写下的规则。动图从开局到录像末帧等距抽取 32 帧，方便比较路线。图下列出终局回执的评测分、最远横坐标和推进比例。
 
-| 案例 | 基础评测 · 模型自己操作 | 冻结复测 · Hydrogen 操作 |
+| 案例 | 基础评测 · 模型自己操作 | 自学习后 · Hydrogen 按规则操作 |
 | --- | --- | --- |
 | **分数上升 · MiniMax M4**（本批 ΔH 最大）<br>2-1 · s1（11 帧）<br>Δ +26.40 | ![MiniMax M4 2-1 s1 基础](benchmarks/smb1-three-stage/media/minimax-2-1-s1-baseline.gif)<br>**6.64** · x=339 (9.5%) | ![MiniMax M4 2-1 s1 冻结](benchmarks/smb1-three-stage/media/minimax-2-1-s1-frozen.gif)<br>**33.04** · x=1528 (47.2%) |
 | **分数接近 · DeepSeek Flash**<br>1-4 · s3（47 帧）<br>Δ +0.57 | ![DeepSeek Flash 1-4 s3 基础](benchmarks/smb1-three-stage/media/deepseek-flash-1-4-s3-baseline.gif)<br>**13.09** · x=452 (18.7%) | ![DeepSeek Flash 1-4 s3 冻结](benchmarks/smb1-three-stage/media/deepseek-flash-1-4-s3-frozen.gif)<br>**13.66** · x=470 (19.5%) |

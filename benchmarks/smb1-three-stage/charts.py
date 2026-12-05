@@ -117,7 +117,7 @@ def draw(lang, data):
         out.append(f'<text x="24" y="{cy + 5:.1f}" font-size="14" font-weight="600" fill="{INK_2}">{rank}</text>')
         out.append(f'<text x="{LEFT - 12}" y="{name_y:.1f}" font-size="14" fill="{INK}" text-anchor="end">{escape(NAMES[model])}</text>')
         if leader:
-            out.append(f'<text x="{LEFT - 12}" y="{cy + 14:.1f}" font-size="11" fill="{BLUE}" text-anchor="end">{t["leader"]}</text>')
+            out.append(f'<text x="{LEFT - 12}" y="{cy + 14:.1f}" font-size="11" fill="{INK}" text-anchor="end">{t["leader"]}</text>')
         out.append(f'<rect x="{LEFT}" y="{yb:.1f}" width="{frozen * scale:.1f}" height="{BAR_H}" fill="{BLUE}"/>')
         out.append(f'<rect x="{LEFT}" y="{yy:.1f}" width="{base * scale:.1f}" height="{BAR_H}" fill="{YELLOW}"/>')
         out.append(f'<text x="{LEFT + frozen * scale + 6:.1f}" y="{yb + 12.5:.1f}" font-size="12.5" font-weight="600" fill="{INK}">{frozen:.2f}</text>')
